@@ -38,6 +38,7 @@ export function LaptopLabShowcase() {
   const shouldReduce = useReducedMotion();
   const runwayRef = useRef(null);
   const tabsRef = useRef(null);
+  const macTabsRef = useRef(null);
   const lockTimerRef = useRef(0);
   const jumpUntilRef = useRef(0);
   const [activeTab, setActiveTab] = useState(0);
@@ -61,11 +62,12 @@ export function LaptopLabShowcase() {
   const [isAjar, setIsAjar] = useState(true);
 
   useMotionValueEvent(entryProgress, 'change', (v) => {
+    if (v < 0.05) setLidForcedOpen(false);
     setIsAjar(v < 0.72 && !lidForcedOpen);
   });
 
   useMotionValueEvent(pinnedProgress, 'change', (v) => {
-    if (window.innerWidth < 900 || performance.now() < jumpUntilRef.current) return;
+    if (performance.now() < jumpUntilRef.current) return;
     const idx = Math.min(total - 1, Math.max(0, Math.floor(v * total * 0.999)));
     setActiveTab(idx);
   });
@@ -76,8 +78,6 @@ export function LaptopLabShowcase() {
     const clamped = Math.max(0, Math.min(total - 1, targetIdx));
     setActiveTab(clamped);
     setLidForcedOpen(true);
-
-    if (window.innerWidth < 900) return;
 
     jumpUntilRef.current = performance.now() + 750;
     const rect = el.getBoundingClientRect();
@@ -92,15 +92,16 @@ export function LaptopLabShowcase() {
     jumpToStep(activeTab + delta);
   }, [activeTab, jumpToStep]);
 
-  // Center active mobile tab horizontally without vertical page scroll
+  // Center active tab horizontally inside both mobile pills and laptop OS tab strip
   useEffect(() => {
-    const c = tabsRef.current;
-    const el = c?.children[activeTab];
-    if (c && el) {
-      c.scrollTo({
-        left: el.offsetLeft - (c.clientWidth - el.offsetWidth) / 2,
-        behavior: shouldReduce ? 'auto' : 'smooth',
-      });
+    for (const container of [tabsRef.current, macTabsRef.current]) {
+      const el = container?.children[activeTab];
+      if (container && el) {
+        container.scrollTo({
+          left: el.offsetLeft - (container.clientWidth - el.offsetWidth) / 2,
+          behavior: shouldReduce ? 'auto' : 'smooth',
+        });
+      }
     }
   }, [activeTab, shouldReduce]);
 
@@ -211,7 +212,7 @@ export function LaptopLabShowcase() {
                       <div className="mac-lights" aria-hidden="true">
                         <i /><i /><i />
                       </div>
-                      <div className="mac-tabs" role="tablist" aria-label="Quanta Lab desktop tabs">
+                      <div ref={macTabsRef} className="mac-tabs" role="tablist" aria-label="Quanta Lab desktop tabs">
                         {PROJECTS.map((proj, i) => {
                           const on = i === activeTab;
                           return (

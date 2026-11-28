@@ -257,7 +257,6 @@ export function SpatialHero() {
             transition={{ duration: 0.55, ease: EASE_OUT }}
           >
             <picture className="hero-cover__picture">
-              <source media="(max-aspect-ratio: 999/1000)" srcSet="/images/events/open-day-01.webp" type="image/webp" />
               <source srcSet="/images/sidifredj.webp" type="image/webp" />
               <img
                 src="/images/sidifredj.jpg"

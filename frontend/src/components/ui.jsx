@@ -190,54 +190,56 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className="nav-hdr">
-      <a className="skip" href="#main">{t('nav.skip')}</a>
+    <>
+      <header className="nav-hdr">
+        <a className="skip" href="#main">{t('nav.skip')}</a>
 
-      <div className="wrap nav-bar">
-        <Link to="/" className="nav-brand" aria-label="Quanta">
-          <img src="/logo/quanta-atom-white.svg" alt="" width="24" height="24" />
-          <span dir="ltr">Quanta</span>
-        </Link>
-
-        <nav className="nav-links" aria-label="Main">
-          {NAV.map(([to, key]) => {
-            const active = pathname === to || pathname.startsWith(`${to}/`);
-            return (
-              <NavLink
-                key={to}
-                to={to}
-                className={`nav-link ${active ? 'is-active' : ''}`}
-              >
-                <span>{t(key)}</span>
-                {active && (
-                  <motion.span
-                    layoutId="nav-active-bar"
-                    className="nav-link__bar"
-                    transition={SPRING_SNAPPY}
-                  />
-                )}
-              </NavLink>
-            );
-          })}
-        </nav>
-
-        <div className="nav-end">
-          <LangSeg placement="bottom" />
-          <Link to="/join" className="btn btn--glow btn--small nav-join">
-            <span>{t('nav.join')}</span>
+        <div className="wrap nav-bar">
+          <Link to="/" className="nav-brand" aria-label="Quanta">
+            <img src="/logo/quanta-atom-white.svg" alt="" width="24" height="24" />
+            <span dir="ltr">Quanta</span>
           </Link>
-          <button
-            type="button"
-            className="nav-burger"
-            aria-expanded={open}
-            aria-controls="mobile-sheet"
-            aria-label={open ? t('nav.close') : t('nav.menu')}
-            onClick={() => setOpen((v) => !v)}
-          >
-            {open ? <X size={20} strokeWidth={1.8} aria-hidden="true" /> : <Menu size={20} strokeWidth={1.8} aria-hidden="true" />}
-          </button>
+
+          <nav className="nav-links" aria-label="Main">
+            {NAV.map(([to, key]) => {
+              const active = pathname === to || pathname.startsWith(`${to}/`);
+              return (
+                <NavLink
+                  key={to}
+                  to={to}
+                  className={`nav-link ${active ? 'is-active' : ''}`}
+                >
+                  <span>{t(key)}</span>
+                  {active && (
+                    <motion.span
+                      layoutId="nav-active-bar"
+                      className="nav-link__bar"
+                      transition={SPRING_SNAPPY}
+                    />
+                  )}
+                </NavLink>
+              );
+            })}
+          </nav>
+
+          <div className="nav-end">
+            <LangSeg placement="bottom" />
+            <Link to="/join" className="btn btn--glow btn--small nav-join">
+              <span>{t('nav.join')}</span>
+            </Link>
+            <button
+              type="button"
+              className="nav-burger"
+              aria-expanded={open}
+              aria-controls="mobile-sheet"
+              aria-label={open ? t('nav.close') : t('nav.menu')}
+              onClick={() => setOpen((v) => !v)}
+            >
+              {open ? <X size={20} strokeWidth={1.8} aria-hidden="true" /> : <Menu size={20} strokeWidth={1.8} aria-hidden="true" />}
+            </button>
+          </div>
         </div>
-      </div>
+      </header>
 
       <AnimatePresence>
         {open && (
@@ -262,7 +264,7 @@ export function Header() {
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </>
   );
 }
 
