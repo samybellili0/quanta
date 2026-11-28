@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, ArrowUp, Check, ChevronDown, Globe, Menu, Plus, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Check, ChevronDown, Globe, Mail, Menu, Plus, X } from 'lucide-react';
 import { useLang, LANGS, LANG_NAMES, LANG_SHORT } from '../i18n.jsx';
 import { CLUB_INFO } from '../data/club.js';
 import { PROJECTS } from '../data/projects.js';
@@ -284,15 +284,16 @@ export function Footer() {
           <div className="ftr__headline">
             <p className="kicker">{t('home.closeKicker')}</p>
             <p className="ftr__motto">{t('footer.motto')}</p>
-            <div className="ftr__actions">
-              <Magnetic>
-                <Link to="/join" className="btn btn--glow btn--big">
-                  <span>{t('hero.ctaJoin')}</span>
-                  <DirArrow size={16} />
-                </Link>
-              </Magnetic>
-              <StatusPill quiet />
-            </div>
+          </div>
+
+          <div className="ftr__actions">
+            <Magnetic>
+              <Link to="/join" className="btn btn--glow btn--big">
+                <span>{t('hero.ctaJoin')}</span>
+                <DirArrow size={16} />
+              </Link>
+            </Magnetic>
+            <StatusPill quiet />
           </div>
 
           <div className="ftr__mascot" aria-hidden="true">
@@ -306,54 +307,61 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="ftr__grid">
-          <div className="ftr__brand">
-            <img
-              className="ftr__seals"
-              src="/logo/quanta-triple-dark.webp"
-              alt="University of Algiers 1, Faculty of Sciences, Quanta Scientific Club"
-              width="506"
-              height="154"
-              loading="lazy"
-              decoding="async"
-            />
-            <p className="ftr__address">{t('footer.address')}</p>
-            <a className="ftr__mail" href={`mailto:${CLUB_INFO.email}`}>
-              <bdi dir="ltr">{CLUB_INFO.email}</bdi>
-            </a>
-          </div>
+        <div className="ftr__panel">
+          <div className="ftr__grid">
+            <div className="ftr__brand">
+              <img
+                className="ftr__seals"
+                src="/logo/quanta-triple-dark.webp"
+                alt="University of Algiers 1, Faculty of Sciences, Quanta Scientific Club"
+                width="506"
+                height="154"
+                loading="lazy"
+                decoding="async"
+              />
+              <p className="ftr__address">{t('footer.address')}</p>
+              <a className="ftr__mail-pill" href={`mailto:${CLUB_INFO.email}`}>
+                <Mail size={13} strokeWidth={1.8} aria-hidden="true" />
+                <bdi dir="ltr">{CLUB_INFO.email}</bdi>
+              </a>
+            </div>
 
-          <nav aria-label={t('footer.explore')}>
-            <h2 className="ftr__label">{t('footer.explore')}</h2>
-            <ul>
-              {[...NAV, ['/join', 'nav.join']].map(([to, key]) => (
-                <li key={to}><Link to={to}>{t(key)}</Link></li>
-              ))}
-            </ul>
-          </nav>
+            <nav className="ftr__col" aria-label={t('footer.explore')}>
+              <h2 className="ftr__label">{t('footer.explore')}</h2>
+              <ul>
+                {[...NAV, ['/join', 'nav.join']].map(([to, key]) => (
+                  <li key={to}><Link to={to}>{t(key)}</Link></li>
+                ))}
+              </ul>
+            </nav>
 
-          <nav aria-label={t('footer.projects')}>
-            <h2 className="ftr__label">{t('footer.projects')}</h2>
-            <ul>
-              {PROJECTS.map((p) => (
-                <li key={p.slug}>
-                  <Link to={`/lab/${p.slug}`}><bdi dir="ltr">{p.name}</bdi></Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+            <nav className="ftr__col" aria-label={t('footer.projects')}>
+              <h2 className="ftr__label">{t('footer.projects')}</h2>
+              <ul>
+                {PROJECTS.map((p) => (
+                  <li key={p.slug}>
+                    <Link to={`/lab/${p.slug}`} className="ftr__proj-link">
+                      <span className="ftr__dot" style={{ background: p.accent }} aria-hidden="true" />
+                      <bdi dir="ltr">{p.name}</bdi>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
 
-          <div>
-            <h2 className="ftr__label">{t('footer.follow')}</h2>
-            <ul>
-              {CLUB_INFO.socials.map((s) => (
-                <li key={s.id}>
-                  <a href={s.url} target="_blank" rel="noopener noreferrer">
-                    <bdi dir="ltr">{{ instagram: 'Instagram', facebook: 'Facebook', linkedin: 'LinkedIn' }[s.id]}</bdi>
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <div className="ftr__col ftr__col--connect">
+              <h2 className="ftr__label">{t('footer.follow')}</h2>
+              <ul className="ftr__socials">
+                {CLUB_INFO.socials.map((s) => (
+                  <li key={s.id}>
+                    <a href={s.url} target="_blank" rel="noopener noreferrer" className="ftr__social-link">
+                      <bdi dir="ltr">{{ instagram: 'Instagram', facebook: 'Facebook', linkedin: 'LinkedIn' }[s.id]}</bdi>
+                      <ArrowUpRight size={13} strokeWidth={1.8} aria-hidden="true" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
 
