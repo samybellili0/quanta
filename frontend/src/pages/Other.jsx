@@ -24,6 +24,7 @@ import {
   EXECUTIVE_BOARD,
   SCIENTIFIC_TEAMS,
 } from '../data/club.js';
+import { QscienceSoonFolio } from '../components/QscienceSoonFolio.jsx';
 import { DirArrow, Frame, StatusPill } from '../components/ui.jsx';
 import {
   EASE_OUT_EXPO,
@@ -386,6 +387,8 @@ export function ProjectPage() {
    ========================================================================== */
 function QscienceComingSoon() {
   const { t } = useLang();
+  const pillars = t('q.soonPillars');
+
   return (
     <div className="qs qs--soon">
       <section className="qs__hero qs__hero--soon">
@@ -413,15 +416,27 @@ function QscienceComingSoon() {
           </div>
 
           <div className="qs__soonMock" aria-hidden="true">
-            <div className="qsoon-card qsoon-card--lg">
-              <span className="qsoon-card__orbit" />
-              <img src="/logo/quanta-atom-white.svg" alt="" width="34" height="34" />
-              <span className="qsoon-card__kicker">QSCIENCE</span>
-              <span className="qsoon-card__title">{t('q.comingBadge')}</span>
-            </div>
+            <QscienceSoonFolio size="lg" />
           </div>
         </div>
       </section>
+
+      {Array.isArray(pillars) && (
+        <section className="band band--compact" aria-label={t('q.soonKicker')}>
+          <div className="wrap">
+            <p className="kicker">{t('q.soonKicker')}</p>
+            <div className="qs__soonPillars">
+              {pillars.map(([num, title, desc]) => (
+                <article key={num} className="qs__soonPillar spotcard">
+                  <span className="qs__soonPillar-num" dir="ltr">{num}</span>
+                  <h2 className="h3">{title}</h2>
+                  <p>{desc}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
     </div>
   );
 }

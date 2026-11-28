@@ -1,43 +1,100 @@
+import { useState } from 'react';
+import { useReducedMotion } from 'framer-motion';
+import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import { useLang } from '../i18n.jsx';
 import { PARTNERS } from '../data/club.js';
+import { useAutoRail } from '../hooks/useAutoRail.js';
+
+const ROW_A = PARTNERS.slice(0, 13);
+const ROW_B = PARTNERS.slice(13);
 
 /**
- * Dual Infinite Smoked-Glass Partner Marquee Ribbons (Institutions & Student Ecosystem)
- * with smooth edge-fade masks and pause-on-hover.
+ * Dual Infinite Partner Rails:
+ * - Auto-scroll smoothly in opposite directions whenever visible.
+ * - Interactive horizontal drag, touch swipe, trackpad scroll, and step arrows
+ *   let visitors browse collaborators left or right freely.
  */
 export function Partners() {
-  const { t } = useLang();
-  const rowA = PARTNERS.slice(0, 13);
-  const rowB = PARTNERS.slice(13);
+  const { t, dir } = useLang();
+  const shouldReduce = useReducedMotion();
+  const [paused, setPaused] = useState(false);
 
-  const renderTrack = (items, reverse = false) => (
-    <div className={`pmarquee__row ${reverse ? 'pmarquee__row--rev' : ''}`}>
-      {[0, 1].map((dup) => (
-        <ul key={dup} className="pmarquee__track" aria-hidden={dup === 1}>
-          {items.map((p) => (
-            <li key={`${dup}-${p.id}`} className="pmarquee__chip" title={p.name}>
-              {p.logo && (
-                <img
-                  src={p.logo}
-                  alt={p.logoOnly && dup === 0 ? p.name : ''}
-                  aria-hidden={!p.logoOnly ? 'true' : undefined}
-                  loading="lazy"
-                />
-              )}
-              {(!p.logoOnly || !p.logo) && <span>{p.short}</span>}
-            </li>
-          ))}
-        </ul>
-      ))}
+  const railA = useAutoRail({ speed: 0.55, shouldReduce, paused });
+  const railB = useAutoRail({ speed: -0.48, shouldReduce, paused });
+
+  const nudgeBoth = (delta) => {
+    railA.nudge(delta);
+    railB.nudge(delta);
+  };
+
+  const renderRail = (items, rail, label) => (
+    <div
+      ref={rail.trackRef}
+      className="pmarquee__rail"
+      dir="ltr"
+      role="region"
+      aria-label={label}
+      {...rail.handlers}
+    >
+      <div className="pmarquee__row">
+        {[0, 1, 2].map((copy) => (
+          <ul key={copy} className="pmarquee__track" aria-hidden={copy !== 0}>
+            {items.map((p) => (
+              <li key={`${copy}-${p.id}`} className="pmarquee__chip" dir={dir} title={p.name}>
+                {p.logo && (
+                  <img
+                    src={p.logo}
+                    alt={p.logoOnly && copy === 0 ? p.name : ''}
+                    aria-hidden={!p.logoOnly ? 'true' : undefined}
+                    loading="lazy"
+                    decoding="async"
+                    draggable={false}
+                  />
+                )}
+                {(!p.logoOnly || !p.logo) && <span>{p.short}</span>}
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
     </div>
   );
 
   return (
     <div className="eco" aria-labelledby="pt-h">
-      <p id="pt-h" className="eco__kicker">{t('home.partnersTitle')}</p>
-      <div className="pmarquee" dir="ltr">
-        {renderTrack(rowA, false)}
-        {renderTrack(rowB, true)}
+      <div className="eco__top">
+        <p id="pt-h" className="eco__kicker">{t('home.partnersTitle')}</p>
+        <div className="board-arrows" dir="ltr">
+          <button
+            type="button"
+            className="icon-sq icon-sq--sm"
+            aria-label="Scroll partners left"
+            onClick={() => nudgeBoth(-280)}
+          >
+            <ChevronLeft size={15} strokeWidth={1.8} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            className="icon-sq icon-sq--sm"
+            aria-label={paused ? 'Resume auto scroll' : 'Pause auto scroll'}
+            onClick={() => setPaused((v) => !v)}
+          >
+            {paused ? <Play size={13} strokeWidth={1.8} aria-hidden="true" /> : <Pause size={13} strokeWidth={1.8} aria-hidden="true" />}
+          </button>
+          <button
+            type="button"
+            className="icon-sq icon-sq--sm"
+            aria-label="Scroll partners right"
+            onClick={() => nudgeBoth(280)}
+          >
+            <ChevronRight size={15} strokeWidth={1.8} aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+
+      <div className="pmarquee">
+        {renderRail(ROW_A, railA, 'Institutions and core partners')}
+        {renderRail(ROW_B, railB, 'Partner student clubs and companies')}
       </div>
     </div>
   );

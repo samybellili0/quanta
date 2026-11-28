@@ -147,6 +147,12 @@ const T = {
       comingCtaLab: 'Explore Quanta Lab',
       comingCtaActs: 'Browse activities',
       comingFact: 'Qscience — our student science magazine — is in final preparation and coming soon.',
+      soonKicker: 'Inside the upcoming edition',
+      soonPillars: [
+        ['01', 'Student Science Writing', 'Accessible long-form explanations across physics, computing, biology, chemistry, and math.'],
+        ['02', 'Researcher Dialogues', 'Interviews connecting Algiers 1 students with Algerian scientists in academia and industry.'],
+        ['03', 'Trilingual Open Access', 'Curated articles designed and edited for Arabic, French, and English readers across campus.'],
+      ],
     },
     team: {
       title: 'Team',
@@ -364,6 +370,12 @@ const T = {
       comingCtaLab: 'Explorer Quanta Lab',
       comingCtaActs: 'Voir les activités',
       comingFact: 'Qscience — notre magazine scientifique étudiant — est en préparation finale et arrive bientôt.',
+      soonKicker: 'Au programme du prochain numéro',
+      soonPillars: [
+        ['01', 'Vulgarisation Étudiante', 'Articles de fond clairs en physique, informatique, biologie, chimie et mathématiques.'],
+        ['02', 'Entretiens Chercheurs', 'Rencontres entre étudiants d’Alger 1 et scientifiques algériens de premier plan.'],
+        ['03', 'Édition Trilingue Ouverte', 'Une revue scientifique pensée pour les lecteurs en arabe, français et anglais.'],
+      ],
     },
     team: {
       title: 'Équipe',
@@ -581,6 +593,12 @@ const T = {
       comingCtaLab: 'استكشف مختبر كوانتا',
       comingCtaActs: 'تصفّح الأنشطة',
       comingFact: 'مجلة Qscience العلمية الطلابية في مراحل التحضير النهائية وستصدر قريباً.',
+      soonKicker: 'ملامح الإصدار القادم',
+      soonPillars: [
+        ['01', 'مقالات علمية طلابية', 'تبسيط علمي رصين في الفيزياء، الإعلام الآلي، البيولوجيا، الكيمياء والرياضيات.'],
+        ['02', 'حوارات مع باحثين', 'لقاءات تصل طلبة جامعة الجزائر 1 بنخبة من العلماء والباحثين الجزائريين.'],
+        ['03', 'إصدار مفتوح وثلاثي اللغات', 'محتوى علمي محرّر بعناية لقرّاء العربية والفرنسية والإنجليزية داخل الحرم الجامعي.'],
+      ],
     },
     team: {
       title: 'الفريق',

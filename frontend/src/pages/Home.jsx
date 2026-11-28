@@ -6,7 +6,9 @@ import { useLang } from '../i18n.jsx';
 import { SpatialHero } from '../components/SpatialHero.jsx';
 import { LaptopLabShowcase } from '../components/LaptopLabShowcase.jsx';
 import { SeasonSplitFlap } from '../components/SeasonSplitFlap.jsx';
+import { QscienceSoonFolio } from '../components/QscienceSoonFolio.jsx';
 import { DirArrow, Frame } from '../components/ui.jsx';
+import { useAutoRail } from '../hooks/useAutoRail.js';
 import {
   CountUp,
   EASE_OUT_EXPO,
@@ -205,11 +207,8 @@ function CompactQscienceSoon() {
             </div>
 
             <div className="qcompact__visual" aria-hidden="true">
-              <Link to="/qscience" className="qsoon-card" tabIndex={-1}>
-                <span className="qsoon-card__orbit" />
-                <img src="/logo/quanta-atom-white.svg" alt="" width="28" height="28" />
-                <span className="qsoon-card__kicker">QSCIENCE</span>
-                <span className="qsoon-card__title">{t('q.comingBadge')}</span>
+              <Link to="/qscience" className="qfolio-link" tabIndex={-1}>
+                <QscienceSoonFolio />
               </Link>
             </div>
           </div>
@@ -387,149 +386,18 @@ function CompactQscienceDeck() {
 function BoardAutoCarousel() {
   const { t, pick, dir } = useLang();
   const shouldReduce = useReducedMotion();
-  const trackRef = useRef(null);
-  const hoverPausedRef = useRef(false);
   const [userPaused, setUserPaused] = useState(false);
-  const userPausedRef = useRef(false);
-  const dragRef = useRef({ active: false, startX: 0, startLeft: 0, moved: false });
-
-  useEffect(() => { userPausedRef.current = userPaused; }, [userPaused]);
 
   const loopedMembers = useMemo(
     () => [...EXECUTIVE_BOARD, ...EXECUTIVE_BOARD, ...EXECUTIVE_BOARD],
     [],
   );
 
-  useEffect(() => {
-    const el = trackRef.current;
-    if (!el) return undefined;
-
-    let setWidth = 0;
-    const measureSetWidth = () => {
-      const next = el.scrollWidth / 3;
-      if (next > 0) setWidth = next;
-      return setWidth;
-    };
-
-    const initCenter = () => {
-      const w = setWidth || measureSetWidth();
-      if (w > 0 && el.scrollLeft < 10) el.scrollLeft = w;
-    };
-
-    const normalizeLoop = () => {
-      const w = setWidth || measureSetWidth();
-      if (w <= 0) return;
-      if (el.scrollLeft >= w * 2) el.scrollLeft -= w;
-      else if (el.scrollLeft <= 2) el.scrollLeft += w;
-    };
-
-    measureSetWidth();
-    initCenter();
-    el.addEventListener('scroll', normalizeLoop, { passive: true });
-
-    let rafId = 0;
-    let subpx = 0;
-    let inView = false;
-    let pageVisible = typeof document === 'undefined' || document.visibilityState !== 'hidden';
-
-    const stopLoop = () => {
-      if (rafId) {
-        cancelAnimationFrame(rafId);
-        rafId = 0;
-      }
-    };
-
-    const tick = () => {
-      if (!inView || !pageVisible || shouldReduce) {
-        rafId = 0;
-        return;
-      }
-      if (!hoverPausedRef.current && !userPausedRef.current && !dragRef.current.active) {
-        subpx += 0.75;
-        if (subpx >= 1) {
-          const step = Math.floor(subpx);
-          el.scrollLeft += step;
-          subpx -= step;
-          normalizeLoop();
-        }
-      }
-      rafId = requestAnimationFrame(tick);
-    };
-
-    const syncLoop = () => {
-      if (inView && pageVisible && !shouldReduce) {
-        if (!rafId) rafId = requestAnimationFrame(tick);
-      } else {
-        stopLoop();
-      }
-    };
-
-    const ro = typeof ResizeObserver !== 'undefined'
-      ? new ResizeObserver(() => {
-          measureSetWidth();
-        })
-      : null;
-    if (ro) ro.observe(el);
-
-    const io = typeof IntersectionObserver !== 'undefined'
-      ? new IntersectionObserver(
-          (entries) => {
-            inView = entries.some((entry) => entry.isIntersecting);
-            if (inView) {
-              measureSetWidth();
-              initCenter();
-            }
-            syncLoop();
-          },
-          { rootMargin: '200px 0px' },
-        )
-      : null;
-
-    if (io) {
-      io.observe(el);
-    } else {
-      inView = true;
-      syncLoop();
-    }
-
-    const onVisibilityChange = () => {
-      pageVisible = document.visibilityState !== 'hidden';
-      syncLoop();
-    };
-    document.addEventListener('visibilitychange', onVisibilityChange);
-
-    return () => {
-      stopLoop();
-      el.removeEventListener('scroll', normalizeLoop);
-      document.removeEventListener('visibilitychange', onVisibilityChange);
-      if (ro) ro.disconnect();
-      if (io) io.disconnect();
-    };
-  }, [shouldReduce]);
-
-  const nudge = (delta) => {
-    const el = trackRef.current;
-    if (!el) return;
-    hoverPausedRef.current = true;
-    el.scrollBy({ left: delta, behavior: shouldReduce ? 'auto' : 'smooth' });
-    setTimeout(() => { hoverPausedRef.current = false; }, 1100);
-  };
-
-  const onPointerDown = (e) => {
-    if (e.pointerType === 'mouse' && e.button !== 0) return;
-    const el = trackRef.current;
-    if (!el) return;
-    dragRef.current = { active: true, startX: e.clientX, startLeft: el.scrollLeft, moved: false };
-  };
-
-  const onPointerMove = (e) => {
-    if (!dragRef.current.active || !trackRef.current) return;
-    const dx = e.clientX - dragRef.current.startX;
-    if (Math.abs(dx) > 6) dragRef.current.moved = true;
-    trackRef.current.scrollLeft = dragRef.current.startLeft - dx;
-  };
-
-  const onPointerUp = () => { dragRef.current.active = false; };
+  const { trackRef, dragRef, nudge, handlers } = useAutoRail({
+    speed: 0.75,
+    shouldReduce,
+    paused: userPaused,
+  });
 
   return (
     <section className="band" aria-labelledby="tm-h">
@@ -571,12 +439,7 @@ function BoardAutoCarousel() {
         ref={trackRef}
         className="board-rail"
         dir="ltr"
-        onMouseEnter={() => { hoverPausedRef.current = true; }}
-        onMouseLeave={() => { hoverPausedRef.current = false; onPointerUp(); }}
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={onPointerUp}
-        onPointerCancel={onPointerUp}
+        {...handlers}
       >
         <ul className="board-track">
           {loopedMembers.map((m, i) => (
