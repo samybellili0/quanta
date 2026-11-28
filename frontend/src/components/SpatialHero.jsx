@@ -311,42 +311,20 @@ export function SpatialHero() {
         </header>
 
         <motion.div
-          className="wrap hero-cover__mob-sky"
+          className="wrap hero-cover__lead-sky"
           style={reduced ? undefined : { opacity: coverLinesOpacity }}
-          initial={reduced ? false : { opacity: 0, y: 12 }}
+          initial={reduced ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.38, delay: reduced ? 0 : 0.16, ease: EASE_OUT }}
-          aria-label={`${formattedDays} ${t('hero.mobDays')}`}
+          transition={{ duration: 0.36, delay: reduced ? 0 : 0.16, ease: EASE_OUT }}
+          aria-hidden="false"
         >
-          <div className="hero-cover__mob-card">
-            <div className="hero-cover__mob-meta">
-              <span className="hero-cover__mob-place">
-                <i aria-hidden="true" />
-                <span>{t('hero.datelinePlace')}</span>
-              </span>
-              <div className="hero-cover__mob-stat">
-                <bdi className="hero-cover__mob-num" dir="ltr">{formattedDays}</bdi>
-                <span className="hero-cover__mob-label">{t('hero.mobDays')}</span>
-              </div>
-              <span className="hero-cover__mob-coords">
-                {t('hero.coverEstDate')} · <bdi dir="ltr">{t('hero.mobCoords')}</bdi>
-              </span>
-            </div>
-
-            <div className="hero-cover__mob-reticle" aria-hidden="true">
-              <svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <g className="hero-cover__mob-orbit">
-                  <circle cx="48" cy="48" r="42" stroke="rgba(242,240,235,0.24)" strokeWidth="1" strokeDasharray="3 4" />
-                  <ellipse cx="48" cy="48" rx="34" ry="15" transform="rotate(-24 48 48)" stroke="rgba(127,220,234,0.52)" strokeWidth="1.15" />
-                  <ellipse cx="48" cy="48" rx="34" ry="15" transform="rotate(34 48 48)" stroke="rgba(242,240,235,0.3)" strokeWidth="1" />
-                  <circle cx="76" cy="30" r="2.8" fill="#7FDCEA" />
-                </g>
-                <path d="M48 4V11M48 85V92M4 48H11M85 48H92" stroke="rgba(242,240,235,0.45)" strokeWidth="1" strokeLinecap="round" />
-                <circle cx="48" cy="48" r="13.5" stroke="#F3BC38" strokeWidth="1.4" strokeOpacity="0.9" />
-                <circle cx="51" cy="46" r="10.2" fill="#07090D" fillOpacity="0.88" />
-              </svg>
-            </div>
-          </div>
+          <p className="hero-cover__sky-kicker">{t('hero.coverEstDate')} · {t('hero.coverEstPlace')}</p>
+          <p className="hero-cover__sky-title">
+            <bdi className="hero-cover__sky-num" dir="ltr">{t('hero.coverLine1Num')}</bdi>
+            <span>{t('hero.coverLine1Text')}</span>
+          </p>
+          <p className="hero-cover__sky-sub">{t('hero.coverLine1Sub')}</p>
+          <span className="hero-cover__sky-rule" aria-hidden="true" />
         </motion.div>
 
         <div className="wrap hero-cover__bottom">
@@ -361,7 +339,7 @@ export function SpatialHero() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.36, delay: reduced ? 0 : 0.18, ease: EASE_OUT }}
               >
-                <div className="hero-cover__item">
+                <div className="hero-cover__item hero-cover__item--primary">
                   <p className="hero-cover__line">
                     <bdi className="hero-cover__num" dir="ltr">{t('hero.coverLine1Num')}</bdi>
                     {t('hero.coverLine1Text')}

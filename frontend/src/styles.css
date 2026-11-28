@@ -621,7 +621,18 @@ html[dir='rtl'] .hero-cover-page__shadow {
 }
 @media (max-aspect-ratio: 999/1000) {
   .hero-cover__img {
-    object-position: 56% 42%;
+    object-position: 44% 40%;
+  }
+  .hero-cover__grade {
+    background: linear-gradient(
+      to bottom,
+      rgba(7, 9, 13, 0.72) 0%,
+      rgba(7, 9, 13, 0.44) 26%,
+      rgba(7, 9, 13, 0.12) 48%,
+      rgba(7, 9, 13, 0.28) 62%,
+      rgba(7, 9, 13, 0.94) 84%,
+      rgba(7, 9, 13, 0.96) 100%
+    );
   }
 }
 .hero-cover__grade {
@@ -704,117 +715,85 @@ html[dir='rtl'] .hero-cover__dateline {
 }
 @media (max-width: 419px) {
   .hero-cover__dateline {
-    justify-content: center;
-    text-align: center;
-  }
-  .hero-cover__dateline-place {
-    display: none;
+    flex-wrap: wrap;
+    row-gap: 2px;
+    font-size: 9.5px;
   }
 }
 
 .hero-cover__bottom {
   flex: none;
 }
-.hero-cover__mob-sky {
+.hero-cover__lead-sky {
   display: none;
 }
 @media (max-aspect-ratio: 999/1000) and (min-height: 620px) {
-  .hero-cover__mob-sky {
-    display: block;
-    margin-top: clamp(14px, 2.8vh, 26px);
-    margin-bottom: auto;
-  }
-  .hero-cover__mob-card {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.9rem;
-    padding: 0.85rem 1rem;
-    border-radius: var(--r-m);
-    background: linear-gradient(135deg, rgba(7, 9, 13, 0.56) 0%, rgba(12, 16, 24, 0.38) 100%);
-    border: 1px solid rgba(242, 240, 235, 0.16);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
-  }
-  .hero-cover__mob-meta {
+  .hero-cover__lead-sky {
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
-    min-width: 0;
+    align-items: flex-start;
+    margin-top: clamp(18px, 3.8vh, 34px);
+    margin-bottom: auto;
+    max-width: 31ch;
   }
-  .hero-cover__mob-place {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.42rem;
-    font-size: 11px;
-    font-weight: 500;
-    color: var(--cyan-2);
-    letter-spacing: 0.02em;
-  }
-  .hero-cover__mob-place i {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--cyan);
-    box-shadow: 0 0 8px var(--cyan);
-    flex: none;
-  }
-  .hero-cover__mob-stat {
-    display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 0.38rem;
-  }
-  .hero-cover__mob-num {
-    font-family: var(--f-display);
-    font-size: clamp(1.45rem, 6vw, 1.85rem);
-    font-weight: 700;
-    line-height: 1.02;
-    letter-spacing: -0.025em;
-    color: #F2F0EB;
-    font-variant-numeric: tabular-nums;
-  }
-  .hero-cover__mob-label {
-    font-size: 12.5px;
-    font-weight: 500;
-    color: rgba(242, 240, 235, 0.88);
-    line-height: 1.3;
-  }
-  .hero-cover__mob-coords {
+  .hero-cover__sky-kicker {
     font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
-    font-size: 9.5px;
-    letter-spacing: 0.02em;
-    color: rgba(242, 240, 235, 0.72);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(242, 240, 235, 0.78);
+    margin-bottom: 0.45rem;
+    text-shadow: 0 2px 14px rgba(7, 9, 13, 0.8);
   }
-  html[dir='rtl'] .hero-cover__mob-coords {
+  html[dir='rtl'] .hero-cover__sky-kicker {
     font-family: var(--f-body);
     letter-spacing: 0;
-    font-size: 10.5px;
+    text-transform: none;
+    font-size: 11px;
   }
-  .hero-cover__mob-reticle {
-    width: 68px;
-    height: 68px;
-    flex: none;
+  .hero-cover__sky-title {
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-size: clamp(1.32rem, 5.6vw, 1.72rem);
+    line-height: 1.16;
+    letter-spacing: -0.025em;
+    color: #F2F0EB;
+    text-shadow: 0 3px 22px rgba(7, 9, 13, 0.78);
+    text-wrap: balance;
   }
-  .hero-cover__mob-reticle svg {
-    width: 100%;
-    height: 100%;
+  html[dir='rtl'] .hero-cover__sky-title {
+    letter-spacing: 0;
+    line-height: 1.32;
+  }
+  .hero-cover__sky-num {
     display: block;
+    width: fit-content;
+    font-size: clamp(2.5rem, 11vw, 3.35rem);
+    font-weight: 800;
+    line-height: 0.94;
+    letter-spacing: -0.04em;
+    color: #7FDCEA;
+    margin-bottom: 0.16rem;
+    direction: ltr;
+    unicode-bidi: isolate;
   }
-  .hero-cover__mob-orbit {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: hero-reticle-spin 36s linear infinite;
+  .hero-cover__sky-sub {
+    margin-top: 0.38rem;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: rgba(242, 240, 235, 0.86);
+    text-shadow: 0 2px 14px rgba(7, 9, 13, 0.8);
   }
-}
-@media (max-aspect-ratio: 999/1000) and (max-height: 700px) {
-  .hero-cover__mob-card { padding: 0.68rem 0.85rem; }
-  .hero-cover__mob-reticle { width: 56px; height: 56px; }
-}
-@keyframes hero-reticle-spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  .hero-cover__sky-rule {
+    width: 34px;
+    height: 2px;
+    margin-top: 0.65rem;
+    background: #7FDCEA;
+    opacity: 0.85;
+  }
+  .hero-cover__item--primary {
+    display: none;
+  }
 }
 .hero-cover__meta-row {
   display: flex;
