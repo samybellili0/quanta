@@ -103,7 +103,7 @@ function useDaysSinceFoundation() {
   return days;
 }
 
-function SheetFrame({ frame, index, total, scrollYProgress, reduced }) {
+function SheetFrame({ frame, index, total, scrollYProgress, reduced, ready }) {
   const start = 0.6 + (index / Math.max(1, total - 1)) * 0.24;
   const end = Math.min(0.9, start + 0.06);
   const colorOpacity = useTransform(scrollYProgress, [start, end], [0, 1]);
@@ -112,7 +112,7 @@ function SheetFrame({ frame, index, total, scrollYProgress, reduced }) {
     <figure className="hero-sheet__item">
       <Link to={`/activities/${frame.id}`} className="hero-sheet__link" aria-label={frame.alt}>
         <div className="hero-sheet__frame">
-          {reduced ? (
+          {ready && (reduced ? (
             <img
               className="hero-sheet__img"
               src={frame.src}
@@ -127,19 +127,17 @@ function SheetFrame({ frame, index, total, scrollYProgress, reduced }) {
                 src={frame.src}
                 alt=""
                 aria-hidden="true"
-                loading="lazy"
                 decoding="async"
               />
               <motion.img
                 className="hero-sheet__img hero-sheet__img--color"
                 src={frame.src}
                 alt={frame.alt}
-                loading="lazy"
                 decoding="async"
                 style={{ opacity: colorOpacity }}
               />
             </>
-          )}
+          ))}
         </div>
         <figcaption className="hero-sheet__cap" dir="ltr">
           {frame.code}
@@ -171,6 +169,20 @@ export function SpatialHero() {
   const reduced = useReducedMotion();
   const runwayRef = useRef(null);
   const [coverCleared, setCoverCleared] = useState(false);
+  const [sheetReady, setSheetReady] = useState(() => Boolean(reduced));
+
+  useEffect(() => {
+    if (reduced || sheetReady) return undefined;
+    let cancel;
+    if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
+      const id = window.requestIdleCallback(() => setSheetReady(true), { timeout: 1400 });
+      cancel = () => window.cancelIdleCallback(id);
+    } else {
+      const id = window.setTimeout(() => setSheetReady(true), 1200);
+      cancel = () => window.clearTimeout(id);
+    }
+    return cancel;
+  }, [reduced, sheetReady]);
 
   const { scrollYProgress } = useScroll({
     target: runwayRef,
@@ -196,6 +208,7 @@ export function SpatialHero() {
   const railOpacity = useTransform(scrollYProgress, [0.02, 0.08, 0.9, 1], [0, 1, 1, 0]);
 
   useMotionValueEvent(scrollYProgress, 'change', (v) => {
+    if (v > 0.02) setSheetReady(true);
     const cleared = v >= 0.5;
     setCoverCleared((prev) => (prev === cleared ? prev : cleared));
   });
@@ -239,12 +252,13 @@ export function SpatialHero() {
         >
           <motion.div
             className="hero-cover__media-enter"
-            initial={reduced ? false : { opacity: 0, scale: 1.06 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.72, ease: EASE_OUT }}
+            initial={reduced ? false : { scale: 1.04 }}
+            animate={{ scale: 1 }}
+            transition={{ duration: 0.55, ease: EASE_OUT }}
           >
             <picture className="hero-cover__picture">
-              <source media="(max-aspect-ratio: 999/1000)" srcSet="/images/events/open-day-01.webp" />
+              <source media="(max-aspect-ratio: 999/1000)" srcSet="/images/events/open-day-01.webp" type="image/webp" />
+              <source srcSet="/images/sidifredj.webp" type="image/webp" />
               <img
                 src="/images/sidifredj.jpg"
                 alt=""
@@ -290,7 +304,7 @@ export function SpatialHero() {
             className="wrap hero-cover__dateline"
             initial={reduced ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.44, delay: reduced ? 0 : 0.42, ease: EASE_OUT }}
+            transition={{ duration: 0.34, delay: reduced ? 0 : 0.14, ease: EASE_OUT }}
           >
             <span className="hero-cover__dateline-season">{t('hero.datelineSeason')}</span>
             <span className="hero-cover__dateline-place">{t('hero.datelinePlace')}</span>
@@ -307,7 +321,7 @@ export function SpatialHero() {
                 className="hero-cover__coverlines"
                 initial={reduced ? false : { opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.46, delay: reduced ? 0 : 0.48, ease: EASE_OUT }}
+                transition={{ duration: 0.36, delay: reduced ? 0 : 0.18, ease: EASE_OUT }}
               >
                 <div className="hero-cover__item">
                   <p className="hero-cover__line">
@@ -329,7 +343,7 @@ export function SpatialHero() {
               style={reduced ? undefined : { opacity: coverLinesOpacity }}
               initial={reduced ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.44, delay: reduced ? 0 : 0.52, ease: EASE_OUT }}
+              transition={{ duration: 0.34, delay: reduced ? 0 : 0.22, ease: EASE_OUT }}
             >
               <span>{t('hero.coverEstDate')}</span>
               <span>{t('hero.coverEstPlace')}</span>
@@ -340,7 +354,7 @@ export function SpatialHero() {
             className="hero-cover__foot"
             initial={reduced ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.44, delay: reduced ? 0 : 0.56, ease: EASE_OUT }}
+            transition={{ duration: 0.34, delay: reduced ? 0 : 0.26, ease: EASE_OUT }}
           >
             <a href="#lab-showcase" onClick={scrollToLab} className="hero-cover__cta">
               <span>{t('hero.ctaMain')}</span>
@@ -378,6 +392,7 @@ export function SpatialHero() {
             total={frames.length}
             scrollYProgress={scrollYProgress}
             reduced={reduced}
+            ready={sheetReady}
           />
         ))}
       </div>

@@ -70,6 +70,8 @@ function ManifestoSection() {
                 alt="Quanto mascot"
                 width="180"
                 height="194"
+                loading="lazy"
+                decoding="async"
                 initial={shouldReduce ? false : { rotate: -6, scale: 0.96 }}
                 animate={{ rotate: 0, scale: 1 }}
                 transition={SPRING_SNAPPY}
@@ -402,25 +404,47 @@ function BoardAutoCarousel() {
     const el = trackRef.current;
     if (!el) return undefined;
 
-    const initCenter = () => {
-      const setWidth = el.scrollWidth / 3;
-      if (setWidth > 0 && el.scrollLeft < 10) el.scrollLeft = setWidth;
+    let setWidth = 0;
+    const measureSetWidth = () => {
+      const next = el.scrollWidth / 3;
+      if (next > 0) setWidth = next;
+      return setWidth;
     };
-    initCenter();
+
+    const initCenter = () => {
+      const w = setWidth || measureSetWidth();
+      if (w > 0 && el.scrollLeft < 10) el.scrollLeft = w;
+    };
 
     const normalizeLoop = () => {
-      const setWidth = el.scrollWidth / 3;
-      if (setWidth <= 0) return;
-      if (el.scrollLeft >= setWidth * 2) el.scrollLeft -= setWidth;
-      else if (el.scrollLeft <= 2) el.scrollLeft += setWidth;
+      const w = setWidth || measureSetWidth();
+      if (w <= 0) return;
+      if (el.scrollLeft >= w * 2) el.scrollLeft -= w;
+      else if (el.scrollLeft <= 2) el.scrollLeft += w;
     };
 
+    measureSetWidth();
+    initCenter();
     el.addEventListener('scroll', normalizeLoop, { passive: true });
 
     let rafId = 0;
     let subpx = 0;
+    let inView = false;
+    let pageVisible = typeof document === 'undefined' || document.visibilityState !== 'hidden';
+
+    const stopLoop = () => {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
     const tick = () => {
-      if (!shouldReduce && !hoverPausedRef.current && !userPausedRef.current && !dragRef.current.active) {
+      if (!inView || !pageVisible || shouldReduce) {
+        rafId = 0;
+        return;
+      }
+      if (!hoverPausedRef.current && !userPausedRef.current && !dragRef.current.active) {
         subpx += 0.75;
         if (subpx >= 1) {
           const step = Math.floor(subpx);
@@ -431,11 +455,55 @@ function BoardAutoCarousel() {
       }
       rafId = requestAnimationFrame(tick);
     };
-    rafId = requestAnimationFrame(tick);
+
+    const syncLoop = () => {
+      if (inView && pageVisible && !shouldReduce) {
+        if (!rafId) rafId = requestAnimationFrame(tick);
+      } else {
+        stopLoop();
+      }
+    };
+
+    const ro = typeof ResizeObserver !== 'undefined'
+      ? new ResizeObserver(() => {
+          measureSetWidth();
+        })
+      : null;
+    if (ro) ro.observe(el);
+
+    const io = typeof IntersectionObserver !== 'undefined'
+      ? new IntersectionObserver(
+          (entries) => {
+            inView = entries.some((entry) => entry.isIntersecting);
+            if (inView) {
+              measureSetWidth();
+              initCenter();
+            }
+            syncLoop();
+          },
+          { rootMargin: '200px 0px' },
+        )
+      : null;
+
+    if (io) {
+      io.observe(el);
+    } else {
+      inView = true;
+      syncLoop();
+    }
+
+    const onVisibilityChange = () => {
+      pageVisible = document.visibilityState !== 'hidden';
+      syncLoop();
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
 
     return () => {
-      cancelAnimationFrame(rafId);
+      stopLoop();
       el.removeEventListener('scroll', normalizeLoop);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      if (ro) ro.disconnect();
+      if (io) io.disconnect();
     };
   }, [shouldReduce]);
 

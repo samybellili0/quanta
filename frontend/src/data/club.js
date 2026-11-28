@@ -196,7 +196,7 @@ export const EXECUTIVE_BOARD = [
  * group: 'institution' | 'club' | 'company'
  */
 export const PARTNERS = [
-  { id: 'u1', name: 'University of Algiers 1', short: 'Algiers 1', group: 'institution', logo: '/logo/univ-algiers1.svg' },
+  { id: 'u1', name: 'University of Algiers 1', short: 'Algiers 1', group: 'institution', logo: '/partners/univ-algiers1.webp' },
   { id: 'fsc', name: 'Faculty of Sciences', short: 'Faculté des Sciences', group: 'institution', logo: '/logo/faculty-sciences.svg' },
   { id: 'craag', name: 'CRAAG', short: 'CRAAG', group: 'institution', logo: '/partners/craag.webp' },
   { id: 'huawei', name: 'Huawei ICT Academy', short: 'Huawei ICT', group: 'company', logo: '/partners/huawei.webp' },

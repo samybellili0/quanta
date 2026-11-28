@@ -287,6 +287,8 @@ export function LaptopLabShowcase() {
                             src={p.cover}
                             alt={p.name}
                             className="mac-img"
+                            loading="lazy"
+                            decoding="async"
                             draggable={false}
                             initial={shouldReduce ? false : { opacity: 0.2, scale: 1.015 }}
                             animate={{ opacity: 1, scale: 1 }}
@@ -356,6 +358,7 @@ export function LaptopLabShowcase() {
                 width="138"
                 height="128"
                 loading="lazy"
+                decoding="async"
               />
             </motion.div>
           </div>
@@ -364,7 +367,7 @@ export function LaptopLabShowcase() {
           <div className="lab-meta">
             <div className="lab-meta__info">
               <div className="lab-meta__title">
-                {p.logo && <img src={p.logo} alt="" width="32" height="32" className="lab-meta__logo" />}
+                {p.logo && <img src={p.logo} alt="" width="32" height="32" loading="lazy" decoding="async" className="lab-meta__logo" />}
                 <h3 dir="ltr">{p.name}</h3>
                 <span className="lab-meta__kicker">{pick(p.kicker)}</span>
               </div>

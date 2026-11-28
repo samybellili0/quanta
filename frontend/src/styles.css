@@ -55,13 +55,7 @@
   --m-out: 240ms;
 }
 
-@font-face {
-  font-family: 'HeroLabBricolage';
-  src: url('/hero-lab/bricolage.woff2') format('woff2');
-  font-weight: 200 800;
-  font-style: normal;
-  font-display: swap;
-}
+/* HeroLabBricolage removed: shares Bricolage Grotesque Variable bundled via Fontsource */
 
 @media (max-width: 640px) {
   :root {
@@ -646,7 +640,7 @@ html[dir='rtl'] .hero-cover-page__shadow {
   will-change: transform;
 }
 .hero-cover__masthead {
-  font-family: 'HeroLabBricolage', 'Bricolage Grotesque Variable', sans-serif;
+  font-family: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, sans-serif;
   font-weight: 800;
   font-size: 21.5vw;
   letter-spacing: -0.055em;
@@ -716,7 +710,7 @@ html[dir='rtl'] .hero-cover__dateline {
   gap: clamp(10px, 1.5vh, 16px);
 }
 .hero-cover__line {
-  font-family: 'HeroLabBricolage', 'Bricolage Grotesque Variable', sans-serif;
+  font-family: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, sans-serif;
   font-weight: 600;
   font-size: clamp(17px, 1rem + 0.9vw, 26px);
   letter-spacing: -0.02em;
@@ -2432,6 +2426,8 @@ html[dir='rtl'] .flap-runway {
   margin-top: clamp(3.5rem, 5vw, 4.75rem);
   padding-top: clamp(2.25rem, 4vw, 3.25rem);
   border-top: 1px solid var(--line);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
 }
 .eco__kicker {
   font-size: var(--t-xs);
@@ -2781,6 +2777,8 @@ html[dir='rtl'] .flap-runway {
   background: var(--surface);
   padding-block: clamp(4rem, 6vw, 5.5rem) clamp(1.85rem, 3vw, 2.75rem);
   overflow: hidden;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 560px;
 }
 .ftr__horizon {
   position: absolute;

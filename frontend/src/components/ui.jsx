@@ -308,9 +308,12 @@ export function Footer() {
           <div className="ftr__brand">
             <img
               className="ftr__seals"
-              src="/logo/quanta-triple-dark.svg"
+              src="/logo/quanta-triple-dark.webp"
               alt="University of Algiers 1, Faculty of Sciences, Quanta Scientific Club"
+              width="506"
+              height="154"
               loading="lazy"
+              decoding="async"
             />
             <p className="ftr__address">{t('footer.address')}</p>
             <a className="ftr__mail" href={`mailto:${CLUB_INFO.email}`}>
