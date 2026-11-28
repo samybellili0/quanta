@@ -1,3 +1,33 @@
 .env
+.env.*
+!.env.example
 node_modules
 dist
+dist-ssr
+*.local
+
+# Local design & production archives kept outside version control
+/QUANTA_*
+/QUANTO_*
+/OSINT/
+/_mag_ref/
+/rebuilt_*
+/space_partial.*
+/*.py
+/*.zip
+/*.jpg
+/*.png
+/*.json
+!package.json
+!package-lock.json
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/vercel.json
+!backend/package.json
+!backend/package-lock.json
+
+# Heavy binaries and currently-hidden magazine assets (keep locally, omit from public GitHub repo)
+frontend/public/downloads/
+frontend/public/arcade/
+frontend/public/magazine/
+frontend/public/hero-lab/readex.woff2

@@ -1,24 +1,22 @@
-# Quanta Multidisciplinaire — club website
+# Quanta Scientific Club — Website & API
 
-React + Vite frontend (`frontend/`) and Express REST API (`backend/`). Registrations flow: React → API → validation/sanitisation → Google Sheets. No admin dashboard.
+Monorepo containing the Quanta Scientific Club website (`frontend/`, React 18 + Vite 5 + React Router 6 + Framer Motion, EN / FR / AR-RTL) and Express REST API (`backend/`).
 
 ## Run
+
 ```bash
 npm run install:all                    # root + backend + frontend deps
-cp backend/.env.example backend/.env   # then fill in values
+cp backend/.env.example backend/.env   # configure backend credentials
 npm run dev                            # API :5000, site :5173 (Vite proxies /api)
 ```
 
-## Google Sheets
-1. Google Cloud: create a project, enable **Google Sheets API**, create a **service account**, download its JSON key.
-2. Create a Sheet with a tab named `Registrations`; share it (Editor) with the service-account email.
-3. In `backend/.env` set `GOOGLE_SHEET_ID`, `GOOGLE_SERVICE_ACCOUNT_EMAIL`, `GOOGLE_PRIVATE_KEY` (quoted, newlines as `\n`).
-Columns: timestamp, name, email, phone, university, field, year, interests, motivation, GitHub, LinkedIn.
+## Frontend (`frontend/`)
 
-## Content
-- **Events:** `backend/src/services/events.js`; images in `frontend/public/images/`.
-- **Logo:** `frontend/public/logo/quanta-logo.png` (placeholder shows until then).
-- **Stats, team, contact/social links:** `frontend/src/sections/Static.jsx` (placeholders marked).
+- Self-contained React + Vite app in EN / FR / AR (`RTL`).
+- Routes: `/`, `/activities`, `/activities/:id`, `/lab`, `/lab/:slug`, `/qscience`, `/team`, `/team/:id`, `/join`.
+- See [frontend/README.md](frontend/README.md) for content structure, heavy game binaries setup, and Vercel rewrite rules (`frontend/vercel.json`).
+- Deploy `frontend/dist` (`npm run build --prefix frontend`) on Vercel or any static host (set Root Directory to `frontend`).
 
-## Deploy
-`npm run build --prefix frontend` and host `frontend/dist` (Netlify/Vercel/Nginx). Run `backend` with `npm start`, set `FRONTEND_URL` to the site origin, and route `/api` to it.
+## Backend (`backend/`)
+
+Express API handling Google Sheets registrations and club events (`backend/src/services/events.js`). Never commit real keys to `backend/.env` or `backend/.env.example`.

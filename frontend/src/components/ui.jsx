@@ -1,0 +1,368 @@
+import { useEffect, useRef, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { ArrowLeft, ArrowRight, ArrowUp, Check, ChevronDown, Globe, Menu, Plus, X } from 'lucide-react';
+import { useLang, LANGS, LANG_NAMES, LANG_SHORT } from '../i18n.jsx';
+import { CLUB_INFO } from '../data/club.js';
+import { PROJECTS } from '../data/projects.js';
+import { EASE_OUT_EXPO, Magnetic, SPRING_SNAPPY } from './MotionPrimitives.jsx';
+
+export function DirArrow({ size = 16, className = '' }) {
+  const { isRTL } = useLang();
+  const Icon = isRTL ? ArrowLeft : ArrowRight;
+  return <Icon size={size} strokeWidth={1.7} className={`dir-arrow ${className}`} aria-hidden="true" />;
+}
+
+export function Frame({ src, alt = '', ratio = '3 / 2', label, className = '', eager = false, fit = 'cover' }) {
+  const [broken, setBroken] = useState(false);
+  const { t } = useLang();
+  const empty = !src || broken;
+
+  return (
+    <div className={`frame ${empty ? 'frame--empty' : ''} ${className}`} style={{ aspectRatio: ratio }}>
+      {empty ? (
+        <span className="frame__empty" role="img" aria-label={alt || t('acts.noPhoto')}>
+          <Plus size={18} strokeWidth={1.5} aria-hidden="true" />
+          <span>{label || t('acts.noPhoto')}</span>
+        </span>
+      ) : (
+        <img
+          src={src}
+          alt={alt}
+          loading={eager ? 'eager' : 'lazy'}
+          decoding="async"
+          onError={() => setBroken(true)}
+          style={{ objectFit: fit }}
+        />
+      )}
+    </div>
+  );
+}
+
+const STATUS_URL = 'https://firestore.googleapis.com/v1/projects/quanta-a9d5c/databases/(default)/documents/settings/recruitment';
+let cache = null;
+
+export function useRecruitment() {
+  const [state, setState] = useState(cache || { status: 'paused', loading: true });
+  useEffect(() => {
+    if (cache) return undefined;
+    let alive = true;
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 3000);
+    fetch(STATUS_URL, { signal: ctrl.signal })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => {
+        const s = j?.fields?.status?.stringValue;
+        cache = { status: ['open', 'paused', 'closed'].includes(s) ? s : 'paused', loading: false };
+      })
+      .catch(() => {
+        cache = { status: 'paused', loading: false };
+      })
+      .finally(() => {
+        clearTimeout(timer);
+        if (alive) setState(cache);
+      });
+    return () => { alive = false; };
+  }, []);
+  return state;
+}
+
+export function StatusPill({ quiet = false }) {
+  const { status, loading } = useRecruitment();
+  const { t } = useLang();
+  return (
+    <span className={`pill pill--${loading ? 'loading' : status} ${quiet ? 'pill--quiet' : ''}`}>
+      <span className="pill__dot" aria-hidden="true" />
+      <span>{loading ? t('status.loading') : t(`status.${status}`)}</span>
+    </span>
+  );
+}
+
+/**
+ * Single Compact Language Button + Popover Menu (EN / FR / ع).
+ */
+export function LangSeg({ placement = 'bottom' }) {
+  const { lang, setLang, t } = useLang();
+  const [open, setOpen] = useState(false);
+  const wrapRef = useRef(null);
+  const shouldReduce = useReducedMotion();
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const onPointer = (e) => {
+      if (wrapRef.current && !wrapRef.current.contains(e.target)) {
+        setOpen(false);
+      }
+    };
+    const onKey = (e) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('pointerdown', onPointer);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('pointerdown', onPointer);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
+
+  return (
+    <div ref={wrapRef} className={`langmenu langmenu--${placement}`}>
+      <button
+        type="button"
+        className={`langbtn ${open ? 'is-open' : ''}`}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-label={`${t('nav.lang')}: ${LANG_NAMES[lang]}`}
+        onClick={() => setOpen((v) => !v)}
+      >
+        <Globe size={14} strokeWidth={1.75} aria-hidden="true" />
+        <span className="langbtn__code" lang={lang}>{LANG_SHORT[lang]}</span>
+        <ChevronDown size={13} strokeWidth={1.8} className="langbtn__chev" aria-hidden="true" />
+      </button>
+
+      <AnimatePresence>
+        {open && (
+          <motion.ul
+            role="listbox"
+            aria-label={t('nav.lang')}
+            className="langmenu__list"
+            initial={shouldReduce ? false : { opacity: 0, y: placement === 'top' ? 6 : -6, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={shouldReduce ? { opacity: 0 } : { opacity: 0, y: placement === 'top' ? 4 : -4, scale: 0.98 }}
+            transition={{ duration: 0.16, ease: EASE_OUT_EXPO }}
+          >
+            {LANGS.map((l) => {
+              const on = lang === l;
+              return (
+                <li key={l} role="option" aria-selected={on}>
+                  <button
+                    type="button"
+                    lang={l}
+                    className={`langmenu__item ${on ? 'is-on' : ''}`}
+                    onClick={() => {
+                      setLang(l);
+                      setOpen(false);
+                    }}
+                  >
+                    <span>{LANG_NAMES[l]}</span>
+                    {on && <Check size={14} strokeWidth={2} aria-hidden="true" />}
+                  </button>
+                </li>
+              );
+            })}
+          </motion.ul>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+export const NAV = [
+  ['/activities', 'nav.activities'],
+  ['/lab', 'nav.lab'],
+  ['/qscience', 'nav.qscience'],
+  ['/team', 'nav.team'],
+];
+
+/**
+ * Full-Width Architectural Header aligned strictly to `.wrap` left/right edges
+ * (Figma / Linear / x.ai standard — zero floating pill clutter).
+ */
+export function Header() {
+  const { t } = useLang();
+  const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
+  const shouldReduce = useReducedMotion();
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (!open) return undefined;
+    const onKey = (e) => { if (e.key === 'Escape') setOpen(false); };
+    addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = '';
+      removeEventListener('keydown', onKey);
+    };
+  }, [open]);
+
+  return (
+    <header className="nav-hdr">
+      <a className="skip" href="#main">{t('nav.skip')}</a>
+
+      <div className="wrap nav-bar">
+        <Link to="/" className="nav-brand" aria-label="Quanta">
+          <img src="/logo/quanta-atom-white.svg" alt="" width="24" height="24" />
+          <span dir="ltr">Quanta</span>
+        </Link>
+
+        <nav className="nav-links" aria-label="Main">
+          {NAV.map(([to, key]) => {
+            const active = pathname === to || pathname.startsWith(`${to}/`);
+            return (
+              <NavLink
+                key={to}
+                to={to}
+                className={`nav-link ${active ? 'is-active' : ''}`}
+              >
+                <span>{t(key)}</span>
+                {active && (
+                  <motion.span
+                    layoutId="nav-active-bar"
+                    className="nav-link__bar"
+                    transition={SPRING_SNAPPY}
+                  />
+                )}
+              </NavLink>
+            );
+          })}
+        </nav>
+
+        <div className="nav-end">
+          <LangSeg placement="bottom" />
+          <Link to="/join" className="btn btn--glow btn--small nav-join">
+            <span>{t('nav.join')}</span>
+          </Link>
+          <button
+            type="button"
+            className="nav-burger"
+            aria-expanded={open}
+            aria-controls="mobile-sheet"
+            aria-label={open ? t('nav.close') : t('nav.menu')}
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? <X size={20} strokeWidth={1.8} aria-hidden="true" /> : <Menu size={20} strokeWidth={1.8} aria-hidden="true" />}
+          </button>
+        </div>
+      </div>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            id="mobile-sheet"
+            className="sheet"
+            initial={shouldReduce ? false : { opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={shouldReduce ? { opacity: 0 } : { opacity: 0, y: -10 }}
+            transition={{ duration: 0.22, ease: EASE_OUT_EXPO }}
+          >
+            <nav className="wrap sheet__nav" aria-label="Mobile">
+              <NavLink to="/" end>{t('nav.home')}</NavLink>
+              {NAV.map(([to, key]) => (
+                <NavLink key={to} to={to}>{t(key)}</NavLink>
+              ))}
+              <NavLink to="/join">{t('nav.join')}</NavLink>
+            </nav>
+            <div className="wrap sheet__foot">
+              <StatusPill />
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
+  );
+}
+
+export function Footer() {
+  const { t } = useLang();
+  const shouldReduce = useReducedMotion();
+
+  const scrollTop = () => {
+    window.scrollTo({ top: 0, behavior: shouldReduce ? 'auto' : 'smooth' });
+  };
+
+  return (
+    <footer className="ftr">
+      <div className="ftr__horizon" aria-hidden="true" />
+      <div className="wrap">
+        <div className="ftr__hero">
+          <div className="ftr__headline">
+            <p className="kicker">{t('home.closeKicker')}</p>
+            <p className="ftr__motto">{t('footer.motto')}</p>
+            <div className="ftr__actions">
+              <Magnetic>
+                <Link to="/join" className="btn btn--glow btn--big">
+                  <span>{t('hero.ctaJoin')}</span>
+                  <DirArrow size={16} />
+                </Link>
+              </Magnetic>
+              <StatusPill quiet />
+            </div>
+          </div>
+
+          <div className="ftr__mascot" aria-hidden="true">
+            <img
+              src="/images/quanto/quanto-obsidian.webp"
+              alt=""
+              width="148"
+              height="160"
+              loading="lazy"
+            />
+          </div>
+        </div>
+
+        <div className="ftr__grid">
+          <div className="ftr__brand">
+            <img
+              className="ftr__seals"
+              src="/logo/quanta-triple-dark.svg"
+              alt="University of Algiers 1, Faculty of Sciences, Quanta Scientific Club"
+              loading="lazy"
+            />
+            <p className="ftr__address">{t('footer.address')}</p>
+            <a className="ftr__mail" href={`mailto:${CLUB_INFO.email}`}>
+              <bdi dir="ltr">{CLUB_INFO.email}</bdi>
+            </a>
+          </div>
+
+          <nav aria-label={t('footer.explore')}>
+            <h2 className="ftr__label">{t('footer.explore')}</h2>
+            <ul>
+              {[...NAV, ['/join', 'nav.join']].map(([to, key]) => (
+                <li key={to}><Link to={to}>{t(key)}</Link></li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label={t('footer.projects')}>
+            <h2 className="ftr__label">{t('footer.projects')}</h2>
+            <ul>
+              {PROJECTS.map((p) => (
+                <li key={p.slug}>
+                  <Link to={`/lab/${p.slug}`}><bdi dir="ltr">{p.name}</bdi></Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div>
+            <h2 className="ftr__label">{t('footer.follow')}</h2>
+            <ul>
+              {CLUB_INFO.socials.map((s) => (
+                <li key={s.id}>
+                  <a href={s.url} target="_blank" rel="noopener noreferrer">
+                    <bdi dir="ltr">{{ instagram: 'Instagram', facebook: 'Facebook', linkedin: 'LinkedIn' }[s.id]}</bdi>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div className="ftr__base">
+          <span>© <bdi dir="ltr">2022–2026</bdi> · {t('footer.rights')}</span>
+          <div className="ftr__base-end">
+            <LangSeg placement="top" />
+            <button type="button" className="ftr__top" onClick={scrollTop} aria-label={t('nav.top')}>
+              <span>{t('nav.top')}</span>
+              <ArrowUp size={14} strokeWidth={1.8} aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}

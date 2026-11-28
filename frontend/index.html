@@ -1,21 +1,30 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" dir="ltr">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/png" href="/logo/quanta-logo.png" />
-    <title>Quanta Multidisciplinaire — Scientific Club | Université d'Alger 1</title>
-    <meta name="description" content="Official website of Quanta Scientific Club at Université d'Alger 1 (Faculté des Sciences). Exploring physics, mathematics, AI, astronomy, and engineering." />
-
-    <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-
-    <!-- Anti-AI / Anti-LLM Scraping Meta Directives -->
-    <meta name="robots" content="noai, noimageai" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Quanta Scientific Club | University of Algiers 1</title>
+    <meta name="description" content="Quanta is the student science club of the Faculty of Sciences, University of Algiers 1: activities, Quanta Lab projects and the Qscience magazine." />
+    <meta name="theme-color" content="#07090D" />
+    <link rel="icon" type="image/png" href="/logo/favicon.png" />
+    <meta property="og:title" content="Quanta Scientific Club" />
+    <meta property="og:description" content="Curious minds, real impact. Faculty of Sciences, University of Algiers 1." />
+    <meta property="og:image" content="/og.jpg" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      (function () {
+        try {
+          var q = new URLSearchParams(location.search).get('lang');
+          var s = localStorage.getItem('quanta_lang');
+          var l = ['en', 'fr', 'ar'].indexOf(q) > -1 ? q : (['en', 'fr', 'ar'].indexOf(s) > -1 ? s : 'en');
+          document.documentElement.lang = l;
+          document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body class="bg-[#050811] text-slate-100 antialiased selection:bg-cyan-500/30 selection:text-cyan-200 min-h-screen">
+  <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

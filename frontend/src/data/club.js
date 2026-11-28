@@ -1,186 +1,376 @@
-// Source: Quanta Club Official Repository (https://github.com/samybellili0/quanta)
+// Core institutional data for Quanta Scientific Club (Algiers 1 · Faculty of Sciences).
+// All bilingual/trilingual text uses { en, fr, ar } records resolved via useLang().pick().
 
-export const STATS = [
-  ['+200', 'Members'],
-  ['+70', 'Scientific activities'],
-  ['+10', 'Major events'],
-  ['∞', 'Curiosity'],
-];
-
-export const DOMAINS = [
-  ['physics', 'Physics', 'Explore the laws that describe our universe.'],
-  ['math', 'Mathematics', 'From abstract structures to real-world applications.'],
-  ['cs', 'Computer Science', 'Programming, algorithms, AI and computational thinking.'],
-  ['astronomy', 'Astronomy', 'Discover the universe beyond Earth.'],
-  ['engineering', 'Engineering', 'Transform scientific ideas into practical solutions.'],
-  ['stem', 'STEM', 'Interdisciplinary learning, experimentation and innovation.'],
-];
-
-export const ACTS = [
-  'Scientific workshops',
-  'Physics experiments',
-  'Programming workshops',
-  'Astronomy nights',
-  'Scientific conferences',
-  'Hackathons',
-  'Competitions',
-  'Debates',
-  'Research discussions',
-  'STEM outreach',
-  'Student projects',
-];
-
-export const TEAM = [
-  ['Ahmed Farah Abrar', 'President', ''],
-  ['Akram Foudili', 'Vice President', ''],
-  ['Lahmar Amira', 'Secretary General', ''],
-  ['Kaouther Benkacir', 'Human Resources & Internal Development Manager', ''],
-  ['Bellili Samy', 'IT Manager', ''],
-  ['Dahmani Imene', 'External Relations Manager', ''],
-  ['Safa Benouaret', 'Event Manager', ''],
-  ['Lyna Larbi', 'Media And Marketing', ''],
-];
+export const CLUB_INFO = {
+  foundedIso: '2022-04-16',
+  email: 'quantaclubdz@gmail.com',
+  portalUrl: 'https://quanta-registrations.web.app/',
+  quantersUrl: 'https://quanters.web.app',
+  socials: [
+    { id: 'instagram', label: '@quanta_club', url: 'https://www.instagram.com/quanta_club/' },
+    { id: 'facebook', label: 'Facebook · quantaclubdz', url: 'https://www.facebook.com/quantaclubdz' },
+    { id: 'linkedin', label: 'LinkedIn · quantaclubdz', url: 'https://www.linkedin.com/company/quantaclubdz/home/' },
+  ],
+};
 
 export const DEPARTMENTS = [
   {
-    id: 'events',
-    name: 'Events & Scientific Activities',
-    def: "Plans and runs the club's major projects and field events, and supervises the scientific teams. Led by the Event Manager with a Co-Manager.",
+    id: 'events-stem',
+    code: 'D-01',
+    lead: 'Benouaret Safa',
+    title: { en: 'Events & Scientific Activities', fr: 'Événements & Activités Scientifiques', ar: 'الفعاليات والأنشطة العلمية' },
+    role: {
+      en: 'Flagship summits, STEM workshops, summer camps, and competition logistics across the 6 science teams.',
+      fr: 'Grands événements, ateliers STEM, camps d’été et coordination des 6 équipes scientifiques.',
+      ar: 'تنظيم التظاهرات الكبرى، الورشات المخبرية، المخيمات الصيفية والإشراف على الفرق العلمية.',
+    },
   },
   {
     id: 'hr',
-    name: 'HR & Internal Development',
-    def: 'Recruits and trains members, runs the points system, announces the Member of the Month, organizes onboarding bootcamps, academic care against burnout, and the alumni network.',
+    code: 'D-02',
+    lead: 'Benkacir Kaouther',
+    title: { en: 'Human Resources & Development', fr: 'Ressources Humaines & Développement', ar: 'الموارد البشرية والتطوير الداخلي' },
+    role: {
+      en: 'Trainee onboarding, buddy mentorship, 1-month probation follow-up, volunteer hour tracking, and wellbeing.',
+      fr: 'Intégration des stagiaires, parrainage, période probatoire d’un mois, suivi des badges et cohésion.',
+      ar: 'إدماج الأعضاء الجدد، نظام المرشد الرفيق، فترة التأهيل الشهرية، ومتابعة شارات الجدارة.',
+    },
   },
   {
-    id: 'external',
-    name: 'External Relations & Sponsorship',
-    def: 'Coordinates with other clubs, companies and institutions, secures sponsorships and internships, and respects every deadline agreed with sponsors.',
+    id: 'finance-logistics',
+    code: 'D-03',
+    lead: 'Foudili Akram',
+    title: { en: 'Finance, Logistics & Equipment', fr: 'Finances, Logistique & Équipement', ar: 'المالية واللوجستيات والعتاد' },
+    role: {
+      en: 'Budget forecasts, audited invoicing, equipment inventory, auditorium booking, and administrative clearances.',
+      fr: 'Budgets prévisionnels, facturation transparente, inventaire matériel et autorisations de salles.',
+      ar: 'إعداد الميزانيات التقديرية، توثيق الفواتير، جرد العتاد واستصدار تراخيص القاعات.',
+    },
+  },
+  {
+    id: 'relex',
+    code: 'D-04',
+    lead: 'Dahmani Imene',
+    title: { en: 'External Relations & Sponsorship', fr: 'Relations Extérieures & Sponsoring', ar: 'العلاقات الخارجية والشراكات' },
+    role: {
+      en: 'Inter-university networking, institutional partnerships (CRAAG, Huawei), sponsorship decks, and internship sourcing.',
+      fr: 'Partenariats académiques et industriels (CRAAG, Huawei), dossiers de sponsoring et stages étudiants.',
+      ar: 'التشبيك مع الجامعات ومراكز البحث، ملفات الرعاية، واستقطاب المحاضرين وفرص التربص.',
+    },
   },
   {
     id: 'media',
-    name: 'Marketing & Media',
-    def: 'Owns the visual identity, graphic design, photo and video production, official social accounts, science popularization and event coverage.',
+    code: 'D-05',
+    lead: 'Larbi Lyna',
+    title: { en: 'Media & Digital Marketing', fr: 'Média & Communication Digitale', ar: 'الإعلام والتسويق الرقمي' },
+    role: {
+      en: 'Visual identity systems, event photography & coverage, documentary video editing, and science editorial storytelling.',
+      fr: 'Charte graphique, reportages photo/vidéo, production audiovisuelle et vulgarisation scientifique.',
+      ar: 'الهوية البصرية، التغطية الإعلامية والتصوير، الإنتاج السمعي البصري، وصناعة المحتوى العلمي.',
+    },
   },
   {
     id: 'it',
-    name: 'Technical Solutions & IT',
-    def: 'Supports hackathons and technical competitions, builds and maintains the website, membership database and automation tools.',
+    code: 'D-06',
+    lead: 'Bellili Samy',
+    title: { en: 'IT & Technical Solutions', fr: 'IT & Solutions Numériques', ar: 'تكنولوجيا المعلومات والحلول الرقمية' },
+    role: {
+      en: 'Hackathon platforms, CTF cloud infrastructure, registration portals, official web platform, and QUANTERS ERP.',
+      fr: 'Infrastructure CTF & hackathons, portails d’inscription, site officiel et écosystème QUANTERS.',
+      ar: 'تطوير المواقع والمنصات الرقمية، البنية السحابية لمسابقات CTF، ونظام QUANTERS لإدارة النادي.',
+    },
   },
 ];
 
-export const TEAMS = [
-  ['astro-physics', 'Astronomy & Physics'],
-  ['math', 'Mathematics'],
-  ['ai-cs', 'AI & Computer Science'],
-  ['life-sciences', 'Life Sciences & Biology'],
-  ['chem-materials', 'Chemistry & Materials'],
+// Six science teams, as printed in Qscience 01 (p. 05).
+export const SCIENTIFIC_TEAMS = [
+  { id: 't-astro', en: 'Astronomy & Astrophysics', fr: 'Astronomie & Astrophysique', ar: 'الفلك والفيزياء الفلكية' },
+  { id: 't-cs', en: 'Computer Science & AI', fr: 'Informatique & IA', ar: 'علوم الحاسوب والذكاء الاصطناعي' },
+  { id: 't-math', en: 'Mathematics & Modelling', fr: 'Mathématiques & Modélisation', ar: 'الرياضيات والنمذجة' },
+  { id: 't-bio', en: 'Biology & Life Sciences', fr: 'Biologie & Sciences de la vie', ar: 'البيولوجيا وعلوم الحياة' },
+  { id: 't-health', en: 'Health Sciences & Biophysics', fr: 'Sciences de la santé & Biophysique', ar: 'العلوم الصحية والفيزياء الحيوية' },
+  { id: 't-chem', en: 'Chemistry & Materials', fr: 'Chimie & Matériaux', ar: 'الكيمياء والمواد' },
 ];
 
-export const EVENTS = [
+/**
+ * TEAM — shown on /team and /team/:id.
+ * Each person gets their own page automatically. To add someone, copy an entry:
+ *   group: 'board' (executive board) — other groups can be added later (e.g. 'members')
+ *   image: '/images/board/<id>.webp' or '' for an empty frame
+ *   bio:   { en, fr, ar } or null;  links: [{ label, url }]
+ */
+export const EXECUTIVE_BOARD = [
   {
-    id: 'Wissam',
-    title: 'Wissam Al-Alim 16th Edition: Guest of Honour',
-    description:
-      'Quanta Club accepted an official invitation to participate as guests of honor at the 16th national intellectual event, "Wisam Al-Alem" (Medal of the Scholar), held at the Cultural Center. The event offered a great opportunity to connect with leading researchers and scholars, highlight the club\'s efforts in spreading scientific culture among youth, and reaffirm the university mission as a beacon of cultural and intellectual enlightenment.',
-    date: '2026-12-10',
-    location: 'Cultural Center',
-    category: 'General',
-    image: '',
-    featured: true,
-    registrationUrl: '',
+    id: 'farah',
+    name: 'Ahmed Farah Abrar',
+    role: { en: 'President', fr: 'Présidente du Club', ar: 'رئيسة النادي' },
+    department: { en: 'Executive Desk', fr: 'Bureau Exécutif', ar: 'المكتب التنفيذي' },
+    field: 'L3 Informatique · ISIL',
+    group: 'board',
+    bio: null,
+    links: [],
+    image: '/images/board/farah.webp',
   },
   {
-    id: 'astro',
-    title: 'Astro x Camp Workshops',
-    description:
-      'Following an official invitation from the Astrotech club at the Higher National School of Computer Science (ESI), Quanta Club took part in the Astrotech Camp through an informational booth and an interactive scientific workshop. The booth featured practical applications of space science and its intersections with data science and algorithms. Club members engaged with ESI students through live demonstrations and exploratory programming discussions.',
-    date: '2026-12-13',
-    location: 'ESI',
-    category: 'Astronomy',
-    image: '/images/event-astro.jpg',
-    featured: false,
-    registrationUrl: '',
+    id: 'akram',
+    name: 'Foudili Akram',
+    role: { en: 'Vice President · Finance & Logistics', fr: 'Vice-président · Finances & Logistique', ar: 'نائب الرئيس · المالية واللوجستيات' },
+    department: { en: 'Executive Desk & Treasury', fr: 'Bureau Exécutif & Trésorerie', ar: 'المكتب التنفيذي والمالية' },
+    field: 'L2 Informatique',
+    group: 'board',
+    bio: null,
+    links: [],
+    image: '/images/board/akram.webp',
   },
   {
-    id: 'hackathon',
-    title: 'Quanta CTF Competition: Advanced Cybersecurity Challenge',
-    description:
-      'The club organized the university’s largest cybersecurity event, spanning two consecutive days at the Central Library (featuring 24 hours of non-stop coding). Participating teams competed to solve complex technical challenges across domains including: Web Exploitation, Reverse Engineering, Cryptography, Digital Forensics, and Binary Exploitation. The club provided high-level technical mentorship and an advanced cloud platform. The competition concluded with an award ceremony honoring and awarding prizes to top-performing teams.',
-    date: '2026-02-12',
-    location: 'University of Algiers 1 BUA',
-    category: 'Competition',
-    image: '/images/ctf.jpeg',
-    featured: false,
-    registrationUrl: '',
+    id: 'amira',
+    name: 'Lahmar Amira',
+    role: { en: 'Secretary General', fr: 'Secrétaire Générale', ar: 'الأمينة العامة' },
+    department: { en: 'Executive Desk · Governance', fr: 'Bureau Exécutif · Gouvernance', ar: 'المكتب التنفيذي · الأمانة العامة' },
+    field: 'Master 1 · Microbiologie',
+    group: 'board',
+    bio: null,
+    links: [],
+    image: '/images/board/amira.webp',
   },
   {
-    id: 'iftar',
-    title: 'Faculty Community Iftar & Pre-Iftar Interactive Activities',
-    description:
-      'During the holy month of Ramadan, Quanta Club, in coordination with the Deanship of the Faculty of Sciences and sister clubs, initiated the organization of a major community Iftar banquet. The meal was preceded by entertainment sessions and interactive trivia competitions that brought joy and delight to the attendees. Hundreds of students and professors gathered around a single table, reflecting the values of brotherhood and solidarity within the university community.',
-    date: '2026-03-12',
-    location: 'University of Algiers 1',
-    category: 'General',
-    image: '/images/iftar.jpeg',
-    featured: false,
-    registrationUrl: '',
+    id: 'kaouther',
+    name: 'Benkacir Kaouther',
+    role: { en: 'HR Manager', fr: 'Responsable Ressources Humaines', ar: 'مسؤولة الموارد البشرية' },
+    department: { en: 'HR & Internal Development', fr: 'RH & Développement Interne', ar: 'الموارد البشرية والتطوير الداخلي' },
+    field: 'L2 Physique',
+    group: 'board',
+    bio: null,
+    links: [],
+    image: '/images/board/kaouther.webp',
   },
   {
-    id: 'RTS',
-    title: 'Race To Space 4',
-    description:
-      'The 4th edition of the "Race to Space 4" event stands out as the premier astronomy gathering in Algiers. It attracted over 150 students and researchers for an intensive, two-day scientific journey across the Ibn Baattouch Auditorium, the Letters Complex, and Auditorium A. The event featured high-level lectures by experts from the Research Center in Astronomy, Astrophysics and Geophysics (CRAAG) and the Algerian Radio Amateurs Association (ARA), alongside live telescope observation workshops and practical exhibitions on space communication.',
-    date: '2026-04-21',
-    time: '09:00',
-    location: "Université d'Alger 1",
-    category: 'Astronomy',
-    image: '/images/RTS4.jpeg',
-    featured: false,
-    registrationUrl: '',
+    id: 'safa',
+    name: 'Benouaret Safa',
+    role: { en: 'Events & Science Manager', fr: 'Responsable Événements & Sciences', ar: 'مسؤولة الفعاليات والأنشطة العلمية' },
+    department: { en: 'Events & STEM Teams', fr: 'Événements & Équipes STEM', ar: 'الفعاليات والأنشطة العلمية' },
+    field: 'L2 Informatique',
+    group: 'board',
+    bio: null,
+    links: [],
+    image: '/images/board/safa.webp',
   },
   {
-    id: 'WTP',
-    title: 'Week to Peak',
-    description:
-      'Mid-June marked the hosting of the second edition of the flagship training event, "Week to Peak," a series of advanced training workshops covering Generative AI applications across four tracks: Day 1 (June 15): Creative Design with AI — Design and visual asset generation. Day 2 (June 17): Prompt Engineering: How to Talk to AI — Prompt engineering and smart interaction. Day 3 (June 18): AI in Research and Studies — Utilizing AI in academic research and paper analysis. Day 4 (June 20): AI in Coding: Smarter Development — Smart programming and accelerating software development.',
-    date: '2026-06-15',
-    location: 'University of Algiers 1',
-    category: 'STEM',
-    image: '/images/event-hack.jpg',
-    featured: false,
-    registrationUrl: '',
+    id: 'lyna',
+    name: 'Larbi Lyna',
+    role: { en: 'Media & Digital Marketing Manager', fr: 'Responsable Média & Communication', ar: 'مسؤولة الإعلام والتسويق الرقمي' },
+    department: { en: 'Media & Design', fr: 'Média & Design', ar: 'الإعلام والتسويق' },
+    field: 'L3 Physique Fondamentale',
+    group: 'board',
+    bio: null,
+    links: [],
+    image: '/images/board/lyna.webp',
   },
   {
-    id: 'QSSC3',
-    title: 'Quanta Summer Camp 3',
-    description:
-      'Quanta Club concluded its event-filled academic year by organizing the third edition of the Quanta Summer Camp, serving as a unique model for experiential learning and youth innovation. Over 10 full days of comprehensive, immersive technological training, an elite group of students from science faculties and Algerian universities participated in specialized workshops and rapid prototyping labs. Together, they developed integrated engineering and software solutions to tackle real-world challenges in robotics, renewable energy, and artificial intelligence.',
-    date: '2026-07-06',
-    location: 'University of Algiers 1',
-    category: 'STEM',
-    image: '/images/qssc3.jpg',
-    featured: false,
-    registrationUrl: '',
+    id: 'samy',
+    name: 'Bellili Samy',
+    role: { en: 'IT Manager', fr: 'Responsable Solutions IT', ar: 'مسؤول تكنولوجيا المعلومات' },
+    department: { en: 'IT & Technical Solutions', fr: 'IT & Solutions Numériques', ar: 'تكنولوجيا المعلومات' },
+    field: 'L2 Mathématiques',
+    group: 'board',
+    bio: null,
+    links: [],
+    image: '/images/board/samy.webp',
   },
   {
-    id: 'CRAAG',
-    title: 'Solar Eclipse Observation with CRAAG at Sidi Fredj',
-    description:
-      'As a grand finale to its academic year activities, Quanta Club, in official partnership with the Research Center in Astronomy, Astrophysics and Geophysics (CRAAG), organized a major scientific event in Sidi Fredj to track and observe the partial solar eclipse. The event featured setting up telescopes equipped with certified safe solar filters, distributing specialized eclipse glasses to hundreds of attendees, and delivering physics explanations by CRAAG researchers alongside club members covering celestial mechanics. The event took place amid widespread media coverage and exceptional public engagement.',
-    date: '2026-08-12',
-    location: 'Sidi Fredj',
-    category: 'Astronomy',
-    image: '/images/sidifredj.jpg',
-    featured: false,
-    registrationUrl: '',
+    id: 'imene',
+    name: 'Dahmani Imene',
+    role: { en: 'External Relations Manager', fr: 'Responsable Relations Extérieures', ar: 'مسؤولة العلاقات الخارجية والشراكات' },
+    department: { en: 'External Relations · Relex', fr: 'Relations Extérieures · Relex', ar: 'العلاقات الخارجية' },
+    field: 'L2 Chimie',
+    group: 'board',
+    bio: null,
+    links: [],
+    image: '/images/board/imene.webp',
   },
 ];
 
-export const SOCIALS = [
-  ['Instagram', 'https://www.instagram.com/quanta_club/'],
-  ['Facebook', 'https://www.facebook.com/quantaclubdz'],
-  ['LinkedIn', 'https://www.linkedin.com/company/quantaclubdz/home/'],
+/**
+ * PARTNERS — "Who we work with". Drop a logo file in public/partners/ and set `logo`.
+ * Partners without a logo show their name as a clean wordmark until the file is added.
+ * group: 'institution' | 'club' | 'company'
+ */
+export const PARTNERS = [
+  { id: 'u1', name: 'University of Algiers 1', short: 'Algiers 1', group: 'institution', logo: '/logo/univ-algiers1.svg' },
+  { id: 'fsc', name: 'Faculty of Sciences', short: 'Faculté des Sciences', group: 'institution', logo: '/logo/faculty-sciences.svg' },
+  { id: 'craag', name: 'CRAAG', short: 'CRAAG', group: 'institution', logo: '/partners/craag.webp' },
+  { id: 'huawei', name: 'Huawei ICT Academy', short: 'Huawei ICT', group: 'company', logo: '/partners/huawei.webp' },
+  { id: 'pixelio', name: 'Pixelio', short: 'Pixelio', group: 'company', logo: '/partners/pixelio.webp', logoOnly: true },
+  { id: 'taleed', name: 'Taleed Foundation', short: 'Taleed', group: 'institution', logo: '/partners/taleed.webp' },
+  { id: 'ara', name: 'Algerian Radio Amateurs', short: 'ARA', group: 'institution', logo: '/partners/ara.webp' },
+  { id: 'dai', name: 'Dar Al-Dhakaa Al-Istinaai (AI House)', short: 'AI House · Algiers 1', group: 'institution', logo: '' },
+  { id: 'kouba', name: 'National High School of Mathematics, Kouba', short: 'Lycée Maths Kouba', group: 'institution', logo: '' },
+  { id: 'asa-blida', name: 'Astronomy Association of Blida', short: 'ASA Blida', group: 'institution', logo: '/partners/asa-blida.webp' },
+  { id: 'asa-douera', name: 'Astronomy Association of Douera', short: 'ASA Douera', group: 'institution', logo: '' },
+  { id: 'open-source', name: 'Open Source Club', short: 'Open Source Club', group: 'club', logo: '/partners/open-source.webp' },
+  { id: 'hope-buds', name: 'Hope Buds Club', short: 'Hope Buds', group: 'club', logo: '/partners/hope-buds.webp' },
+  { id: 'physica', name: 'Physica Club (USTHB)', short: 'Physica', group: 'club', logo: '/partners/physica.webp' },
+  { id: 'meca', name: 'MECA Club (USTHB)', short: 'MECA', group: 'club', logo: '/partners/meca.webp' },
+  { id: 'astrotech', name: 'Astrotech Club (ESI)', short: 'Astrotech', group: 'club', logo: '/partners/astrotech.webp' },
+  { id: 'mecaholics', name: 'Mecaholics (ENSTA)', short: 'Mecaholics', group: 'club', logo: '/partners/mecaholics.webp' },
+  { id: 'cias', name: 'CIAS Club Blida', short: 'CIAS', group: 'club', logo: '/partners/cias.webp' },
+  { id: 'ast', name: 'AST Club (Sidi Abdellah)', short: 'AST', group: 'club', logo: '/partners/ast.webp' },
+  { id: 'data-science', name: 'Data Science Club', short: 'Data Science Club', group: 'club', logo: '/partners/data-science.webp' },
+  { id: 'real-algerians', name: 'Real Algerians (Faculty of Medicine)', short: 'Real Algerians', group: 'club', logo: '/partners/real-algerians.webp' },
+  { id: 'archibenevole', name: 'ArchiBenevole', short: 'ArchiBenevole', group: 'club', logo: '/partners/archibenevole.webp' },
+  { id: 'wati', name: 'Wati Club', short: 'Wati', group: 'club', logo: '/partners/wati.webp' },
+  { id: 'ardent', name: 'Ardent Club', short: 'Ardent', group: 'club', logo: '/partners/ardent.webp' },
+  { id: 'all-in', name: 'All-in Club', short: 'All-in', group: 'club', logo: '/partners/all-in.webp' },
 ];
 
-export const EMAIL = 'quantaclubdz@gmail.com';
+/** Club history, season by season — from Qscience 01, pp. 04–05. */
+export const CLUB_STATS = [
+  { value: 2022, prefix: '', label: { en: 'founded on Science Day', fr: 'fondé le jour de la Science', ar: 'سنة التأسيس، يوم العلم' } },
+  { value: 150, prefix: '+', label: { en: 'activities since the founding', fr: 'activités depuis la fondation', ar: 'نشاطاً منذ التأسيس' } },
+  { value: 2500, prefix: '+', label: { en: 'participants in 2025–2026', fr: 'participants en 2025–2026', ar: 'مشارك في موسم ⁦2025–2026⁩' } },
+  { value: 201, prefix: '+', label: { en: 'members in the club', fr: 'membres au club', ar: 'عضو في النادي' } },
+];
+
+export const SEASONS = [
+  {
+    id: '2022-2023', count: 15, countLabel: { en: 'about 15 activities', fr: 'environ 15 activités', ar: 'نحو 15 نشاطاً' },
+    name: { en: 'The founding', fr: 'La fondation', ar: 'سنة التأسيس' },
+    text: {
+      en: 'The first workshops and meetings. Means were limited, but the enthusiasm was enough to gather students from different fields around one table: small weekly workshops given by members, and open meetings where the first science teams took shape.',
+      fr: 'Les premiers ateliers et rencontres. Les moyens étaient limités, mais l’enthousiasme a suffi à réunir des étudiants de filières différentes autour d’une table : de petits ateliers hebdomadaires animés par les membres et des rencontres ouvertes où sont nées les premières équipes.',
+      ar: 'أولى الورشات واللقاءات وتشكّل النواة الأولى للنادي حول فكرة التعلّم خارج المدرّج. كانت الإمكانيات قليلة، لكنّ الحماس كان كافياً لجمع طلبة من تخصصات مختلفة حول طاولة واحدة: ورشات أسبوعية صغيرة يقدّمها الأعضاء بأنفسهم، ولقاءات مفتوحة تشكّلت منها أولى الفرق العلمية.',
+    },
+  },
+  {
+    id: '2023-2024', count: 35, countLabel: { en: 'about 35 activities', fr: 'environ 35 activités', ar: 'نحو 35 نشاطاً' },
+    name: { en: 'Spreading out', fr: 'L’expansion', ar: 'سنة الانتشار' },
+    text: {
+      en: 'The first big events, the first media appearances and the first summer camp. Race To Space was born and became a yearly date students wait for. The team learned to run large events: finding sponsors, working with research centres and hosting hundreds in one day.',
+      fr: 'Les premiers grands événements, les premières apparitions médiatiques et le premier camp d’été. Race To Space est né et devient un rendez-vous annuel. L’équipe apprend à organiser de grands événements : sponsors, centres de recherche, des centaines de participants en un jour.',
+      ar: 'تظاهرات علمية كبرى، وأوّل حضور إعلامي، وأوّل مخيّم صيفي رغم إمكانيات محدودة. وفيها وُلدت تظاهرة «سباق نحو الفضاء» التي صارت موعداً سنوياً ينتظره طلبة الكلية، وتعلّم الفريق تنظيم التظاهرات الكبيرة: البحث عن الرعاة، والتنسيق مع المراكز البحثية، وتسيير مئات المشاركين في يوم واحد.',
+    },
+  },
+  {
+    id: '2024-2025', count: 65, countLabel: { en: 'about 65 activities', fr: 'environ 65 activités', ar: 'نحو 65 نشاطاً' },
+    name: { en: 'Diversifying', fr: 'La diversification', ar: 'سنة التنوّع' },
+    text: {
+      en: 'Science talks, health awareness and workshops in leadership, programming and AI. The first semester alone counted 34 activities; partners and outside speakers doubled. The second summer camp took place, and work with CRAAG on astronomy grew stronger.',
+      fr: 'Conférences scientifiques, sensibilisation santé, ateliers de leadership, de programmation et d’IA. Le premier semestre compte à lui seul 34 activités ; partenaires et intervenants doublent. Deuxième camp d’été, et une collaboration renforcée avec le CRAAG en astronomie.',
+      ar: 'حوارات علمية، وتوعية صحية، وورشات في القيادة والبرمجة والذكاء الاصطناعي. سجّل السداسي الأوّل وحده 34 نشاطاً، وتضاعف عدد الشركاء والمتدخلين من خارج الجامعة. وانعقدت الطبعة الثانية من المخيّم الصيفي العلمي، وتوطّد التعاون مع مركز CRAAG في الأنشطة الفلكية.',
+    },
+  },
+  {
+    id: '2025-2026', count: 51, countLabel: { en: '51 activities, 18 workshops, 2,500+ participants', fr: '51 activités, 18 ateliers, 2 500+ participants', ar: '51 نشاطاً، 18 ورشة، +2500 مشارك' },
+    name: { en: 'Maturity', fr: 'La maturité', ar: 'سنة النضج' },
+    text: {
+      en: 'Tech competitions, partnerships with institutions and companies, and intensive training camps. The club held its first cybersecurity summit and CTF and launched its first student projects: SANAD, NABTA and FC Map. The season closed with a robotics and STEM summer camp, then the 12 August 2026 eclipse at Sidi Fredj.',
+      fr: 'Compétitions techniques, partenariats avec des institutions et des entreprises, camps de formation intensifs. Le club organise son premier sommet de cybersécurité et son CTF, et lance ses premiers projets étudiants : SANAD, NABTA et FC Map. La saison se termine par un camp d’été robotique et STEM, puis l’éclipse du 12 août 2026 à Sidi Fredj.',
+      ar: 'مسابقات تقنية، وشراكات مع مؤسسات علمية وشركات، ومخيّمات تكوينية مكثّفة. وفيها نظّم النادي أوّل قمّة للأمن السيبراني ومسابقة CTF، وأطلق مشاريعه الطلابية الأولى: «سند» و«نبتة» و«FC Map». وختم الموسم بمخيّم صيفي في الروبوتيك وSTEM، ثم برصد كسوف 12 أوت 2026 بسيدي فرج.',
+    },
+  },
+  {
+    id: '2026-2027', count: 113, countLabel: { en: '113 new members', fr: '113 nouveaux membres', ar: '113 منخرطاً جديداً' },
+    name: { en: 'Structuring', fr: 'La structuration', ar: 'سنة الهيكلة' },
+    text: {
+      en: 'The first general assembly of the season, a new executive board, and the launch of this magazine. The goal: turn every member from a participant into a maker. And an exceptional date ahead: the total solar eclipse of 2 August 2027, visible from Algeria.',
+      fr: 'La première assemblée générale de la saison, un nouveau bureau exécutif et le lancement du magazine. L’objectif : faire de chaque membre non plus un participant, mais un créateur. Et un rendez-vous exceptionnel : l’éclipse totale de Soleil du 2 août 2027, visible depuis l’Algérie.',
+      ar: 'أوّل جمعية عامة للموسم، ومكتب تنفيذي جديد، وإطلاق هذه المجلة. والهدف: أن يتحوّل كلّ عضو جديد من مشارك في الأنشطة إلى صانع لها. وفي الأفق موعد استثنائي: كسوف الشمس الكلّي يوم 2 أوت 2027، يُرى من الجزائر، ويستعدّ له النادي منذ الآن.',
+    },
+  },
+];
+
+/** Six commitments — Qscience 01, p. 07. */
+export const COMMITMENTS = [
+  { en: ['Growing science leaders', 'A student who does not just receive, but takes initiative and leads a team. Members learn to run an event, manage a budget and speak in public.'], fr: ['Former des leaders scientifiques', 'Un étudiant qui ne se contente pas de recevoir, mais prend l’initiative et mène une équipe. On apprend à organiser un événement, gérer un budget et parler en public.'], ar: ['صناعة قادة علماء', 'طالب لا يكتفي بالتلقّي، بل يبادر ويقود فريقاً ويحمل مشروعاً من الفكرة إلى الإنجاز. في كوانتا يتدرّب العضو على تنظيم تظاهرة وإدارة ميزانية والتحدّث أمام جمهور.'] },
+  { en: ['Building a strong science community', 'A network of students and researchers who support each other and stay connected after graduation.'], fr: ['Bâtir une communauté scientifique solide', 'Un réseau d’étudiants et de chercheurs qui s’entraident et restent liés après le diplôme.'], ar: ['بناء مجتمع علمي متين', 'شبكة من الطلبة والباحثين يسند بعضها بعضاً، تتقاسم المعرفة والفرص، وتبقى بعد التخرّج.'] },
+  { en: ['Making science simple and shared', 'Explaining science in words everyone understands, in the magazine and in talks, without giving up accuracy, and making Arabic a language of science.'], fr: ['Simplifier et partager la science', 'Expliquer la science avec des mots que tous comprennent, dans le magazine et les conférences, sans sacrifier la précision, et faire de l’arabe une langue de science.'], ar: ['تبسيط العلم ونشره', 'أن نشرح العلم بلغة يفهمها الجميع، في المجلة وفي حوارات كوانتا، دون أن نتنازل عن الدقّة، وأن نجعل العربية لغة للعلم.'] },
+  { en: ['Learning by doing', 'Workshops, competitions, camps and real projects: what we learn with our hands lasts longer.'], fr: ['Apprendre en pratiquant', 'Ateliers, compétitions, camps et vrais projets : ce que l’on apprend avec ses mains dure plus longtemps.'], ar: ['التعلّم بالممارسة', 'ورشات ومسابقات ومخيّمات ومشاريع حقيقية: ما نتعلّمه بأيدينا يبقى أطول ممّا نحفظه.'] },
+  { en: ['Bringing fields together', 'Physics meets computer science, biology, chemistry and mathematics, because new ideas are born at the borders. Six science teams work on shared questions.'], fr: ['Réunir les disciplines', 'La physique rencontre l’informatique, la biologie, la chimie et les maths, car les idées naissent aux frontières. Six équipes travaillent sur des questions communes.'], ar: ['الجمع بين التخصّصات', 'لقاءات بين الفيزياء والإعلام الآلي والبيولوجيا والرياضيات والكيمياء، لأنّ الأفكار الجديدة تولد عند الحدود. ستّ فرق علمية تعمل معاً على أسئلة مشتركة.'] },
+  { en: ['Linking the university to its community', 'Partnerships with research centres and institutions, first among them CRAAG, and projects that go into society, as SANAD did during the summer 2026 fires.'], fr: ['Relier l’université à son environnement', 'Des partenariats avec les centres de recherche, le CRAAG en tête, et des projets qui vont vers la société, comme SANAD pendant les incendies de l’été 2026.'], ar: ['ربط الجامعة بمحيطها', 'شراكات مع المراكز البحثية والمؤسسات، وفي مقدّمتها مركز CRAAG، ومشاريع تخدم المجتمع كما فعلنا مع «سند» خلال حرائق صيف 2026.'] },
+];
+
+/** Recurring series shown on Home and /activities. `id` matches the `series` field in activities.js. */
+export const SERIES = [
+  { id: 'quanta-talks', name: 'Quanta Talks', image: '/images/events/quanta-talks-cancer.webp', note: { en: 'Regular science and health talks with researchers and physicians, open to all students.', fr: 'Conférences régulières de science et de santé avec chercheurs et médecins, ouvertes à tous.', ar: 'حوارات علمية وصحية منتظمة مع باحثين وأطباء، مفتوحة لكل الطلبة.' } },
+  { id: 'race-to-space', name: 'Race To Space', image: '/images/RTS4.jpeg', editions: 4, note: { en: 'Our big astronomy event since 2023. The 4th edition (20–21 April 2026) welcomed more than 150 students.', fr: 'Notre grand événement d’astronomie depuis 2023. La 4e édition (20–21 avril 2026) a accueilli plus de 150 étudiants.', ar: 'تظاهرتنا الفلكية الكبرى منذ 2023. بلغت طبعتها الرابعة يومي 20 و21 أفريل 2026 بأكثر من 150 طالباً.' } },
+  { id: 'week-to-peak', name: 'Week to Peak', image: '', editions: 2, note: { en: 'An intensive training week. The 2nd edition was four days of hands-on generative AI.', fr: 'Une semaine de formation intensive. La 2e édition : quatre jours d’IA générative en pratique.', ar: 'أسبوع تكويني مكثّف. الطبعة الثانية كانت أربعة أيام تطبيقية في الذكاء الاصطناعي التوليدي.' } },
+  { id: 'summer-camp', name: 'Quanta Summer Camp', image: '/images/qssc3.jpg', editions: 3, note: { en: 'Three editions. In 2026: ten days of robotics and STEM, more than 80 students and 12 teachers.', fr: 'Trois éditions. En 2026 : dix jours de robotique et STEM, plus de 80 étudiants et 12 enseignants.', ar: 'ثلاث طبعات. طبعة جويلية 2026: عشرة أيام في الروبوتيك وSTEM، بأكثر من 80 طالباً يؤطّرهم 12 أستاذاً.' } },
+  { id: 'sahra-science', name: 'Sahra Science', image: '', note: { en: 'Evening science gatherings, including Astro Sahra: ten nights of astronomy dialogues between clubs.', fr: 'Soirées scientifiques, dont Astro Sahra : dix nuits de dialogues astronomiques entre clubs.', ar: 'سهرات علمية، منها «أسترو سهرة»: عشر ليالٍ من الحوارات الفلكية بين النوادي.' } },
+  { id: 'quanta-ctf', name: 'Quanta CTF', image: '/images/ctf.jpeg', note: { en: 'The club’s first cybersecurity summit: a 24-hour CTF on 12–13 February 2026.', fr: 'Le premier sommet de cybersécurité du club : un CTF de 24 h les 12 et 13 février 2026.', ar: 'أوّل قمّة للأمن السيبراني ينظّمها النادي، ومعها مسابقة CTF لمدة 24 ساعة يومي 12 و13 فيفري 2026.' } },
+  { id: 'iftar', name: 'Community Iftar', image: '/images/iftar.jpeg', note: { en: 'Because the club is also a family: Ramadan iftars and gatherings outside the lecture halls.', fr: 'Parce que le club est aussi une famille : iftars du Ramadan et rencontres hors des amphis.', ar: 'لأنّ النادي عائلة أيضاً: إفطارات رمضانية جماعية ولقاءات تقرّب الأعضاء خارج قاعات الدرس.' } },
+];
+
+export const ONBOARDING_ROADMAP = [
+  {
+    step: '01',
+    date: '2026-11-16',
+    mode: { en: 'Online · Google Meet · 64 attendees', fr: 'En ligne · Google Meet · 64 participants', ar: 'عن بُعد · Google Meet · 64 مشاركاً' },
+    title: {
+      en: 'Session 01 — How Quanta Operates',
+      fr: 'Session 01 — Vision, pôles et règles du club',
+      ar: 'اللقاء الأول — «نتعرف على كوانتا وكيف نعمل»',
+    },
+    detail: {
+      en: 'Presentation of the 6 operational departments, 5 STEM divisions, buddy mentoring system, and 1-month probation milestones.',
+      fr: 'Présentation des 6 départements, des 5 équipes STEM, du système de parrainage et de la période d’intégration d’un mois.',
+      ar: 'عرض الأقسام الستة والفرق العلمية الخمسة، تفعيل نظام المرشد الرفيق، وضوابط فترة التأهيل الشهرية قبل الترسيم.',
+    },
+  },
+  {
+    step: '02',
+    date: '2026-11-18',
+    mode: { en: 'Online · Platform Walkthrough', fr: 'En ligne · Démonstration plateforme', ar: 'عن بُعد · جولة تطبيقية' },
+    title: {
+      en: 'Session 02 — QUANTERS Digital Ecosystem',
+      fr: 'Session 02 — Découverte de QUANTERS',
+      ar: 'اللقاء الثاني — جولة تطبيقية في منصة QUANTERS',
+    },
+    detail: {
+      en: 'Live walkthrough of the Digital Quanter ID, workshop QR check-in codes, XP ranks (Level 1–10), daily science quizzes, and team proposals.',
+      fr: 'Prise en main de la carte Quanter numérique, pointage QR des ateliers, progression XP (niveaux 1 à 10) et dépôt de propositions.',
+      ar: 'شرح بطاقة العضو الرقمية، تسجيل الحضور برموز QR، سُلّم الرتب العشر، الاختبارات اليومية وبوابة اقتراح المشاريع.',
+    },
+  },
+  {
+    step: '03',
+    date: '2026-11-19',
+    mode: { en: 'In-Person · Faculty of Sciences', fr: 'Présentiel · Faculté des Sciences', ar: 'حضوري · كلية العلوم' },
+    title: {
+      en: 'Welcome Day — Cohort 2026–2027 Induction',
+      fr: 'Welcome Day — Accueil de la promotion',
+      ar: 'يوم الترحيب الحضوري — دفعة ⁦2026–2027⁩',
+    },
+    detail: {
+      en: 'On-campus gathering introducing trainees to department leads, peer groups, and initial team projects for the academic year.',
+      fr: 'Rencontre sur le campus entre nouveaux membres, responsables de départements et équipes scientifiques.',
+      ar: 'اللقاء الميداني الأول داخل الكلية للتعارف المباشر والانطلاق الفعلي داخل الأقسام والفرق العلمية.',
+    },
+  },
+];
+
+export const CLUB_CHARTER_RULES = [
+  {
+    code: 'R-01',
+    en: 'Attendance & active participation across assigned department tasks and workshops.',
+    fr: 'Assiduité et contribution active aux réunions et ateliers de son département.',
+    ar: 'المواظبة والمشاركة الفعالة في ورشات وأنشطة القسم والفريق التخصصي.',
+  },
+  {
+    code: 'R-02',
+    en: 'Transparency & verifiable attribution on every technical, editorial, or financial deliverable.',
+    fr: 'Transparence et traçabilité sur chaque livrable technique, éditorial ou financier.',
+    ar: 'الشفافية التامة وتوثيق المساهمات والمخرجات العلمية والمالية.',
+  },
+  {
+    code: 'R-03',
+    en: 'Mentorship continuity: every trainee pairs with an experienced active buddy during month 1.',
+    fr: 'Continuum de mentorat : chaque nouveau membre est accompagné durant son premier mois.',
+    ar: 'ثقافة المرافقة التربوية: يتكفل عضو نشط بمرافقة كل متربص خلال الشهر الأول.',
+  },
+  {
+    code: 'R-04',
+    en: 'Zero discrimination & strict academic integrity across Qscience and Quanta Lab releases.',
+    fr: 'Intégrité scientifique stricte dans toutes les productions Qscience et Quanta Lab.',
+    ar: 'النزاهة الأكاديمية الصارمة والمراجعة العلمية في جميع منشورات Qscience ومختبر كوانتا.',
+  },
+];
