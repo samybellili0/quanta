@@ -42,72 +42,24 @@ const FLAP_SEASONS = {
 };
 
 /**
- * Physical Solari split-flap character plate with 2-stage hinged drop animation.
+ * Clean optical odometer digit slot: rolls vertically only when the digit changes,
+ * keeping steady numerals rock-solid with zero seam cuts across digits.
  */
-function FlapDigit({ char, shouldReduce }) {
-  const [shown, setShown] = useState(char);
-  const [prev, setPrev] = useState(char);
-  const [flipKey, setFlipKey] = useState(0);
-  const shownRef = useRef(char);
-
-  useEffect(() => {
-    if (char === shownRef.current) return undefined;
-    const oldChar = shownRef.current;
-    shownRef.current = char;
-
-    if (shouldReduce) {
-      setShown(char);
-      setPrev(char);
-      return undefined;
-    }
-
-    setPrev(oldChar);
-    setShown(char);
-    setFlipKey((k) => k + 1);
-
-    const timer = setTimeout(() => {
-      setPrev(char);
-    }, 340);
-    return () => clearTimeout(timer);
-  }, [char, shouldReduce]);
-
-  const isFlipping = !shouldReduce && prev !== shown;
-
+function YearDigit({ char, shouldReduce }) {
   return (
-    <span className="flap-unit" aria-hidden="true">
-      <span className="flap-half flap-half--top">
-        <span className="flap-glyph">{shown}</span>
-      </span>
-
-      <span className="flap-half flap-half--bot">
-        <span className="flap-glyph">{isFlipping ? prev : shown}</span>
-      </span>
-
-      {isFlipping && (
+    <span className="year-slot" aria-hidden="true">
+      <AnimatePresence mode="popLayout" initial={false}>
         <motion.span
-          key={`top-${flipKey}`}
-          className="flap-half flap-half--top flap-leaf--top"
-          initial={{ rotateX: 0 }}
-          animate={{ rotateX: -90 }}
-          transition={{ duration: 0.16, ease: 'easeIn' }}
+          key={char}
+          className="year-slot__glyph"
+          initial={shouldReduce ? false : { y: '0.52em', opacity: 0 }}
+          animate={{ y: '0em', opacity: 1 }}
+          exit={shouldReduce ? { opacity: 0 } : { y: '-0.52em', opacity: 0 }}
+          transition={{ duration: 0.28, ease: EASE_OUT_EXPO }}
         >
-          <span className="flap-glyph">{prev}</span>
+          {char}
         </motion.span>
-      )}
-
-      {isFlipping && (
-        <motion.span
-          key={`bot-${flipKey}`}
-          className="flap-half flap-half--bot flap-leaf--bot"
-          initial={{ rotateX: 90 }}
-          animate={{ rotateX: 0 }}
-          transition={{ duration: 0.17, delay: 0.15, ease: 'easeOut' }}
-        >
-          <span className="flap-glyph">{shown}</span>
-        </motion.span>
-      )}
-
-      <span className="flap-seam" />
+      </AnimatePresence>
     </span>
   );
 }
@@ -201,11 +153,13 @@ export function SeasonSplitFlap() {
   const season = SEASONS[active];
   const cfg = FLAP_SEASONS[season.id] || FLAP_SEASONS['2022-2023'];
   const startDigits = season.id.slice(0, 4).split('');
-  const endTwo = season.id.slice(7, 9);
+  const endDigits = season.id.slice(5, 9).split('');
+  const seasonBadge = t('home.seasonOrdinal', { n: String(active + 1).padStart(2, '0') });
   const archiveUrl = season.id === '2022-2023' ? '/activities' : `/activities?season=${season.id}`;
   const isFirst = active === 0;
   const isLast = active === total - 1;
   const rtlMul = dir === 'rtl' ? -1 : 1;
+  const railPct = total > 1 ? (active / (total - 1)) * 100 : 0;
 
   const onFlapSwipeEnd = (_, info) => {
     if (Math.abs(info.offset.x) > 12) didSwipeRef.current = true;
@@ -269,10 +223,9 @@ export function SeasonSplitFlap() {
                   <div className="flap-actor-shadow" />
                 </div>
 
-                {/* Swipeable & Clickable Floating Aluminum Flap Plates */}
+                {/* Clean Luminous Typographic Year Stage */}
                 <motion.div
-                  className="flap-bank"
-                  dir="ltr"
+                  className="season-year"
                   role="button"
                   tabIndex={0}
                   aria-label={`${season.id.replace('-', '–')} · ${pick(season.name)}`}
@@ -299,16 +252,31 @@ export function SeasonSplitFlap() {
                     }
                   }}
                 >
-                  {startDigits.map((ch, idx) => (
-                    <FlapDigit key={idx} char={ch} shouldReduce={shouldReduce} />
-                  ))}
-                  <span className="flap-suffix" aria-hidden="true">
-                    –{endTwo}
+                  <span className="season-year__badge">
+                    <i aria-hidden="true" />
+                    <span>{seasonBadge}</span>
                   </span>
+
+                  <div className="season-year__digits" dir="ltr">
+                    <span className="season-year__primary">
+                      {startDigits.map((ch, idx) => (
+                        <YearDigit key={`s-${idx}`} char={ch} shouldReduce={shouldReduce} />
+                      ))}
+                    </span>
+
+                    <span className="season-year__end" aria-hidden="true">
+                      <span className="season-year__sep">–</span>
+                      {endDigits.map((ch, idx) => (
+                        <YearDigit key={`e-${idx}`} char={ch} shouldReduce={shouldReduce} />
+                      ))}
+                    </span>
+                  </div>
+
+                  <span className="season-year__underline" aria-hidden="true" />
                 </motion.div>
               </div>
 
-              {/* Tactile Scrubber Ruler + Progress Bar + Controls */}
+              {/* Illuminated Timeline Progress Track + Year Ticks + Step Arrows */}
               <div className="flap-controls">
                 <div
                   ref={scaleRef}
@@ -332,15 +300,19 @@ export function SeasonSplitFlap() {
                     scrubDownRef.current = false;
                   }}
                 >
+                  <div className="flap-track" aria-hidden="true">
+                    <div className="flap-track__fill" style={{ width: `${railPct}%` }} />
+                  </div>
                   {SEASONS.map((s, i) => {
                     const on = i === active;
+                    const passed = i <= active;
                     return (
                       <button
                         key={s.id}
                         type="button"
                         role="tab"
                         aria-selected={on}
-                        className={`flap-tick ${on ? 'is-on' : ''}`}
+                        className={`flap-tick ${on ? 'is-on' : ''} ${passed ? 'is-passed' : ''}`}
                         onClick={() => selectSeason(i, true)}
                       >
                         <span className="flap-tick__pin" aria-hidden="true" />

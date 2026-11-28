@@ -2050,155 +2050,164 @@ html[dir='rtl'] .flap-runway {
   z-index: 1;
 }
 
-.flap-bank {
-  display: inline-flex;
-  align-items: flex-end;
-  gap: clamp(0.42rem, 1.1vw, 0.7rem);
+/* Clean Luminous Typographic Year Stage (Zero Split Seams, Clear Range) */
+.season-year {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
   cursor: pointer;
   touch-action: pan-y;
   user-select: none;
   outline: none;
+  padding: 0.25rem 0.5rem;
 }
-.flap-bank:focus-visible .flap-unit {
-  box-shadow: 0 0 0 2px var(--era-c, var(--cyan));
+.season-year:focus-visible .season-year__digits {
+  outline: 2px solid var(--era-c, var(--cyan));
+  outline-offset: 8px;
+  border-radius: var(--r-s);
 }
-
-/* Solari Split-Flap Aluminum Plate */
-.flap-unit {
-  position: relative;
-  width: clamp(58px, 6.8vw, 90px);
-  height: clamp(78px, 9vw, 120px);
-  perspective: 900px;
-  border-radius: var(--r-m);
-  box-shadow:
-    0 18px 36px rgba(0, 0, 0, 0.72),
-    0 0 24px color-mix(in srgb, var(--era-c, var(--cyan)) 10%, transparent);
-}
-.flap-half {
-  position: absolute;
-  left: 0;
-  width: 100%;
-  height: 50%;
-  overflow: hidden;
-  backface-visibility: hidden;
-  border: 1px solid rgba(244, 247, 250, 0.16);
-}
-.flap-half--top {
-  top: 0;
-  border-bottom: 0;
-  border-radius: var(--r-m) var(--r-m) 0 0;
-  background: linear-gradient(180deg, #1E2534 0%, #121722 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
-}
-.flap-half--bot {
-  bottom: 0;
-  border-top: 0;
-  border-radius: 0 0 var(--r-m) var(--r-m);
-  background: linear-gradient(180deg, #0D111A 0%, #161C29 100%);
-  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.06);
-}
-.flap-glyph {
-  position: absolute;
-  left: 0;
-  width: 100%;
-  height: 200%;
-  display: grid;
-  place-items: center;
-  font-family: var(--f-display);
-  font-size: clamp(2.5rem, 3.4vw, 4.35rem);
-  font-weight: 700;
-  line-height: 1;
-  color: var(--ink);
-  font-variant-numeric: tabular-nums;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
-}
-.flap-half--top .flap-glyph { top: 0; }
-.flap-half--bot .flap-glyph { top: -100%; }
-
-.flap-unit:last-of-type .flap-glyph {
-  color: var(--era-c, var(--cyan-2));
-  transition: color 240ms var(--ease);
-}
-
-.flap-leaf--top {
-  transform-origin: 50% 100%;
-  z-index: 4;
-}
-.flap-leaf--bot {
-  transform-origin: 50% 0%;
-  z-index: 5;
-}
-
-/* Precision Steel Split-Flap Center Seam & Hinge Pin Lugs */
-.flap-seam {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  right: 0;
-  height: 2px;
-  margin-top: -1px;
-  background: #04060A;
-  z-index: 6;
-  pointer-events: none;
-}
-.flap-seam::before,
-.flap-seam::after {
-  content: '';
-  position: absolute;
-  top: -3px;
-  width: 3px;
-  height: 8px;
-  border-radius: 1px;
-  background: #465268;
-}
-.flap-seam::before { left: 1px; }
-.flap-seam::after { right: 1px; }
-
-.flap-suffix {
-  font-family: var(--f-display);
-  font-size: clamp(0.95rem, 0.8rem + 0.45vw, 1.3rem);
+.season-year__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: var(--t-xs);
   font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--era-c, var(--cyan-2));
-  padding-bottom: 0.42rem;
+  transition: color 260ms var(--ease);
+}
+html[dir='rtl'] .season-year__badge {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.85rem;
+}
+.season-year__badge i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--era-c, var(--cyan));
+  box-shadow: 0 0 10px var(--era-c, var(--cyan));
+  transition: background-color 260ms var(--ease), box-shadow 260ms var(--ease);
+}
+.season-year__digits {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: clamp(0.32rem, 0.7vw, 0.55rem);
+  font-family: var(--f-display);
   font-variant-numeric: tabular-nums;
-  transition: color 240ms var(--ease);
+  line-height: 0.94;
+}
+.season-year__primary {
+  display: inline-flex;
+  font-size: clamp(3.6rem, 6.2vw, 5.75rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  text-shadow: 0 8px 32px color-mix(in srgb, var(--era-c, var(--cyan)) 18%, rgba(0, 0, 0, 0.85));
+}
+.season-year__end {
+  display: inline-flex;
+  align-items: baseline;
+  font-size: clamp(1.5rem, 2.35vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--era-c, var(--cyan-2));
+  transition: color 260ms var(--ease);
+}
+.season-year__sep {
+  margin-inline-end: 0.14em;
+  opacity: 0.78;
+}
+.year-slot {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  overflow: hidden;
+  height: 1.04em;
+  padding-inline: 0.01em;
+}
+.year-slot__glyph {
+  display: inline-block;
+  line-height: 1.02;
+  will-change: transform, opacity;
+}
+.season-year__underline {
+  width: min(100%, 240px);
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent 0%, var(--era-c, var(--cyan)) 50%, transparent 100%);
+  opacity: 0.75;
 }
 
-/* Tactile Micro Precision Ruler + Arrows Under Split-Flaps */
+/* Illuminated Timeline Track Rail + Node Pins + Arrows */
 .flap-controls {
-  width: min(100%, 440px);
+  width: min(100%, 460px);
   display: flex;
   align-items: center;
-  gap: 0.9rem;
+  gap: 0.95rem;
 }
 .flap-ruler {
+  position: relative;
   flex: 1;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 0.25rem;
-  padding: 0.2rem 0;
-  border-top: 1px solid var(--line-2);
+  gap: 0.2rem;
+  padding-block: 0.25rem 0.2rem;
   touch-action: pan-y;
   cursor: ew-resize;
   user-select: none;
 }
+.flap-track {
+  position: absolute;
+  top: 9px;
+  inset-inline: 10%;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--line-2);
+  pointer-events: none;
+  overflow: hidden;
+}
+.flap-track__fill {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  border-radius: inherit;
+  background: var(--era-c, var(--cyan));
+  box-shadow: 0 0 10px color-mix(in srgb, var(--era-c, var(--cyan)) 60%, transparent);
+  transition: width 320ms var(--ease), background-color 320ms var(--ease);
+}
 .flap-tick {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.32rem;
-  padding-bottom: 0.2rem;
+  gap: 0.45rem;
+  padding-bottom: 0.15rem;
 }
 .flap-tick__pin {
-  width: 2px;
-  height: 7px;
-  background: var(--line-2);
-  transition: height var(--m-in) var(--ease), background-color var(--m-in) var(--ease);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--obsidian);
+  border: 2px solid var(--line-2);
+  transition:
+    transform var(--m-in) var(--ease),
+    background-color var(--m-in) var(--ease),
+    border-color var(--m-in) var(--ease),
+    box-shadow var(--m-in) var(--ease);
+}
+.flap-tick.is-passed .flap-tick__pin {
+  border-color: var(--era-c, var(--cyan));
 }
 .flap-tick.is-on .flap-tick__pin {
-  height: 12px;
+  transform: scale(1.22);
   background: var(--era-c, var(--cyan));
-  box-shadow: 0 0 10px var(--era-c, var(--cyan));
+  border-color: var(--ink);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--era-c, var(--cyan)) 75%, transparent);
 }
 .flap-tick__yr {
   font-size: var(--t-xs);
@@ -2210,7 +2219,7 @@ html[dir='rtl'] .flap-runway {
 .flap-tick:hover .flap-tick__yr { color: var(--ink-2); }
 .flap-tick.is-on .flap-tick__yr {
   color: var(--ink);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .flap-arrows {
@@ -2281,13 +2290,13 @@ html[dir='rtl'] .flap-runway {
 @media (min-width: 900px) and (max-height: 820px) {
   .flap-sticky { padding-block: calc(var(--header) + 0.5rem) 0.85rem; }
   .flap-stage { gap: 0.9rem; }
-  .flap-duet { gap: 0.8rem; }
-  .flap-actor-stage { width: 128px; height: 118px; }
-  .flap-unit { width: 74px; height: 96px; }
-  .flap-glyph { font-size: 3.45rem; }
+  .flap-duet { gap: 0.7rem; }
+  .flap-actor-stage { width: 124px; height: 114px; }
+  .season-year__primary { font-size: clamp(3.2rem, 5.2vw, 4.5rem); }
+  .season-year__end { font-size: clamp(1.35rem, 2vw, 1.85rem); }
 }
 
-/* Mobile & Tablet: LOCKED STICKY SCROLLING! Pinned 100svh Duet (Quanto + Digits) + Ruler + Copy */
+/* Mobile & Tablet: LOCKED STICKY SCROLLING! Pinned 100svh Duet (Quanto + Luminous Year) + Track + Copy */
 @media (max-width: 899px) {
   .flap-runway {
     min-height: 255vh;
@@ -2298,30 +2307,36 @@ html[dir='rtl'] .flap-runway {
     height: 100svh;
     min-height: 100svh;
     align-items: center;
-    padding-block: calc(var(--header) + 0.4rem) 0.85rem;
+    padding-block: calc(var(--header) + 0.45rem) 0.85rem;
   }
   .flap-stage { gap: 0.85rem; }
   .flap-layout {
     grid-template-columns: 1fr;
     gap: 0.85rem;
   }
-  .flap-hardware-col { gap: 0.7rem; }
+  .flap-hardware-col { gap: 0.75rem; }
   .flap-duet {
     flex-direction: row;
     justify-content: center;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.85rem;
   }
   .flap-actor-stage {
-    width: 92px;
-    height: 98px;
+    width: 84px;
+    height: 92px;
     flex: none;
   }
-  .flap-actor-shadow { width: 62px; height: 8px; }
-  .flap-bank { gap: 5px; }
-  .flap-unit { width: 47px; height: 64px; }
-  .flap-glyph { font-size: 2.05rem; }
-  .flap-suffix { font-size: 0.9rem; padding-bottom: 0.3rem; }
+  .flap-actor-shadow { width: 58px; height: 8px; }
+  .season-year {
+    align-items: flex-start;
+    gap: 0.3rem;
+    padding: 0.1rem 0;
+  }
+  .season-year__digits { gap: 0.28rem; }
+  .season-year__primary { font-size: clamp(2.5rem, 10.5vw, 3.25rem); }
+  .season-year__end { font-size: clamp(1.12rem, 4.2vw, 1.45rem); }
+  .season-year__underline { width: 100%; }
+  .flap-controls { gap: 0.65rem; }
   .flap-info-col { gap: 0.65rem; }
   .flap-era { font-size: clamp(1.26rem, 1.1rem + 0.7vw, 1.55rem); }
   .flap-stat { font-size: 0.82rem; margin-bottom: 0.15rem; }
@@ -2330,11 +2345,10 @@ html[dir='rtl'] .flap-runway {
   .flap-hint { display: none; }
 }
 @media (max-width: 400px) {
-  .flap-duet { gap: 0.55rem; }
-  .flap-actor-stage { width: 78px; height: 86px; }
-  .flap-unit { width: 43px; height: 58px; }
-  .flap-glyph { font-size: 1.85rem; }
-  .flap-suffix { font-size: 0.82rem; }
+  .flap-duet { gap: 0.65rem; }
+  .flap-actor-stage { width: 72px; height: 80px; }
+  .season-year__primary { font-size: 2.3rem; }
+  .season-year__end { font-size: 1.05rem; }
 }
 
 /* ==========================================================================
