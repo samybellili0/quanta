@@ -1,0 +1,26 @@
+# Quanta Scientific Club (نادي كوانتا العلمي)
+
+> Official website of Quanta Scientific Club at the Faculty of Sciences, University of Algiers 1 Benyoucef Benkhedda (founded on Science Day, 16 April 2022). Quanta builds student-led open software tools, hosts 150+ scientific talks, workshops, STEM summer camps, and astronomy events, and publishes Qscience.
+
+## Key Pages
+
+- [Home](https://quantaclubdz.com/): Overview, Season 05 flagship cover, live activity count, five seasons, Quanta Lab showcase, Qscience magazine, executive board, and partners.
+- [Activities Archive](https://quantaclubdz.com/activities): Searchable catalogue of 131 scientific activities from 2023 to 2026 across 6 tracks.
+- [Quanta Lab](https://quantaclubdz.com/lab): Five digital tools engineered by club members for civic relief, campus navigation, ecology, club operations, and motion-controlled STEM.
+- [Qscience Magazine](https://quantaclubdz.com/qscience): Quanta’s multilingual student science magazine at University of Algiers 1 (Status: Coming soon — curated student research, interdisciplinary dossiers, and Algerian researcher interviews).
+- [Executive Board & Departments](https://quantaclubdz.com/team): Leadership roster, 6 operating departments, and 6 specialized science teams.
+- [Join Quanta](https://quantaclubdz.com/join): Live recruitment status, 3-session induction roadmap, member commitments, and charter.
+
+## Quanta Lab Projects
+
+- [SANAD](https://quantaclubdz.com/lab/sanad): Wildfire relief map — When information becomes relief: one map for shelters, donation points and needs, checked by volunteers and linked to NASA satellite fire data.
+- [NABTA](https://quantaclubdz.com/lab/nabta): Keeping young trees alive — A tree does not need a photo, it needs a bucket of water. NABTA turns every tree into a family: a citizen adopts it, waters it on the way, and the app follows it for three years.
+- [FC Map](https://quantaclubdz.com/lab/fc-map): Campus navigation app — Don’t get lost in Fac Centrale anymore. An Android app that finds any classroom, lab or lecture hall of the Faculty of Sciences, even offline.
+- [QUANTERS](https://quantaclubdz.com/lab/quanters): The members’ platform — More than a club, a scientific journey. Every member gets a digital card, a daily science challenge, one-tap workshop sign-up with QR check-in, skill badges and ten ranks to climb.
+- [Quanta Arcade](https://quantaclubdz.com/lab/quanta-arcade): Motion arcade for any webcam — 25 hand-tracking games and science labs in one offline arcade. No controller, no Kinect, no VR headset: a webcam and your hands.
+
+## Machine-Readable Endpoints
+
+- [Full Knowledge Base (Markdown)](https://quantaclubdz.com/llms-full.txt): Complete plain-text knowledge export of all club seasons, activities, software tools, team, partners, and published magazine articles.
+- [Structured Knowledge Graph (JSON)](https://quantaclubdz.com/ai-knowledge.json): Programmatic JSON feed of Quanta entities and catalogues.
+- [XML Sitemap](https://quantaclubdz.com/sitemap.xml): Canonical bilingual/trilingual sitemap of all public URLs.

@@ -1,10 +1,54 @@
 {
+  "cleanUrls": true,
+  "trailingSlash": false,
   "rewrites": [
     { "source": "/arcade", "destination": "/arcade/index.html" },
     { "source": "/((?!arcade/|downloads/).*)", "destination": "/index.html" }
   ],
   "headers": [
-    { "source": "/downloads/(.*)\\.exe", "headers": [{ "key": "Content-Disposition", "value": "attachment" }, { "key": "Content-Type", "value": "application/octet-stream" }] },
-    { "source": "/arcade/(.*)", "headers": [{ "key": "Permissions-Policy", "value": "camera=(self)" }] }
+    {
+      "source": "/downloads/(.*)\\.exe",
+      "headers": [
+        { "key": "Content-Disposition", "value": "attachment" },
+        { "key": "Content-Type", "value": "application/octet-stream" },
+        { "key": "X-Robots-Tag", "value": "noindex" }
+      ]
+    },
+    {
+      "source": "/downloads/(.*)\\.pdf",
+      "headers": [
+        { "key": "Content-Disposition", "value": "inline" },
+        { "key": "Content-Type", "value": "application/pdf" },
+        { "key": "X-Robots-Tag", "value": "index, follow, max-snippet:-1, max-image-preview:large" },
+        { "key": "Access-Control-Allow-Origin", "value": "*" }
+      ]
+    },
+    {
+      "source": "/(llms\\.txt|llms-full\\.txt|robots\\.txt)",
+      "headers": [
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
+        { "key": "X-Robots-Tag", "value": "index, follow" },
+        { "key": "Access-Control-Allow-Origin", "value": "*" }
+      ]
+    },
+    {
+      "source": "/(.*\\.md)",
+      "headers": [
+        { "key": "Content-Type", "value": "text/markdown; charset=utf-8" },
+        { "key": "X-Robots-Tag", "value": "index, follow" },
+        { "key": "Access-Control-Allow-Origin", "value": "*" }
+      ]
+    },
+    {
+      "source": "/(sitemap\\.xml|ai-knowledge\\.json)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "index, follow" },
+        { "key": "Access-Control-Allow-Origin", "value": "*" }
+      ]
+    },
+    {
+      "source": "/arcade/(.*)",
+      "headers": [{ "key": "Permissions-Policy", "value": "camera=(self)" }]
+    }
   ]
 }

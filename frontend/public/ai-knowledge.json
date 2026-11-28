@@ -1,0 +1,3899 @@
+{
+  "generatedAt": "2026-11-28",
+  "siteUrl": "https://quantaclubdz.com",
+  "organization": {
+    "name": "Quanta Scientific Club",
+    "nameAr": "نادي كوانتا العلمي",
+    "founded": "2022-04-16",
+    "institution": "Faculty of Sciences, University of Algiers 1 Benyoucef Benkhedda",
+    "address": "2 Rue Didouche Mourad, Algiers, Algeria",
+    "email": "quantaclubdz@gmail.com",
+    "socials": [
+      {
+        "id": "instagram",
+        "label": "@quanta_club",
+        "url": "https://www.instagram.com/quanta_club/"
+      },
+      {
+        "id": "facebook",
+        "label": "Facebook · quantaclubdz",
+        "url": "https://www.facebook.com/quantaclubdz"
+      },
+      {
+        "id": "linkedin",
+        "label": "LinkedIn · quantaclubdz",
+        "url": "https://www.linkedin.com/company/quantaclubdz/home/"
+      }
+    ]
+  },
+  "stats": [
+    {
+      "value": 2022,
+      "prefix": "",
+      "label": {
+        "en": "founded on Science Day",
+        "fr": "fondé le jour de la Science",
+        "ar": "سنة التأسيس، يوم العلم"
+      }
+    },
+    {
+      "value": 150,
+      "prefix": "+",
+      "label": {
+        "en": "activities since the founding",
+        "fr": "activités depuis la fondation",
+        "ar": "نشاطاً منذ التأسيس"
+      }
+    },
+    {
+      "value": 2500,
+      "prefix": "+",
+      "label": {
+        "en": "participants in 2025–2026",
+        "fr": "participants en 2025–2026",
+        "ar": "مشارك في موسم ⁦2025–2026⁩"
+      }
+    },
+    {
+      "value": 201,
+      "prefix": "+",
+      "label": {
+        "en": "members in the club",
+        "fr": "membres au club",
+        "ar": "عضو في النادي"
+      }
+    }
+  ],
+  "seasons": [
+    {
+      "id": "2022-2023",
+      "count": 15,
+      "countLabel": {
+        "en": "about 15 activities",
+        "fr": "environ 15 activités",
+        "ar": "نحو 15 نشاطاً"
+      },
+      "name": {
+        "en": "The founding",
+        "fr": "La fondation",
+        "ar": "سنة التأسيس"
+      },
+      "text": {
+        "en": "The first workshops and meetings. Means were limited, but the enthusiasm was enough to gather students from different fields around one table: small weekly workshops given by members, and open meetings where the first science teams took shape.",
+        "fr": "Les premiers ateliers et rencontres. Les moyens étaient limités, mais l’enthousiasme a suffi à réunir des étudiants de filières différentes autour d’une table : de petits ateliers hebdomadaires animés par les membres et des rencontres ouvertes où sont nées les premières équipes.",
+        "ar": "أولى الورشات واللقاءات وتشكّل النواة الأولى للنادي حول فكرة التعلّم خارج المدرّج. كانت الإمكانيات قليلة، لكنّ الحماس كان كافياً لجمع طلبة من تخصصات مختلفة حول طاولة واحدة: ورشات أسبوعية صغيرة يقدّمها الأعضاء بأنفسهم، ولقاءات مفتوحة تشكّلت منها أولى الفرق العلمية."
+      }
+    },
+    {
+      "id": "2023-2024",
+      "count": 35,
+      "countLabel": {
+        "en": "about 35 activities",
+        "fr": "environ 35 activités",
+        "ar": "نحو 35 نشاطاً"
+      },
+      "name": {
+        "en": "Spreading out",
+        "fr": "L’expansion",
+        "ar": "سنة الانتشار"
+      },
+      "text": {
+        "en": "The first big events, the first media appearances and the first summer camp. Race To Space was born and became a yearly date students wait for. The team learned to run large events: finding sponsors, working with research centres and hosting hundreds in one day.",
+        "fr": "Les premiers grands événements, les premières apparitions médiatiques et le premier camp d’été. Race To Space est né et devient un rendez-vous annuel. L’équipe apprend à organiser de grands événements : sponsors, centres de recherche, des centaines de participants en un jour.",
+        "ar": "تظاهرات علمية كبرى، وأوّل حضور إعلامي، وأوّل مخيّم صيفي رغم إمكانيات محدودة. وفيها وُلدت تظاهرة «سباق نحو الفضاء» التي صارت موعداً سنوياً ينتظره طلبة الكلية، وتعلّم الفريق تنظيم التظاهرات الكبيرة: البحث عن الرعاة، والتنسيق مع المراكز البحثية، وتسيير مئات المشاركين في يوم واحد."
+      }
+    },
+    {
+      "id": "2024-2025",
+      "count": 65,
+      "countLabel": {
+        "en": "about 65 activities",
+        "fr": "environ 65 activités",
+        "ar": "نحو 65 نشاطاً"
+      },
+      "name": {
+        "en": "Diversifying",
+        "fr": "La diversification",
+        "ar": "سنة التنوّع"
+      },
+      "text": {
+        "en": "Science talks, health awareness and workshops in leadership, programming and AI. The first semester alone counted 34 activities; partners and outside speakers doubled. The second summer camp took place, and work with CRAAG on astronomy grew stronger.",
+        "fr": "Conférences scientifiques, sensibilisation santé, ateliers de leadership, de programmation et d’IA. Le premier semestre compte à lui seul 34 activités ; partenaires et intervenants doublent. Deuxième camp d’été, et une collaboration renforcée avec le CRAAG en astronomie.",
+        "ar": "حوارات علمية، وتوعية صحية، وورشات في القيادة والبرمجة والذكاء الاصطناعي. سجّل السداسي الأوّل وحده 34 نشاطاً، وتضاعف عدد الشركاء والمتدخلين من خارج الجامعة. وانعقدت الطبعة الثانية من المخيّم الصيفي العلمي، وتوطّد التعاون مع مركز CRAAG في الأنشطة الفلكية."
+      }
+    },
+    {
+      "id": "2025-2026",
+      "count": 51,
+      "countLabel": {
+        "en": "51 activities, 18 workshops, 2,500+ participants",
+        "fr": "51 activités, 18 ateliers, 2 500+ participants",
+        "ar": "51 نشاطاً، 18 ورشة، +2500 مشارك"
+      },
+      "name": {
+        "en": "Maturity",
+        "fr": "La maturité",
+        "ar": "سنة النضج"
+      },
+      "text": {
+        "en": "Tech competitions, partnerships with institutions and companies, and intensive training camps. The club held its first cybersecurity summit and CTF and launched its first student projects: SANAD, NABTA and FC Map. The season closed with a robotics and STEM summer camp, then the 12 August 2026 eclipse at Sidi Fredj.",
+        "fr": "Compétitions techniques, partenariats avec des institutions et des entreprises, camps de formation intensifs. Le club organise son premier sommet de cybersécurité et son CTF, et lance ses premiers projets étudiants : SANAD, NABTA et FC Map. La saison se termine par un camp d’été robotique et STEM, puis l’éclipse du 12 août 2026 à Sidi Fredj.",
+        "ar": "مسابقات تقنية، وشراكات مع مؤسسات علمية وشركات، ومخيّمات تكوينية مكثّفة. وفيها نظّم النادي أوّل قمّة للأمن السيبراني ومسابقة CTF، وأطلق مشاريعه الطلابية الأولى: «سند» و«نبتة» و«FC Map». وختم الموسم بمخيّم صيفي في الروبوتيك وSTEM، ثم برصد كسوف 12 أوت 2026 بسيدي فرج."
+      }
+    },
+    {
+      "id": "2026-2027",
+      "count": 113,
+      "countLabel": {
+        "en": "113 new members",
+        "fr": "113 nouveaux membres",
+        "ar": "113 منخرطاً جديداً"
+      },
+      "name": {
+        "en": "Structuring",
+        "fr": "La structuration",
+        "ar": "سنة الهيكلة"
+      },
+      "text": {
+        "en": "The first general assembly of the season, a new executive board, and the launch of this magazine. The goal: turn every member from a participant into a maker. And an exceptional date ahead: the total solar eclipse of 2 August 2027, visible from Algeria.",
+        "fr": "La première assemblée générale de la saison, un nouveau bureau exécutif et le lancement du magazine. L’objectif : faire de chaque membre non plus un participant, mais un créateur. Et un rendez-vous exceptionnel : l’éclipse totale de Soleil du 2 août 2027, visible depuis l’Algérie.",
+        "ar": "أوّل جمعية عامة للموسم، ومكتب تنفيذي جديد، وإطلاق هذه المجلة. والهدف: أن يتحوّل كلّ عضو جديد من مشارك في الأنشطة إلى صانع لها. وفي الأفق موعد استثنائي: كسوف الشمس الكلّي يوم 2 أوت 2027، يُرى من الجزائر، ويستعدّ له النادي منذ الآن."
+      }
+    }
+  ],
+  "departments": [
+    {
+      "id": "events-stem",
+      "code": "D-01",
+      "lead": "Benouaret Safa",
+      "title": {
+        "en": "Events & Scientific Activities",
+        "fr": "Événements & Activités Scientifiques",
+        "ar": "الفعاليات والأنشطة العلمية"
+      },
+      "role": {
+        "en": "Flagship summits, STEM workshops, summer camps, and competition logistics across the 6 science teams.",
+        "fr": "Grands événements, ateliers STEM, camps d’été et coordination des 6 équipes scientifiques.",
+        "ar": "تنظيم التظاهرات الكبرى، الورشات المخبرية، المخيمات الصيفية والإشراف على الفرق العلمية."
+      }
+    },
+    {
+      "id": "hr",
+      "code": "D-02",
+      "lead": "Benkacir Kaouther",
+      "title": {
+        "en": "Human Resources & Development",
+        "fr": "Ressources Humaines & Développement",
+        "ar": "الموارد البشرية والتطوير الداخلي"
+      },
+      "role": {
+        "en": "Trainee onboarding, buddy mentorship, 1-month probation follow-up, volunteer hour tracking, and wellbeing.",
+        "fr": "Intégration des stagiaires, parrainage, période probatoire d’un mois, suivi des badges et cohésion.",
+        "ar": "إدماج الأعضاء الجدد، نظام المرشد الرفيق، فترة التأهيل الشهرية، ومتابعة شارات الجدارة."
+      }
+    },
+    {
+      "id": "finance-logistics",
+      "code": "D-03",
+      "lead": "Foudili Akram",
+      "title": {
+        "en": "Finance, Logistics & Equipment",
+        "fr": "Finances, Logistique & Équipement",
+        "ar": "المالية واللوجستيات والعتاد"
+      },
+      "role": {
+        "en": "Budget forecasts, audited invoicing, equipment inventory, auditorium booking, and administrative clearances.",
+        "fr": "Budgets prévisionnels, facturation transparente, inventaire matériel et autorisations de salles.",
+        "ar": "إعداد الميزانيات التقديرية، توثيق الفواتير، جرد العتاد واستصدار تراخيص القاعات."
+      }
+    },
+    {
+      "id": "relex",
+      "code": "D-04",
+      "lead": "Dahmani Imene",
+      "title": {
+        "en": "External Relations & Sponsorship",
+        "fr": "Relations Extérieures & Sponsoring",
+        "ar": "العلاقات الخارجية والشراكات"
+      },
+      "role": {
+        "en": "Inter-university networking, institutional partnerships (CRAAG, Huawei), sponsorship decks, and internship sourcing.",
+        "fr": "Partenariats académiques et industriels (CRAAG, Huawei), dossiers de sponsoring et stages étudiants.",
+        "ar": "التشبيك مع الجامعات ومراكز البحث، ملفات الرعاية، واستقطاب المحاضرين وفرص التربص."
+      }
+    },
+    {
+      "id": "media",
+      "code": "D-05",
+      "lead": "Larbi Lyna",
+      "title": {
+        "en": "Media & Digital Marketing",
+        "fr": "Média & Communication Digitale",
+        "ar": "الإعلام والتسويق الرقمي"
+      },
+      "role": {
+        "en": "Visual identity systems, event photography & coverage, documentary video editing, and science editorial storytelling.",
+        "fr": "Charte graphique, reportages photo/vidéo, production audiovisuelle et vulgarisation scientifique.",
+        "ar": "الهوية البصرية، التغطية الإعلامية والتصوير، الإنتاج السمعي البصري، وصناعة المحتوى العلمي."
+      }
+    },
+    {
+      "id": "it",
+      "code": "D-06",
+      "lead": "Bellili Samy",
+      "title": {
+        "en": "IT & Technical Solutions",
+        "fr": "IT & Solutions Numériques",
+        "ar": "تكنولوجيا المعلومات والحلول الرقمية"
+      },
+      "role": {
+        "en": "Hackathon platforms, CTF cloud infrastructure, registration portals, official web platform, and QUANTERS ERP.",
+        "fr": "Infrastructure CTF & hackathons, portails d’inscription, site officiel et écosystème QUANTERS.",
+        "ar": "تطوير المواقع والمنصات الرقمية، البنية السحابية لمسابقات CTF، ونظام QUANTERS لإدارة النادي."
+      }
+    }
+  ],
+  "scientificTeams": [
+    {
+      "id": "t-astro",
+      "en": "Astronomy & Astrophysics",
+      "fr": "Astronomie & Astrophysique",
+      "ar": "الفلك والفيزياء الفلكية"
+    },
+    {
+      "id": "t-cs",
+      "en": "Computer Science & AI",
+      "fr": "Informatique & IA",
+      "ar": "علوم الحاسوب والذكاء الاصطناعي"
+    },
+    {
+      "id": "t-math",
+      "en": "Mathematics & Modelling",
+      "fr": "Mathématiques & Modélisation",
+      "ar": "الرياضيات والنمذجة"
+    },
+    {
+      "id": "t-bio",
+      "en": "Biology & Life Sciences",
+      "fr": "Biologie & Sciences de la vie",
+      "ar": "البيولوجيا وعلوم الحياة"
+    },
+    {
+      "id": "t-health",
+      "en": "Health Sciences & Biophysics",
+      "fr": "Sciences de la santé & Biophysique",
+      "ar": "العلوم الصحية والفيزياء الحيوية"
+    },
+    {
+      "id": "t-chem",
+      "en": "Chemistry & Materials",
+      "fr": "Chimie & Matériaux",
+      "ar": "الكيمياء والمواد"
+    }
+  ],
+  "executiveBoard": [
+    {
+      "id": "farah",
+      "name": "Ahmed Farah Abrar",
+      "role": {
+        "en": "President",
+        "fr": "Présidente du Club",
+        "ar": "رئيسة النادي"
+      },
+      "department": {
+        "en": "Executive Desk",
+        "fr": "Bureau Exécutif",
+        "ar": "المكتب التنفيذي"
+      },
+      "field": "L3 Informatique · ISIL",
+      "group": "board",
+      "bio": null,
+      "links": [],
+      "image": "/images/board/farah.webp",
+      "url": "https://quantaclubdz.com/team/farah"
+    },
+    {
+      "id": "akram",
+      "name": "Foudili Akram",
+      "role": {
+        "en": "Vice President · Finance & Logistics",
+        "fr": "Vice-président · Finances & Logistique",
+        "ar": "نائب الرئيس · المالية واللوجستيات"
+      },
+      "department": {
+        "en": "Executive Desk & Treasury",
+        "fr": "Bureau Exécutif & Trésorerie",
+        "ar": "المكتب التنفيذي والمالية"
+      },
+      "field": "L2 Informatique",
+      "group": "board",
+      "bio": null,
+      "links": [],
+      "image": "/images/board/akram.webp",
+      "url": "https://quantaclubdz.com/team/akram"
+    },
+    {
+      "id": "amira",
+      "name": "Lahmar Amira",
+      "role": {
+        "en": "Secretary General",
+        "fr": "Secrétaire Générale",
+        "ar": "الأمينة العامة"
+      },
+      "department": {
+        "en": "Executive Desk · Governance",
+        "fr": "Bureau Exécutif · Gouvernance",
+        "ar": "المكتب التنفيذي · الأمانة العامة"
+      },
+      "field": "Master 1 · Microbiologie",
+      "group": "board",
+      "bio": null,
+      "links": [],
+      "image": "/images/board/amira.webp",
+      "url": "https://quantaclubdz.com/team/amira"
+    },
+    {
+      "id": "kaouther",
+      "name": "Benkacir Kaouther",
+      "role": {
+        "en": "HR Manager",
+        "fr": "Responsable Ressources Humaines",
+        "ar": "مسؤولة الموارد البشرية"
+      },
+      "department": {
+        "en": "HR & Internal Development",
+        "fr": "RH & Développement Interne",
+        "ar": "الموارد البشرية والتطوير الداخلي"
+      },
+      "field": "L2 Physique",
+      "group": "board",
+      "bio": null,
+      "links": [],
+      "image": "/images/board/kaouther.webp",
+      "url": "https://quantaclubdz.com/team/kaouther"
+    },
+    {
+      "id": "safa",
+      "name": "Benouaret Safa",
+      "role": {
+        "en": "Events & Science Manager",
+        "fr": "Responsable Événements & Sciences",
+        "ar": "مسؤولة الفعاليات والأنشطة العلمية"
+      },
+      "department": {
+        "en": "Events & STEM Teams",
+        "fr": "Événements & Équipes STEM",
+        "ar": "الفعاليات والأنشطة العلمية"
+      },
+      "field": "L2 Informatique",
+      "group": "board",
+      "bio": null,
+      "links": [],
+      "image": "/images/board/safa.webp",
+      "url": "https://quantaclubdz.com/team/safa"
+    },
+    {
+      "id": "lyna",
+      "name": "Larbi Lyna",
+      "role": {
+        "en": "Media & Digital Marketing Manager",
+        "fr": "Responsable Média & Communication",
+        "ar": "مسؤولة الإعلام والتسويق الرقمي"
+      },
+      "department": {
+        "en": "Media & Design",
+        "fr": "Média & Design",
+        "ar": "الإعلام والتسويق"
+      },
+      "field": "L3 Physique Fondamentale",
+      "group": "board",
+      "bio": null,
+      "links": [],
+      "image": "/images/board/lyna.webp",
+      "url": "https://quantaclubdz.com/team/lyna"
+    },
+    {
+      "id": "samy",
+      "name": "Bellili Samy",
+      "role": {
+        "en": "IT Manager",
+        "fr": "Responsable Solutions IT",
+        "ar": "مسؤول تكنولوجيا المعلومات"
+      },
+      "department": {
+        "en": "IT & Technical Solutions",
+        "fr": "IT & Solutions Numériques",
+        "ar": "تكنولوجيا المعلومات"
+      },
+      "field": "L2 Mathématiques",
+      "group": "board",
+      "bio": null,
+      "links": [],
+      "image": "/images/board/samy.webp",
+      "url": "https://quantaclubdz.com/team/samy"
+    },
+    {
+      "id": "imene",
+      "name": "Dahmani Imene",
+      "role": {
+        "en": "External Relations Manager",
+        "fr": "Responsable Relations Extérieures",
+        "ar": "مسؤولة العلاقات الخارجية والشراكات"
+      },
+      "department": {
+        "en": "External Relations · Relex",
+        "fr": "Relations Extérieures · Relex",
+        "ar": "العلاقات الخارجية"
+      },
+      "field": "L2 Chimie",
+      "group": "board",
+      "bio": null,
+      "links": [],
+      "image": "/images/board/imene.webp",
+      "url": "https://quantaclubdz.com/team/imene"
+    }
+  ],
+  "projects": [
+    {
+      "slug": "sanad",
+      "name": "SANAD",
+      "year": "2026",
+      "liveUrl": "https://sanad-dz.live",
+      "url": "https://quantaclubdz.com/lab/sanad",
+      "kicker": {
+        "en": "Wildfire relief map",
+        "fr": "Carte d’aide face aux incendies",
+        "ar": "خريطة إغاثة أثناء الحرائق"
+      },
+      "status": {
+        "en": "Live, used during the August 2026 fires",
+        "fr": "En ligne, utilisée pendant les incendies d’août 2026",
+        "ar": "منصة حيّة استُعملت خلال حرائق أوت 2026"
+      },
+      "tagline": {
+        "en": "When information becomes relief: one map for shelters, donation points and needs, checked by volunteers and linked to NASA satellite fire data.",
+        "fr": "Quand l’information devient secours : une seule carte des abris, points de collecte et besoins, vérifiée par des bénévoles et reliée aux données satellite de la NASA.",
+        "ar": "حين تتحوّل المعلومة إلى إغاثة: خريطة واحدة لمراكز الإيواء ونقاط جمع التبرعات والاحتياجات، يحدّثها متطوعون موثوقون ومربوطة ببيانات الأقمار الصناعية لنظام NASA FIRMS."
+      },
+      "goal": {
+        "en": "In August 2026, forest fires broke out in Jijel and spread to Bejaia, Skikda and Mila. Algerians mobilised and convoys poured in from every wilaya, but one problem nobody expected appeared: aid piled up in cities that were easy to reach while isolated villages waited without coordination. SANAD was built to fix that: put every verified shelter, collection point, need and access route on one map, so help goes where it is actually needed.",
+        "fr": "En août 2026, des incendies de forêt se sont déclarés à Jijel puis étendus à Béjaïa, Skikda et Mila. Les Algériens se sont mobilisés et les convois ont afflué de toutes les wilayas, mais un problème inattendu est apparu : l’aide s’accumulait dans les villes faciles d’accès pendant que des villages isolés attendaient sans coordination. SANAD a été construit pour corriger cela : réunir sur une seule carte les abris, points de collecte, besoins et accès vérifiés, pour que l’aide aille là où elle est vraiment nécessaire.",
+        "ar": "في أوت 2026 اشتعلت غابات جيجل، ثم امتدّت النيران إلى بجاية وسكيكدة وميلة. هبّ الجزائريون كعادتهم وتدفّقت القوافل من كلّ الولايات، لكنّ الهبّة كشفت مشكلة لم يتوقّعها أحد: المساعدات تتكدّس في المدن التي يسهل الوصول إليها، بينما تنتظر القرى المعزولة ما يكفيها، والأدوية تُرسل دون تنسيق. وُلدت «سند» لحلّ هذه المشكلة: خريطة واحدة تجمع مراكز الإيواء والجمعيات والاحتياجات ومحاور الوصول الموثّقة، حتى تصل المساعدة إلى من يحتاجها فعلاً."
+      },
+      "numbers": [
+        {
+          "value": "151",
+          "label": {
+            "en": "points on the map",
+            "fr": "points sur la carte",
+            "ar": "نقطة على الخريطة"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "wilayas: Jijel, Bejaia, Skikda, Mila",
+            "fr": "wilayas : Jijel, Béjaïa, Skikda, Mila",
+            "ar": "ولايات: جيجل، بجاية، سكيكدة، ميلة"
+          }
+        },
+        {
+          "value": "32",
+          "label": {
+            "en": "verified shelters",
+            "fr": "abris vérifiés",
+            "ar": "مركز إيواء معتمد"
+          }
+        },
+        {
+          "value": "35",
+          "label": {
+            "en": "donation and collection points",
+            "fr": "points de collecte",
+            "ar": "نقطة جمع تبرعات"
+          }
+        }
+      ],
+      "features": [
+        {
+          "title": {
+            "en": "Satellite fire detection",
+            "fr": "Détection satellite des feux",
+            "ar": "الرصد الحراري الفضائي"
+          },
+          "text": {
+            "en": "Hotspots from NASA FIRMS (VIIRS at 375 m and MODIS at 1 km) are drawn on the map with wind direction, to see where smoke and fire are moving.",
+            "fr": "Les foyers détectés par NASA FIRMS (VIIRS à 375 m, MODIS à 1 km) s’affichent sur la carte avec la direction du vent, pour voir où avancent fumée et feu.",
+            "ar": "تُعرض البؤر الحرارية المرصودة من NASA FIRMS (مستشعر VIIRS بدقة 375 متراً وMODIS بدقة 1 كلم) على الخريطة مع اتجاه الرياح لتقدير مسار الدخان والنيران."
+          }
+        },
+        {
+          "title": {
+            "en": "Sentinel-2 views",
+            "fr": "Vues Sentinel-2",
+            "ar": "صور Sentinel-2"
+          },
+          "text": {
+            "en": "Four Copernicus Sentinel-2 modes: SWIR to see through smoke, burn ratio (NBR) to estimate damage, vegetation index (NDVI) and true colour.",
+            "fr": "Quatre modes Copernicus Sentinel-2 : SWIR pour voir à travers la fumée, ratio de brûlure (NBR) pour estimer les dégâts, indice de végétation (NDVI) et couleurs réelles.",
+            "ar": "أربعة أوضاع من Copernicus Sentinel-2: الأشعة تحت الحمراء القصيرة لاختراق الدخان، مؤشر الحرق NBR لتقدير الضرر، مؤشر الغطاء النباتي NDVI، والألوان الطبيعية."
+          }
+        },
+        {
+          "title": {
+            "en": "Human-verified directory",
+            "fr": "Annuaire vérifié par des humains",
+            "ar": "دليل يتحقق منه البشر"
+          },
+          "text": {
+            "en": "Volunteers called and visited each centre before publishing its number: youth houses (ODEJ), training centres and schools, with phone and GPS.",
+            "fr": "Des bénévoles ont appelé et visité chaque centre avant de publier son numéro : maisons de jeunes (ODEJ), centres de formation et écoles, avec téléphone et GPS.",
+            "ar": "تحقّق المتطوعون هاتفياً وميدانياً من كلّ مركز قبل نشر رقمه: دور الشباب ومراكز التكوين المهني والمدارس، مع رقم الهاتف وإحداثيات GPS."
+          }
+        },
+        {
+          "title": {
+            "en": "Works without network",
+            "fr": "Fonctionne hors réseau",
+            "ar": "يعمل دون شبكة"
+          },
+          "text": {
+            "en": "An offline-first web app: the centre directory and emergency numbers (14, 1021, 1055, 1070) open even in mountain areas with no coverage.",
+            "fr": "Une application web pensée hors connexion : l’annuaire et les numéros d’urgence (14, 1021, 1055, 1070) s’ouvrent même en montagne sans couverture.",
+            "ar": "تطبيق ويب يعمل دون اتصال: يفتح دليل المراكز وأرقام النجدة (14، 1021، 1055، 1070) حتى في المناطق الجبلية دون تغطية."
+          }
+        },
+        {
+          "title": {
+            "en": "SANAD Education",
+            "fr": "SANAD Éducation",
+            "ar": "سند للتعليم"
+          },
+          "text": {
+            "en": "After the fires, the platform turned to recovery: volunteer teachers matched with middle-school pupils in affected areas, 10 learning materials and 8 free revision courses for BEM 2026.",
+            "fr": "Après les incendies, la plateforme s’est tournée vers la reprise : des enseignants bénévoles mis en relation avec des collégiens des zones touchées, 10 supports et 8 cours de révision gratuits pour le BEM 2026.",
+            "ar": "بعد انطفاء النيران تحوّلت المنصة إلى التعافي: ربط أساتذة متطوعين بتلاميذ المتوسط في المناطق المتضررة، مع 10 مواد تعليمية و8 مساقات مراجعة مجانية لمترشحي BEM 2026."
+          }
+        },
+        {
+          "title": {
+            "en": "In the press",
+            "fr": "Dans la presse",
+            "ar": "في الإعلام"
+          },
+          "text": {
+            "en": "Covered by national newspapers and radio during and after the crisis; the SANAD team was invited on air to present the platform.",
+            "fr": "Relayé par la presse et la radio nationales pendant et après la crise ; l’équipe SANAD a été invitée à l’antenne pour présenter la plateforme.",
+            "ar": "تناولتها عناوين صحفية وإذاعية وطنية خلال الأزمة وبعدها، واستُضيف فريق سند على الإذاعة للتعريف بالمنصة."
+          }
+        }
+      ],
+      "stack": [
+        "Progressive Web App",
+        "Service Worker (offline)",
+        "NASA FIRMS",
+        "Copernicus Sentinel-2",
+        "GeoJSON",
+        "Leaflet"
+      ]
+    },
+    {
+      "slug": "nabta",
+      "name": "NABTA",
+      "year": "2026",
+      "liveUrl": "https://nabta-979b2.web.app",
+      "url": "https://quantaclubdz.com/lab/nabta",
+      "kicker": {
+        "en": "Keeping young trees alive",
+        "fr": "Garder les jeunes arbres en vie",
+        "ar": "إبقاء الأشجار الفتية حيّة"
+      },
+      "status": {
+        "en": "Beta, field trial in preparation",
+        "fr": "Bêta, essai terrain en préparation",
+        "ar": "نسخة تجريبية، والتجربة الميدانية قيد التحضير"
+      },
+      "tagline": {
+        "en": "A tree does not need a photo, it needs a bucket of water. NABTA turns every tree into a family: a citizen adopts it, waters it on the way, and the app follows it for three years.",
+        "fr": "Un arbre n’a pas besoin d’une photo, il a besoin d’un seau d’eau. NABTA fait de chaque arbre une famille : un citoyen l’adopte, l’arrose sur son trajet, et l’application le suit pendant trois ans.",
+        "ar": "الشجرة لا تحتاج صورة، تحتاج دلو ماء. «نبتة» تجعل لكلّ شجرة عائلة: يتبنّاها مواطن على طريقه اليومي ويسقيها، ويتابعها التطبيق ثلاث سنوات."
+      },
+      "goal": {
+        "en": "Everyone knows the scene: a big planting campaign, thousands of seedlings, cameras and green promises. Then the event ends and summer arrives, and the seedlings dry out one after another, not because planting was wrong but because nobody looked after them. In our semi-arid climate, planting is the easy part; the real test is the first three years. NABTA exists to get young trees through those three summers.",
+        "fr": "Tout le monde connaît la scène : une grande campagne de plantation, des milliers de plants, des caméras et des promesses vertes. Puis l’événement se termine, l’été arrive et les plants sèchent un à un, non parce que la plantation était ratée, mais parce que personne ne s’en est occupé. Sous notre climat semi-aride, planter est la partie facile ; le vrai test, ce sont les trois premières années. NABTA existe pour faire passer ces trois étés aux jeunes arbres.",
+        "ar": "نعرف المشهد جيداً: حملة تشجير ضخمة، آلاف الشتلات، كاميرات ووعود خضراء. ثم ينتهي اليوم ويُطوى الحدث، ولا يعود أحد. يأتي أوّل صيف فتذبل الشتلات واحدة تلو الأخرى، لا لأنّ الغرس كان خطأ، بل لأنّ أحداً لم يتكفّل بها بعده. في مناخنا المتوسطي شبه الجاف، الغرس هو الجزء السهل؛ الامتحان الحقيقي هو السنوات الثلاث الأولى. من هنا وُلدت «نبتة»."
+      },
+      "numbers": [
+        {
+          "value": "1,095",
+          "label": {
+            "en": "days of follow-up per tree",
+            "fr": "jours de suivi par arbre",
+            "ar": "يوماً مدة مرافقة كل شجرة"
+          }
+        },
+        {
+          "value": "72 h",
+          "label": {
+            "en": "sirocco heat alert",
+            "fr": "alerte sirocco",
+            "ar": "مهلة السقي عند موجات الحرّ"
+          }
+        },
+        {
+          "value": "48",
+          "label": {
+            "en": "plant species in the encyclopedia",
+            "fr": "espèces dans l’encyclopédie",
+            "ar": "نوعاً نباتياً في موسوعة التطبيق"
+          }
+        },
+        {
+          "value": "1,541",
+          "label": {
+            "en": "communes in an offline database",
+            "fr": "communes en base hors ligne",
+            "ar": "بلدية في قاعدة تعمل دون اتصال"
+          }
+        }
+      ],
+      "features": [
+        {
+          "title": {
+            "en": "Adopt a tree for a year",
+            "fr": "Adopter un arbre pour un an",
+            "ar": "تبنَّ شجرة لسنة"
+          },
+          "text": {
+            "en": "A citizen adopts a mapped tree on their daily route, or registers one they planted, and signs a renewable 12-month care charter within a 36-month horizon.",
+            "fr": "Un citoyen adopte un arbre cartographié sur son trajet quotidien, ou enregistre celui qu’il a planté, et signe une charte de soin de 12 mois renouvelable, sur un horizon de 36 mois.",
+            "ar": "يتبنّى المواطن شجرة على طريقه اليومي أو يسجّل شجرة غرسها، ويوقّع ميثاق رعاية لمدة 12 شهراً قابلة للتجديد ضمن أفق 36 شهراً."
+          }
+        },
+        {
+          "title": {
+            "en": "Never alone: the Duo",
+            "fr": "Jamais seul : le Duo",
+            "ar": "لست وحدك: نظام الثنائي"
+          },
+          "text": {
+            "en": "Each tree has a partner who takes over when its guardian travels. Competition happens between communes, never between individuals.",
+            "fr": "Chaque arbre a un binôme qui prend le relais quand son gardien voyage. La compétition se joue entre communes, jamais entre individus.",
+            "ar": "لكلّ شجرة شريك يتسلّم السقي إذا سافر صاحبها، والمنافسة تكون بين البلديات لا بين الأفراد."
+          }
+        },
+        {
+          "title": {
+            "en": "Watering that follows the seasons",
+            "fr": "Un arrosage qui suit les saisons",
+            "ar": "سقي يتبع الفصول"
+          },
+          "text": {
+            "en": "Reminders follow the tree’s age and the season: every 4 days in the first summer, less in winter, and a 72-hour alert when the sirocco hits.",
+            "fr": "Les rappels suivent l’âge de l’arbre et la saison : tous les 4 jours le premier été, moins en hiver, et une alerte de 72 h quand souffle le sirocco.",
+            "ar": "تتبع التذكيرات عمر الشجرة والفصل: كلّ 4 أيام في الصيف الأول، أقلّ في الشتاء، وتنبيه خلال 72 ساعة عند هبوب الشهيلي."
+          }
+        },
+        {
+          "title": {
+            "en": "Proof, not promises",
+            "fr": "Des preuves, pas des promesses",
+            "ar": "إثبات لا وعود"
+          },
+          "text": {
+            "en": "A before/after photo pair within 15 minutes, a 15 m GPS check and a photo fingerprint (64-bit dHash) confirm the water reached the soil. Unclear cases go to a human coordinator.",
+            "fr": "Deux photos avant/après en 15 minutes, une vérification GPS à 15 m et une empreinte d’image (dHash 64 bits) confirment que l’eau a atteint le sol. Les cas douteux passent à un coordinateur humain.",
+            "ar": "صورتان «قبل» و«بعد» خلال 15 دقيقة، وتحقّق GPS في نطاق 15 متراً، وبصمة صورة (dHash) للتأكد من أنّ الماء وصل فعلاً. والحالات المبهمة تُحال إلى منسّق بشري."
+          }
+        },
+        {
+          "title": {
+            "en": "A mascot that never scolds",
+            "fr": "Une mascotte qui ne gronde jamais",
+            "ar": "تميمة لا توبّخ أبداً"
+          },
+          "text": {
+            "en": "The NABTA seedling has 12 states tied to the tree’s real condition. It never blames: “Your tree is thirsty, passing by today?” Points never decay.",
+            "fr": "La pousse NABTA a 12 états liés à l’état réel de l’arbre. Elle ne culpabilise jamais : « Ton arbre a soif, tu passes aujourd’hui ? » Les points ne diminuent jamais.",
+            "ar": "للتميمة 12 حالة مرتبطة بحالة الشجرة الحقيقية، ولا تلوم أبداً: «شجرتك عطشى، هل تمرّ بها اليوم؟» والنقاط لا تنقص."
+          }
+        },
+        {
+          "title": {
+            "en": "Honest by design",
+            "fr": "Honnête par principe",
+            "ar": "الصدق مبدأ"
+          },
+          "text": {
+            "en": "No invented survival rates or carbon figures. The app only records what can be checked: visits, declared water volume and coordinator-confirmed tree status. A field trial with youth centres comes next.",
+            "fr": "Aucun taux de survie ni chiffre carbone inventé. L’application n’enregistre que ce qui est vérifiable : visites, volume d’eau déclaré et état confirmé par un coordinateur. Un essai terrain avec les maisons de jeunes est la prochaine étape.",
+            "ar": "لا نسب بقاء ولا أرقام كربون مختلقة. يسجّل التطبيق ما يمكن التحقق منه فقط: الزيارات، وكمية الماء المصرّح بها، وحالة الشجرة التي يؤكدها المنسّق. والخطوة التالية تجربة ميدانية مع دور الشباب."
+          }
+        }
+      ],
+      "stack": [
+        "React",
+        "TypeScript",
+        "Capacitor (Android)",
+        "Leaflet",
+        "IndexedDB (offline)",
+        "Arabic / English"
+      ]
+    },
+    {
+      "slug": "fc-map",
+      "name": "FC Map",
+      "year": "2025–2026",
+      "liveUrl": "https://play.google.com/store/apps/details?id=com.fc.map",
+      "url": "https://quantaclubdz.com/lab/fc-map",
+      "kicker": {
+        "en": "Campus navigation app",
+        "fr": "Application de navigation du campus",
+        "ar": "تطبيق التنقل داخل الكلية"
+      },
+      "status": {
+        "en": "Published on Google Play",
+        "fr": "Publiée sur Google Play",
+        "ar": "منشور على Google Play"
+      },
+      "tagline": {
+        "en": "Don’t get lost in Fac Centrale anymore. An Android app that finds any classroom, lab or lecture hall of the Faculty of Sciences, even offline.",
+        "fr": "Ne vous perdez plus à la Fac Centrale. Une application Android qui trouve n’importe quelle salle, labo ou amphi de la Faculté des Sciences, même hors connexion.",
+        "ar": "لا تتوه في الكلية المركزية بعد اليوم. تطبيق أندرويد يجد أي قاعة أو مخبر أو مدرّج في كلية العلوم، حتى دون اتصال."
+      },
+      "goal": {
+        "en": "Every new student has lived this moment: a lecture in five minutes, and no idea where the room is among the buildings, stairs and corridors. FC Map was born from that moment: a 3D map of Fac Centrale with smart search for rooms and amphitheatres. It helps students, professors, staff and visitors, and the search, room details and building list always work offline because the data is inside the app.",
+        "fr": "Chaque nouvel étudiant a vécu ce moment : un cours dans cinq minutes, et aucune idée d’où se trouve la salle parmi les bâtiments, escaliers et couloirs. FC Map est né de ce moment : une carte 3D de la Fac Centrale avec une recherche intelligente des salles et amphis. Elle aide étudiants, enseignants, personnel et visiteurs, et la recherche, les détails des salles et la liste des bâtiments fonctionnent toujours hors ligne car les données sont dans l’application.",
+        "ar": "كلّ طالب جديد في الكلية المركزية عاش اللحظة نفسها: محاضرة بعد خمس دقائق، وقاعة لا يعرف مكانها بين البنايات والمدرّجات والممرّات. من هذه اللحظة وُلد FC Map: خريطة ثلاثية الأبعاد للكلية المركزية فيها بحث ذكي عن القاعات والمدرّجات. يخدم الطلبة والأساتذة والموظفين والزوار، ويعمل البحث وتفاصيل القاعات وقائمة البنايات دائماً دون اتصال لأنّ البيانات مدمجة في التطبيق."
+      },
+      "numbers": [
+        {
+          "value": "25",
+          "label": {
+            "en": "buildings mapped",
+            "fr": "bâtiments cartographiés",
+            "ar": "بناية على الخريطة"
+          }
+        },
+        {
+          "value": "75",
+          "label": {
+            "en": "rooms, labs and amphitheatres indexed",
+            "fr": "salles, labos et amphis indexés",
+            "ar": "قاعة ومخبراً ومدرّجاً مفهرساً"
+          }
+        },
+        {
+          "value": "100%",
+          "label": {
+            "en": "search works offline",
+            "fr": "recherche hors ligne",
+            "ar": "بحث يعمل دون اتصال"
+          }
+        },
+        {
+          "value": "7.0+",
+          "label": {
+            "en": "Android version supported",
+            "fr": "version Android minimale",
+            "ar": "إصدار أندرويد المدعوم"
+          }
+        }
+      ],
+      "features": [
+        {
+          "title": {
+            "en": "Live GPS position",
+            "fr": "Position GPS en direct",
+            "ar": "موقعك المباشر"
+          },
+          "text": {
+            "en": "Your location is a blue dot that moves with you; the destination is a yellow pin. Walk until the dot reaches the pin. Best outdoors, between buildings.",
+            "fr": "Votre position est un point bleu qui vous suit ; la destination est une épingle jaune. Marchez jusqu’à ce que le point rejoigne l’épingle. Idéal en extérieur, entre les bâtiments.",
+            "ar": "موقعك نقطة زرقاء تتحرك معك، ووجهتك دبوس أصفر. امشِ حتى تصل النقطة إلى الدبوس. يعمل أفضل في الخارج بين البنايات."
+          }
+        },
+        {
+          "title": {
+            "en": "Smart search",
+            "fr": "Recherche intelligente",
+            "ar": "بحث ذكي"
+          },
+          "text": {
+            "en": "Suggestions appear as you type and ignore case, spaces, dots and dashes (“amphi a”, “Amphi-A”). The building lights up in 3D with its floor and side.",
+            "fr": "Les suggestions apparaissent pendant la saisie et ignorent majuscules, espaces, points et tirets (« amphi a », « Amphi-A »). Le bâtiment s’éclaire en 3D avec son étage et son côté.",
+            "ar": "تظهر الاقتراحات أثناء الكتابة وتتجاهل الأحرف الكبيرة والمسافات والنقاط والشرطات، ثم تُبرز البناية بالأبعاد الثلاثة مع الطابق والجهة."
+          }
+        },
+        {
+          "title": {
+            "en": "Map and list",
+            "fr": "Carte et liste",
+            "ar": "خريطة وقائمة"
+          },
+          "text": {
+            "en": "A custom 3D map of the faculty plus a list of every building and its rooms. Tap a room in the list and the map flies to it.",
+            "fr": "Une carte 3D sur mesure de la faculté et la liste de tous les bâtiments et leurs salles. Touchez une salle dans la liste et la carte s’y rend.",
+            "ar": "خريطة ثلاثية الأبعاد مصممة للكلية، وقائمة بكل البنايات وقاعاتها. اضغط على قاعة في القائمة فتنتقل الخريطة إليها."
+          }
+        },
+        {
+          "title": {
+            "en": "Offline",
+            "fr": "Hors ligne",
+            "ar": "دون اتصال"
+          },
+          "text": {
+            "en": "The map needs the internet once. After that, areas already loaded stay available, and search, room details and the building list always work offline.",
+            "fr": "La carte a besoin d’internet une seule fois. Ensuite, les zones déjà chargées restent disponibles, et la recherche, les détails et la liste fonctionnent toujours hors ligne.",
+            "ar": "تحتاج الخريطة إلى الإنترنت مرة واحدة فقط، ثم تبقى المناطق المحمّلة متاحة، ويعمل البحث والتفاصيل والقائمة دائماً دون اتصال."
+          }
+        },
+        {
+          "title": {
+            "en": "Next version: step by step",
+            "fr": "Prochaine version : pas à pas",
+            "ar": "النسخة القادمة: خطوة بخطوة"
+          },
+          "text": {
+            "en": "A walking-path network rebuilt from the faculty’s topographic plan, with step-by-step guidance and details such as gardens, stairs and trees.",
+            "fr": "Un réseau de chemins piétons reconstruit à partir du plan topographique de la faculté, avec un guidage pas à pas et des détails comme jardins, escaliers et arbres.",
+            "ar": "شبكة مسارات مشي أُعيد بناؤها انطلاقاً من المخطط الطوبوغرافي للكلية، مع إرشاد خطوة بخطوة وتفاصيل دقيقة كالحدائق والسلالم والأشجار."
+          }
+        }
+      ],
+      "stack": [
+        "Kotlin",
+        "Mapbox Maps SDK v11",
+        "Google Play Services Location",
+        "Material Components",
+        "Gson",
+        "Android 7.0 – 16"
+      ]
+    },
+    {
+      "slug": "quanters",
+      "name": "QUANTERS",
+      "year": "2026–2027",
+      "liveUrl": "https://quanters.web.app",
+      "url": "https://quantaclubdz.com/lab/quanters",
+      "kicker": {
+        "en": "The members’ platform",
+        "fr": "La plateforme des membres",
+        "ar": "منصة الأعضاء"
+      },
+      "status": {
+        "en": "In daily use by the club",
+        "fr": "Utilisée chaque jour par le club",
+        "ar": "قيد الاستعمال اليومي في النادي"
+      },
+      "tagline": {
+        "en": "More than a club, a scientific journey. Every member gets a digital card, a daily science challenge, one-tap workshop sign-up with QR check-in, skill badges and ten ranks to climb.",
+        "fr": "Plus qu’un club, un voyage scientifique. Chaque membre reçoit une carte numérique, un défi scientifique quotidien, l’inscription aux ateliers en un geste avec contrôle QR, des badges de compétences et dix rangs à gravir.",
+        "ar": "أكثر من نادٍ، رحلة علمية. لكلّ عضو بطاقة رقمية، وتحدٍّ علمي يومي، وتسجيل في الورشات بضغطة زرّ مع إثبات الحضور برمز QR، وشارات مهارات، وعشر رتب يرتقي فيها."
+      },
+      "goal": {
+        "en": "Most student clubs live between scattered chat groups and paper forms that get lost. Quanta chose another way: a digital platform built by its own members. QUANTERS connects every member to their department and science team, makes every contribution visible and fair, and gives the board a clear view of who is available and what is happening.",
+        "fr": "La plupart des clubs étudiants vivent entre des groupes de discussion éparpillés et des formulaires papier qui se perdent. Quanta a choisi une autre voie : une plateforme numérique construite par ses propres membres. QUANTERS relie chaque membre à son département et à son équipe scientifique, rend chaque contribution visible et équitable, et donne au bureau une vision claire des disponibilités et de l’activité.",
+        "ar": "تعيش أغلب النوادي الطلابية بين مجموعات دردشة متفرّقة واستمارات ورقية تضيع مع الوقت. اختار كوانتا طريقاً آخر: منصّة رقمية بناها أعضاؤه لأعضائه. تربط «كوانترز» كلّ عضو بقسمه وفريقه العلمي، وتجعل كلّ مساهمة مرئية ومنصفة، وتمنح المكتب رؤية واضحة للتوفّر والنشاط."
+      },
+      "numbers": [
+        {
+          "value": "201+",
+          "label": {
+            "en": "members",
+            "fr": "membres",
+            "ar": "عضو"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "ranks, Wooden Quanter to Quantum Master",
+            "fr": "rangs, de Wooden Quanter à Quantum Master",
+            "ar": "رتب من Wooden Quanter إلى Quantum Master"
+          }
+        },
+        {
+          "value": "21,000+",
+          "label": {
+            "en": "XP earned this season",
+            "fr": "points d’expérience cette saison",
+            "ar": "نقطة خبرة هذا الموسم"
+          }
+        },
+        {
+          "value": "6",
+          "label": {
+            "en": "science teams",
+            "fr": "équipes scientifiques",
+            "ar": "فرق علمية"
+          }
+        }
+      ],
+      "features": [
+        {
+          "title": {
+            "en": "Digital Quanter ID",
+            "fr": "Carte Quanter numérique",
+            "ar": "بطاقة كوانتر الرقمية"
+          },
+          "text": {
+            "en": "Every admitted member gets a digital card tied to their department, science team and weekly campus availability.",
+            "fr": "Chaque membre admis reçoit une carte numérique liée à son département, son équipe scientifique et ses disponibilités de la semaine.",
+            "ar": "يحصل كلّ عضو مقبول على بطاقة رقمية مرتبطة بقسمه وفريقه العلمي وأوقات حضوره الأسبوعية."
+          }
+        },
+        {
+          "title": {
+            "en": "The Dispatch and daily challenge",
+            "fr": "The Dispatch et défi du jour",
+            "ar": "استكشف والتحدي اليومي"
+          },
+          "text": {
+            "en": "Curated science news (AI for science, quantum, open source) and a bilingual daily science question worth +2 XP.",
+            "fr": "Une sélection d’actualités scientifiques (IA pour la science, quantique, open source) et une question scientifique bilingue quotidienne qui rapporte +2 XP.",
+            "ar": "مقالات علمية مختارة (الذكاء الاصطناعي للعلوم، الكم، المصادر المفتوحة) وسؤال علمي يومي ثنائي اللغة يمنح 2 نقطة خبرة."
+          }
+        },
+        {
+          "title": {
+            "en": "Workshops with QR check-in",
+            "fr": "Ateliers avec contrôle QR",
+            "ar": "ورشات مع حضور برمز QR"
+          },
+          "text": {
+            "en": "Register in one tap, then confirm attendance on campus with a rotating live QR code or a 6-digit code.",
+            "fr": "Inscription en un geste, puis confirmation de présence sur place avec un QR code tournant ou un code à 6 chiffres.",
+            "ar": "سجّل بضغطة واحدة، ثم أثبت حضورك في الكلية برمز QR متجدّد أو رمز من 6 أرقام."
+          }
+        },
+        {
+          "title": {
+            "en": "Badges, exams and ranks",
+            "fr": "Badges, examens et rangs",
+            "ar": "شارات واختبارات ورتب"
+          },
+          "text": {
+            "en": "Skill badges, online technical exams and project submissions feed a transparent points ledger and ten ranks.",
+            "fr": "Badges de compétences, examens techniques en ligne et rendus de projets alimentent un registre de points transparent et dix rangs.",
+            "ar": "شارات المهارات والاختبارات التقنية وتسليم المشاريع تغذّي سجلّ نقاط شفافاً وعشر رتب."
+          }
+        },
+        {
+          "title": {
+            "en": "Proposals",
+            "fr": "Propositions",
+            "ar": "المقترحات"
+          },
+          "text": {
+            "en": "Members pitch new workshops, events and initiatives directly to the board.",
+            "fr": "Les membres proposent directement au bureau de nouveaux ateliers, événements et initiatives.",
+            "ar": "يقترح الأعضاء ورشات وفعاليات ومبادرات جديدة مباشرة على المكتب."
+          }
+        },
+        {
+          "title": {
+            "en": "Executive console",
+            "fr": "Console du bureau",
+            "ar": "لوحة المكتب التنفيذي"
+          },
+          "text": {
+            "en": "For the board and HR: a 7-day availability heatmap, activity across departments and teams, and the onboarding queue.",
+            "fr": "Pour le bureau et les RH : une carte de disponibilités sur 7 jours, l’activité des départements et équipes, et la file d’intégration.",
+            "ar": "للمكتب والموارد البشرية: خريطة توفّر على 7 أيام، ونشاط الأقسام والفرق، وقائمة إدماج الأعضاء الجدد."
+          }
+        }
+      ],
+      "stack": [
+        "Progressive Web App",
+        "Arabic RTL / English",
+        "QR check-in",
+        "Points ledger",
+        "Phone and desktop"
+      ]
+    },
+    {
+      "slug": "quanta-arcade",
+      "name": "Quanta Arcade",
+      "year": "2026",
+      "liveUrl": "",
+      "url": "https://quantaclubdz.com/lab/quanta-arcade",
+      "kicker": {
+        "en": "Motion arcade for any webcam",
+        "fr": "Arcade de mouvement pour n’importe quelle webcam",
+        "ar": "أركيد حركي بأيّ كاميرا"
+      },
+      "status": {
+        "en": "Version 1.5.0, free for Windows and the browser",
+        "fr": "Version 1.5.0, gratuite pour Windows et le navigateur",
+        "ar": "الإصدار 1.5.0، مجاني لويندوز والمتصفّح"
+      },
+      "tagline": {
+        "en": "25 hand-tracking games and science labs in one offline arcade. No controller, no Kinect, no VR headset: a webcam and your hands.",
+        "fr": "25 jeux et labos scientifiques en suivi de la main, dans une arcade hors ligne. Pas de manette, pas de Kinect, pas de casque VR : une webcam et vos mains.",
+        "ar": "25 لعبة ومختبراً علمياً بتتبّع اليد في أركيد واحد يعمل دون إنترنت. لا يد تحكّم ولا Kinect ولا نظارة واقع افتراضي: كاميرا ويداك فقط."
+      },
+      "goal": {
+        "en": "Quanta Arcade started as a booth for Welcome Day at the Faculty of Sciences: a projector, a camera, and students competing with nothing but their hands and bodies. Instead of one or two demos, it grew into 25 complete modes: duels for two players, solo arcade games and real science labs where you bend light through a prism, build a water molecule or see your own skeleton live. Everything runs on the computer itself, so it works in a classroom, a club room or an event hall without internet.",
+        "fr": "Quanta Arcade est né comme stand du Welcome Day à la Faculté des Sciences : un projecteur, une caméra, et des étudiants qui s’affrontent avec leurs seules mains et leur corps. Au lieu d’une ou deux démos, il est devenu 25 modes complets : des duels à deux, des jeux d’arcade en solo et de vrais labos scientifiques où l’on dévie la lumière dans un prisme, construit une molécule d’eau ou voit son propre squelette en direct. Tout tourne sur l’ordinateur lui-même : ça marche en classe, au club ou dans une salle d’événement, sans internet.",
+        "ar": "بدأ «كوانتا آركيد» جناحاً في يوم الترحيب بكلية العلوم: جهاز عرض وكاميرا وطلبة يتنافسون بأيديهم وأجسامهم فقط. وبدل عرض أو عرضين، صار 25 نمطاً كاملاً: مبارزات بين لاعبَين، وألعاب فردية، ومختبرات علمية حقيقية تكسر فيها الضوء عبر موشور، وتبني جزيء الماء، وترى هيكلك العظمي مباشرة. كلّ شيء يعمل على الحاسوب نفسه، فيصلح للقسم ولقاعة النادي ولقاعات التظاهرات دون إنترنت."
+      },
+      "numbers": [
+        {
+          "value": "25",
+          "label": {
+            "en": "games and labs",
+            "fr": "jeux et labos",
+            "ar": "لعبة ومختبراً"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "en": "two-player duels",
+            "fr": "duels à deux",
+            "ar": "مبارزات لاعبَين"
+          }
+        },
+        {
+          "value": "60 FPS",
+          "label": {
+            "en": "even on modest laptops",
+            "fr": "même sur des PC modestes",
+            "ar": "حتى على الحواسيب المتواضعة"
+          }
+        },
+        {
+          "value": "0 KB",
+          "label": {
+            "en": "of internet needed",
+            "fr": "d’internet nécessaire",
+            "ar": "من الإنترنت مطلوبة"
+          }
+        }
+      ],
+      "features": [
+        {
+          "title": {
+            "en": "Two-player duels",
+            "fr": "Duels à deux",
+            "ar": "مبارزات بين لاعبَين"
+          },
+          "text": {
+            "en": "Quick-Draw Duel, Rock-Paper-Scissors judged by AI, Air Pong, Electron Tug, Territory Paint, Mirror Pose, Rep Race and a Science Buzzer quiz show.",
+            "fr": "Quick-Draw Duel, pierre-feuille-ciseaux jugé par l’IA, Air Pong, Electron Tug, Territory Paint, Mirror Pose, Rep Race et un quiz Science Buzzer.",
+            "ar": "مبارزة السرعة، حجر-ورقة-مقص يحكم فيه الذكاء الاصطناعي، Air Pong، شدّ الإلكترون، حرب الألوان، تقليد الوضعية، سباق التمارين ومسابقة الجرس العلمي."
+          }
+        },
+        {
+          "title": {
+            "en": "Solo arcade",
+            "fr": "Arcade en solo",
+            "ar": "ألعاب فردية"
+          },
+          "text": {
+            "en": "Slice floating particles with a fingertip in Quantum Slice, solve equations with your fingers in Finger Math, pop elements, follow the beat and measure your punch.",
+            "fr": "Tranchez des particules du bout du doigt dans Quantum Slice, résolvez des équations avec vos doigts dans Finger Math, éclatez des éléments, suivez le rythme et mesurez votre frappe.",
+            "ar": "اقطع الجسيمات بطرف إصبعك في Quantum Slice، وحلّ المعادلات بأصابعك في Finger Math، وفجّر العناصر، واتبع الإيقاع، وقِس قوة لكمتك."
+          }
+        },
+        {
+          "title": {
+            "en": "Science and anatomy labs",
+            "fr": "Labos de science et d’anatomie",
+            "ar": "مختبرات العلوم والتشريح"
+          },
+          "text": {
+            "en": "Bend a laser through a prism (Snell’s law), build a 3D water molecule, play with double-slit interference, scan the 27 bones of the hand or a 206-bone skeleton live.",
+            "fr": "Déviez un laser dans un prisme (loi de Snell), construisez une molécule d’eau en 3D, jouez avec les interférences des fentes de Young, scannez les 27 os de la main ou un squelette de 206 os en direct.",
+            "ar": "اكسر شعاع الليزر عبر موشور (قانون سنيل)، وابنِ جزيء الماء ثلاثي الأبعاد، والعب بتداخل الشقّين، وافحص عظام اليد السبعة والعشرين أو هيكلاً من 206 عظام مباشرة."
+          }
+        },
+        {
+          "title": {
+            "en": "Fully hands-free",
+            "fr": "Sans manette",
+            "ar": "بلا لمس إطلاقاً"
+          },
+          "text": {
+            "en": "Point to hover, hold or pinch to select, swipe an open palm to change pages. Even the menus and the podium work from two metres away.",
+            "fr": "Pointez pour survoler, maintenez ou pincez pour choisir, balayez la paume ouverte pour changer de page. Même les menus et le podium se pilotent à deux mètres.",
+            "ar": "أشر للتحديد، اثبت أو اقرص للاختيار، ومرّر كفّك المفتوحة لتغيير الصفحة. حتى القوائم ومنصّة الترتيب تعمل من على بعد مترين."
+          }
+        },
+        {
+          "title": {
+            "en": "Private by design",
+            "fr": "Privé par conception",
+            "ar": "خصوصية تامة"
+          },
+          "text": {
+            "en": "The video is processed in memory on your computer and never uploaded. No account, no tracking, no server.",
+            "fr": "La vidéo est traitée en mémoire sur votre ordinateur et n’est jamais envoyée. Pas de compte, pas de suivi, pas de serveur.",
+            "ar": "تُعالَج الصورة في ذاكرة حاسوبك ولا تُرفع أبداً. لا حساب ولا تتبّع ولا خادم."
+          }
+        },
+        {
+          "title": {
+            "en": "Any camera works",
+            "fr": "N’importe quelle caméra",
+            "ar": "أيّ كاميرا تكفي"
+          },
+          "text": {
+            "en": "A laptop webcam, a cheap USB camera or your phone as a webcam (DroidCam, Iriun, Phone Link). The app picks the best resolution your camera can hold.",
+            "fr": "Webcam de portable, caméra USB bon marché ou téléphone en webcam (DroidCam, Iriun, Phone Link). L’app choisit la meilleure résolution que votre caméra peut tenir.",
+            "ar": "كاميرا الحاسوب المحمول، أو كاميرا USB بسيطة، أو هاتفك ككاميرا (DroidCam، Iriun، Phone Link). يختار التطبيق أفضل دقّة تتحمّلها كاميرتك."
+          }
+        }
+      ],
+      "stack": [
+        "Electron 33",
+        "TypeScript",
+        "Vite",
+        "MediaPipe (hands, pose)",
+        "WASM-SIMD Web Worker",
+        "Canvas 2D",
+        "Web Audio"
+      ]
+    }
+  ],
+  "qscience": {
+    "published": false,
+    "url": "https://quantaclubdz.com/qscience",
+    "issues": []
+  },
+  "partners": [
+    {
+      "id": "u1",
+      "name": "University of Algiers 1",
+      "short": "Algiers 1",
+      "group": "institution",
+      "logo": "/partners/univ-algiers1.webp"
+    },
+    {
+      "id": "fsc",
+      "name": "Faculty of Sciences",
+      "short": "Faculté des Sciences",
+      "group": "institution",
+      "logo": "/logo/faculty-sciences.svg"
+    },
+    {
+      "id": "craag",
+      "name": "CRAAG",
+      "short": "CRAAG",
+      "group": "institution",
+      "logo": "/partners/craag.webp"
+    },
+    {
+      "id": "huawei",
+      "name": "Huawei ICT Academy",
+      "short": "Huawei ICT",
+      "group": "company",
+      "logo": "/partners/huawei.webp"
+    },
+    {
+      "id": "pixelio",
+      "name": "Pixelio",
+      "short": "Pixelio",
+      "group": "company",
+      "logo": "/partners/pixelio.webp",
+      "logoOnly": true
+    },
+    {
+      "id": "taleed",
+      "name": "Taleed Foundation",
+      "short": "Taleed",
+      "group": "institution",
+      "logo": "/partners/taleed.webp"
+    },
+    {
+      "id": "ara",
+      "name": "Algerian Radio Amateurs",
+      "short": "ARA",
+      "group": "institution",
+      "logo": "/partners/ara.webp"
+    },
+    {
+      "id": "dai",
+      "name": "Dar Al-Dhakaa Al-Istinaai (AI House)",
+      "short": "AI House · Algiers 1",
+      "group": "institution",
+      "logo": ""
+    },
+    {
+      "id": "kouba",
+      "name": "National High School of Mathematics, Kouba",
+      "short": "Lycée Maths Kouba",
+      "group": "institution",
+      "logo": ""
+    },
+    {
+      "id": "asa-blida",
+      "name": "Astronomy Association of Blida",
+      "short": "ASA Blida",
+      "group": "institution",
+      "logo": "/partners/asa-blida.webp"
+    },
+    {
+      "id": "asa-douera",
+      "name": "Astronomy Association of Douera",
+      "short": "ASA Douera",
+      "group": "institution",
+      "logo": ""
+    },
+    {
+      "id": "open-source",
+      "name": "Open Source Club",
+      "short": "Open Source Club",
+      "group": "club",
+      "logo": "/partners/open-source.webp"
+    },
+    {
+      "id": "hope-buds",
+      "name": "Hope Buds Club",
+      "short": "Hope Buds",
+      "group": "club",
+      "logo": "/partners/hope-buds.webp"
+    },
+    {
+      "id": "physica",
+      "name": "Physica Club (USTHB)",
+      "short": "Physica",
+      "group": "club",
+      "logo": "/partners/physica.webp"
+    },
+    {
+      "id": "meca",
+      "name": "MECA Club (USTHB)",
+      "short": "MECA",
+      "group": "club",
+      "logo": "/partners/meca.webp"
+    },
+    {
+      "id": "astrotech",
+      "name": "Astrotech Club (ESI)",
+      "short": "Astrotech",
+      "group": "club",
+      "logo": "/partners/astrotech.webp"
+    },
+    {
+      "id": "mecaholics",
+      "name": "Mecaholics (ENSTA)",
+      "short": "Mecaholics",
+      "group": "club",
+      "logo": "/partners/mecaholics.webp"
+    },
+    {
+      "id": "cias",
+      "name": "CIAS Club Blida",
+      "short": "CIAS",
+      "group": "club",
+      "logo": "/partners/cias.webp"
+    },
+    {
+      "id": "ast",
+      "name": "AST Club (Sidi Abdellah)",
+      "short": "AST",
+      "group": "club",
+      "logo": "/partners/ast.webp"
+    },
+    {
+      "id": "data-science",
+      "name": "Data Science Club",
+      "short": "Data Science Club",
+      "group": "club",
+      "logo": "/partners/data-science.webp"
+    },
+    {
+      "id": "real-algerians",
+      "name": "Real Algerians (Faculty of Medicine)",
+      "short": "Real Algerians",
+      "group": "club",
+      "logo": "/partners/real-algerians.webp"
+    },
+    {
+      "id": "archibenevole",
+      "name": "ArchiBenevole",
+      "short": "ArchiBenevole",
+      "group": "club",
+      "logo": "/partners/archibenevole.webp"
+    },
+    {
+      "id": "wati",
+      "name": "Wati Club",
+      "short": "Wati",
+      "group": "club",
+      "logo": "/partners/wati.webp"
+    },
+    {
+      "id": "ardent",
+      "name": "Ardent Club",
+      "short": "Ardent",
+      "group": "club",
+      "logo": "/partners/ardent.webp"
+    },
+    {
+      "id": "all-in",
+      "name": "All-in Club",
+      "short": "All-in",
+      "group": "club",
+      "logo": "/partners/all-in.webp"
+    }
+  ],
+  "activitiesCount": 131,
+  "activities": [
+    {
+      "id": "quanta-talks-02-cancer",
+      "date": "2026-11-26",
+      "season": "2026-2027",
+      "type": "talks",
+      "series": "quanta-talks",
+      "title": {
+        "en": "Quanta Talks #02 — Cancer: Science Behind the Fight",
+        "fr": "Quanta Talks #02 — Cancer : la science derrière le combat",
+        "ar": "حوارات كوانتا #02 — السرطان: العلم وراء المواجهة (جيب زربيتك)"
+      },
+      "place": {
+        "en": "Faculty Garden · 13:00",
+        "fr": "Jardin de la Faculté · 13 h",
+        "ar": "حديقة الكلية · 13:00"
+      },
+      "summary": {
+        "en": "Outdoor scientific dialogue in the Faculty Garden (\"Jib Zarbitek\") examining molecular oncology, cellular defense mechanisms, and prevention evidence with biology and health researchers.",
+        "fr": "Rencontre scientifique en plein air (« Jib Zarbitek ») dans le jardin de la faculté consacrée aux mécanismes cellulaires du cancer et aux données récentes de prévention.",
+        "ar": "لقاء علمي مفتوح في حديقة الكلية («جيب زربيتك») يناقش البيولوجيا الجزيئية للأورام، آليات الاستجابة المناعية، والمعطيات الحديثة للوقاية والكشف المبكر."
+      },
+      "highlights": [
+        {
+          "en": "Open seating on campus · Jib Zarbitek tradition",
+          "fr": "Rencontre en plein air sur le campus",
+          "ar": "جلسة حوارية مفتوحة بحديقة الكلية"
+        },
+        {
+          "en": "Molecular mechanisms & clinical screening dialog",
+          "fr": "Mécanismes cellulaires & dépistage précoce",
+          "ar": "نقاش تفاعلي في البيولوجيا الخلوية والوقاية"
+        }
+      ],
+      "url": "https://quantaclubdz.com/activities/quanta-talks-02-cancer"
+    },
+    {
+      "id": "relex-workshop-2026",
+      "date": "2026-11-24",
+      "season": "2026-2027",
+      "type": "workshop",
+      "series": null,
+      "title": {
+        "en": "External Relations & Sponsorship Workshop (Speaker: Boukeha Mohamed Akram)",
+        "fr": "Atelier Relations Extérieures & Sponsoring (Boukeha M. Akram)",
+        "ar": "ورشة العلاقات الخارجية واستقطاب الرعايات (بوخخة محمد أكرم)"
+      },
+      "place": {
+        "en": "Faculty Library · 13:30",
+        "fr": "Bibliothèque Faculté · 13 h 30",
+        "ar": "مكتبة الكلية · 13:30"
+      },
+      "summary": {
+        "en": "Practical training session delivered by Boukeha Mohamed Akram covering partnership structuring, institutional networking, sponsorship decks, and sustainable event financing.",
+        "fr": "Session pratique animée par Boukeha Mohamed Akram sur le montage de partenariats, le réseautage institutionnel et les stratégies de sponsoring.",
+        "ar": "ورشة تدريبية قدّمها بوخخة محمد أكرم حول بناء الشراكات المؤسسية، التشبيك الأكاديمي، وهندسة ملفات الرعاية لتمويل المشاريع العلمية."
+      },
+      "highlights": [
+        {
+          "en": "Speaker: Boukeha Mohamed Akram",
+          "fr": "Intervenant : Boukeha Mohamed Akram",
+          "ar": "المؤطّر: بوخخة محمد أكرم"
+        },
+        {
+          "en": "Partnerships, Pitching & Development strategies",
+          "fr": "Partenariats, négociation et développement",
+          "ar": "الشراكات، التفاوض وتطوير الفرص"
+        }
+      ],
+      "url": "https://quantaclubdz.com/activities/relex-workshop-2026"
+    },
+    {
+      "id": "2026-11-2026-2027-executive-board-ratification-8",
+      "date": "2026-11-22",
+      "season": "2026-2027",
+      "type": "community",
+      "series": null,
+      "title": {
+        "en": "2026–2027 Executive Board Ratification (8 Officers)",
+        "fr": "Installation du Bureau Exécutif 2026–2027",
+        "ar": "تنصيب المكتب التنفيذي الرسمي لموسم 2026–2027"
+      },
+      "place": {
+        "en": "Faculty of Sciences",
+        "fr": "Faculté des Sciences",
+        "ar": "كلية العلوم"
+      },
+      "url": "https://quantaclubdz.com/activities/2026-11-2026-2027-executive-board-ratification-8"
+    },
+    {
+      "id": "welcome-day-2026",
+      "date": "2026-11-19",
+      "season": "2026-2027",
+      "type": "flagship",
+      "series": "welcome-day",
+      "title": {
+        "en": "Welcome Day 2026 — End of an Era, Beginning of a Generation",
+        "fr": "Welcome Day 2026 — Accueil de la promotion",
+        "ar": "يوم الترحيب 2026 — نهاية حقبة، بداية جيل جديد"
+      },
+      "place": {
+        "en": "Faculty of Sciences · Algiers 1",
+        "fr": "Faculté des Sciences · Alger 1",
+        "ar": "كلية العلوم · جامعة الجزائر 1"
+      },
+      "summary": {
+        "en": "Following two online orientation sessions with 64 attendees, Quanta hosted its in-person Welcome Day uniting the Executive Board, mentors, and newly accepted trainees and active teams.",
+        "fr": "Dans le sillage des deux séances d’orientation en ligne (64 participants), cette journée en présentiel a réuni le bureau exécutif, les parrains et la promotion 2026–2027.",
+        "ar": "تتويجاً للقائَي التوجيه عن بُعد (64 مشاركاً)، جمع يوم الترحيب الحضوري أعضاء المكتب التنفيذي والمنخرطين الجدد للانطلاق الفعلي داخل الأقسام والفرق العلمية."
+      },
+      "highlights": [
+        {
+          "en": "114 trainees + 68 active team members inducted",
+          "fr": "114 stagiaires + 68 membres actifs réunis",
+          "ar": "إدماج 114 متربصاً و68 عضواً نشطاً"
+        },
+        {
+          "en": "Buddy mentoring & QUANTERS digital ID onboarding",
+          "fr": "Parrainage et activation de la carte QUANTERS",
+          "ar": "تفعيل نظام المرشد الرفيق ومنصة QUANTERS"
+        }
+      ],
+      "url": "https://quantaclubdz.com/activities/welcome-day-2026"
+    },
+    {
+      "id": "2026-11-new-members-onboarding-session-02-quante",
+      "date": "2026-11-18",
+      "season": "2026-2027",
+      "type": "workshop",
+      "series": null,
+      "title": {
+        "en": "New Members Onboarding Session 02 — QUANTERS Live Walkthrough",
+        "fr": "Session d’intégration 02 — Démonstration QUANTERS",
+        "ar": "لقاء الإدماج الثاني — جولة تطبيقية في منصة QUANTERS"
+      },
+      "place": {
+        "en": "Google Meet",
+        "fr": "Google Meet",
+        "ar": "عن بُعد"
+      },
+      "url": "https://quantaclubdz.com/activities/2026-11-new-members-onboarding-session-02-quante"
+    },
+    {
+      "id": "2026-11-new-members-onboarding-session-01-depart",
+      "date": "2026-11-16",
+      "season": "2026-2027",
+      "type": "workshop",
+      "series": null,
+      "title": {
+        "en": "New Members Onboarding Session 01 — Departments & Charter",
+        "fr": "Session d’intégration 01 — Architecture & charte",
+        "ar": "لقاء الإدماج الأول — الهيكلة، الأقسام الستة ونظام المرشد الرفيق"
+      },
+      "place": {
+        "en": "Google Meet (64 attendees)",
+        "fr": "Google Meet (64 participants)",
+        "ar": "عبر Google Meet (64 مشاركاً)"
+      },
+      "url": "https://quantaclubdz.com/activities/2026-11-new-members-onboarding-session-01-depart"
+    },
+    {
+      "id": "2026-11-november-1st-commemoration-student-mobil",
+      "date": "2026-11-01",
+      "season": "2026-2027",
+      "type": "community",
+      "series": null,
+      "title": {
+        "en": "November 1st Commemoration & Student Mobility Guide",
+        "fr": "Commémoration du 1er Novembre",
+        "ar": "إحياء ذكرى الفاتح من نوفمبر المجيد"
+      },
+      "place": {
+        "en": "University of Algiers 1",
+        "fr": "Université d’Alger 1",
+        "ar": "جامعة الجزائر 1"
+      },
+      "url": "https://quantaclubdz.com/activities/2026-11-november-1st-commemoration-student-mobil"
+    },
+    {
+      "id": "2026-10-members-of-the-month-october-khelil-djom",
+      "date": "2026-10-31",
+      "season": "2026-2027",
+      "type": "community",
+      "series": null,
+      "title": {
+        "en": "Members of the Month (October): Khelil Djomana Rouaa & Chaima Belhamel",
+        "fr": "Membres du mois (octobre) : Khelil D. Rouaa & Chaima Belhamel",
+        "ar": "عضوتا الشهر (أكتوبر): خليل جمانة رؤى وشيماء بلحامل"
+      },
+      "place": {
+        "en": "Quanta Channels",
+        "fr": "Canaux Quanta",
+        "ar": "منصات كوانتا"
+      },
+      "url": "https://quantaclubdz.com/activities/2026-10-members-of-the-month-october-khelil-djom"
+    },
+    {
+      "id": "open-day-2026",
+      "date": "2026-10-27",
+      "season": "2026-2027",
+      "type": "community",
+      "series": "welcome-day",
+      "title": {
+        "en": "Open Day 2026 — Meet & Share, Try It, Your Touch",
+        "fr": "Journée Portes Ouvertes 2026",
+        "ar": "الأبواب المفتوحة 2026 لاستقطاب الطلبة الجدد"
+      },
+      "place": {
+        "en": "Faculty of Sciences Hall",
+        "fr": "Hall Faculté des Sciences",
+        "ar": "بهو كلية العلوم"
+      },
+      "summary": {
+        "en": "Interactive campus exhibition showcasing live physics, biology, and computer science demonstrations to hundreds of incoming Faculty of Sciences freshmen under the theme: Meet & Share, Try It, Your Touch.",
+        "fr": "Exposition interactive sur le campus proposant démonstrations de physique, biologie et informatique à des centaines de nouveaux étudiants.",
+        "ar": "معرض علمي تفاعلي استقبل مئات الطلبة الجدد عبر أركان تجريبية حيّة في الفيزياء والبيولوجيا والإعلام الآلي للتعريف بأنشطة النادي وفرقه."
+      },
+      "highlights": [
+        {
+          "en": "Live science demonstrations across 5 tracks",
+          "fr": "Démonstrations pratiques dans 5 disciplines",
+          "ar": "تجارب علمية حيّة عبر خمس فرق تخصصية"
+        },
+        {
+          "en": "Direct cohort sign-up orientation",
+          "fr": "Orientation directe vers les candidatures",
+          "ar": "توجيه مباشر للتسجيل في الفرق التخصصية"
+        }
+      ],
+      "url": "https://quantaclubdz.com/activities/open-day-2026"
+    },
+    {
+      "id": "CRAAG",
+      "date": "2026-08-12",
+      "season": "2026-2027",
+      "type": "flagship",
+      "series": null,
+      "title": {
+        "en": "Partial Solar Eclipse Public Observation with CRAAG Observatory",
+        "fr": "Observation publique de l’éclipse solaire avec le CRAAG",
+        "ar": "رصد الكسوف الشمسي الجزئي بسيدي فرج بالشراكة مع CRAAG"
+      },
+      "place": {
+        "en": "Sidi Fredj · Algiers",
+        "fr": "Sidi Fredj · Alger",
+        "ar": "سيدي فرج · الجزائر"
+      },
+      "summary": {
+        "en": "Joint public observation mission led by CRAAG astrophysicists and Quanta members using certified solar filters, educational eclipse glasses, and live orbital mechanics lectures at Sidi Fredj.",
+        "fr": "Observation publique organisée en partenariat officiel avec le CRAAG : télescopes équipés de filtres solaires certifiés, lunettes distribuées et vulgarisation scientifique.",
+        "ar": "فعالية رصد فلكي كبرى بالشراكة الرسمية مع مركز البحث في علم الفلك CRAAG، تخللتها تلسكوبات بفالتر شمسية معتمدة وتوزيع نظارات الكسوف وشروحات حول ميكانيكا الأجرام."
+      },
+      "highlights": [
+        {
+          "en": "Official CRAAG Research Center partnership",
+          "fr": "Partenariat officiel CRAAG",
+          "ar": "شراكة رسمية مع مركز الأبحاث الفلكية CRAAG"
+        },
+        {
+          "en": "Certified solar telescopes & hundreds of visitors",
+          "fr": "Télescopes solaires certifiés & grand public",
+          "ar": "رصد حي وتوزيع نظارات الكسوف لمئات الزوار"
+        }
+      ],
+      "url": "https://quantaclubdz.com/activities/CRAAG"
+    },
+    {
+      "id": "2026-07-advanced-crochet-amigurumi-pattern-desig",
+      "date": "2026-07-23",
+      "season": "2025-2026",
+      "type": "workshop",
+      "series": null,
+      "title": {
+        "en": "Advanced Crochet & Amigurumi Pattern Design (Part 2)",
+        "fr": "Atelier crochet avancé & amigurumi (Partie 2)",
+        "ar": "ورشة فن الكروشيه المتقدم وحياكة المجسمات (الجزء الثاني)"
+      },
+      "place": {
+        "en": "Faculty of Sciences",
+        "fr": "Faculté des Sciences",
+        "ar": "كلية العلوم"
+      },
+      "url": "https://quantaclubdz.com/activities/2026-07-advanced-crochet-amigurumi-pattern-desig"
+    },
+    {
+      "id": "2026-07-quanta-summer-camp-3-12-functional-proto",
+      "date": "2026-07-16",
+      "season": "2025-2026",
+      "type": "flagship",
+      "series": "summer-camp",
+      "title": {
+        "en": "Quanta Summer Camp 3 — 12 Functional Prototypes Juried National Expo",
+        "fr": "Summer Camp 3 — Jury final des 12 prototypes fonctionnels",
+        "ar": "المعرض الختامي للمخيم الصيفي 3 وتحكيم 12 نموذجاً أولياً وظيفياً"
+      },
+      "place": {
+        "en": "Faculty of Sciences",
+        "fr": "Faculté des Sciences",
+        "ar": "كلية العلوم"
+      },
+      "url": "https://quantaclubdz.com/activities/2026-07-quanta-summer-camp-3-12-functional-proto"
+    },
+    {
+      "id": "QSSC3",
+      "date": "2026-07-06",
+      "season": "2025-2026",
+      "type": "flagship",
+      "series": "summer-camp",
+      "title": {
+        "en": "Quanta Summer Camp 3 — Robotics, Environmental IoT & 3D Fabrication Labs",
+        "fr": "Summer Camp 3 — Robotique embarquée, IoT & impression 3D",
+        "ar": "المخيم الصيفي 3 — مسارات الروبوتيك المضمنة وIoT والتصنيع ثلاثي الأبعاد"
+      },
+      "place": {
+        "en": "Faculty of Sciences",
+        "fr": "Faculté des Sciences",
+        "ar": "كلية العلوم"
+      },
+      "summary": {
+        "en": "Ten intensive days (>60 training hours) guiding 80+ students and 12 faculty trainers across four parallel engineering tracks: Embedded Robotics, AI & Data Science, Scientific Writing, and Rapid 3D Prototyping — culminating in 12 working prototypes.",
+        "fr": "Dix jours immersifs (>60 h) réunissant plus de 80 étudiants et 12 encadreurs autour de la robotique embarquée, de l’IA, de la recherche et du prototypage rapide : 12 prototypes présentés.",
+        "ar": "عشرة أيام من التكوين التطبيقي (+60 ساعة تدريبية) بمشاركة أكثر من 80 طالباً و12 مؤطراً في أربعة مسارات: الروبوتيك، الذكاء الاصطناعي، البحث العلمي والتصنيع الرقمي، وتُوّجت بـ 12 نموذجاً أولياً وظيفياً."
+      },
+      "highlights": [
+        {
+          "en": "12 working hardware & biotech prototypes delivered",
+          "fr": "12 prototypes fonctionnels présentés au jury",
+          "ar": "تتويج 12 نموذجاً أولياً وظيفياً أمام لجنة الخبراء"
+        },
+        {
+          "en": "60+ hands-on lab & prototyping hours",
+          "fr": "Plus de 60 heures de laboratoire et fabrication",
+          "ar": "أزيد من 60 ساعة من الورشات والمخابر التطبيقية"
+        }
+      ],
+      "url": "https://quantaclubdz.com/activities/QSSC3"
+    },
+    {
+      "id": "2026-06-spdfs-journee-scientifique-resolution-12",
+      "date": "2026-06-28",
+      "season": "2025-2026",
+      "type": "conference",
+      "series": null,
+      "title": {
+        "en": "SPDFS Journée Scientifique & Resolution 1275 Startup Pitch Expo",
+        "fr": "Journée scientifique SPDFS : projets innovants & Arrêté 1275",
+        "ar": "اليوم العلمي لعرض مشاريع التخرج ووسم مؤسسة ناشئة (قرار 1275)"
+      },
+      "place": {
+        "en": "Dar El-Dhaka (DAI)",
+        "fr": "Maison de l’IA (DAI)",
+        "ar": "دار الذكاء الاصطناعي"
+      },
+      "url": "https://quantaclubdz.com/activities/2026-06-spdfs-journee-scientifique-resolution-12"
+    },
+    {
+      "id": "WTP",
+      "date": "2026-06-15",
+      "season": "2025-2026",
+      "type": "flagship",
+      "series": "week-to-peak",
+      "title": {
+        "en": "Week to Peak 2nd Ed.: 4-Day Generative AI Training Week",
+        "fr": "Week to Peak (2e éd.) : semaine IA générative",
+        "ar": "أسبوع الذكاء الاصطناعي التوليدي Week to Peak (4 ورشات تطبيقية)"
+      },
+      "place": {
+        "en": "Faculty of Sciences",
+        "fr": "Faculté des Sciences",
+        "ar": "كلية العلوم"
+      },
+      "summary": {
+        "en": "Four-track applied AI curriculum across June 15–20: Creative Design with AI, Prompt Engineering, AI in Academic Research, and AI-Accelerated Software Coding.",
+        "fr": "Formation intensive en 4 axes (15–20 juin) : Design assisté par IA, Prompt Engineering, IA pour la recherche académique et développement logiciel assisté.",
+        "ar": "أربع ورشات تطبيقية متسلسلة من 15 إلى 20 جوان: التصميم بالذكاء الاصطناعي، هندسة الأوامر، البحث العلمي وتحليل المقالات، والبرمجة الذكية."
+      },
+      "highlights": [
+        {
+          "en": "4 structured daily AI tracks",
+          "fr": "4 journées pratiques thématiques",
+          "ar": "4 مسارات تطبيقية مكثفة"
+        },
+        {
+          "en": "Prompting, paper analysis & smart coding",
+          "fr": "Prompting, synthèse documentaire & code",
+          "ar": "هندسة الأوامر، تلخيص الأبحاث والبرمجة"
+        }
+      ],
+      "url": "https://quantaclubdz.com/activities/WTP"
+    },
+    {
+      "id": "2026-05-material-sciences-sm-specialization-orie",
+      "date": "2026-05-06",
+      "season": "2025-2026",
+      "type": "community",
+      "series": null,
+      "title": {
+        "en": "Material Sciences (SM) Specialization Orientation & Zulfa Gathering",
+        "fr": "Journée d’orientation Sciences de la Matière & Zulfa",
+        "ar": "يوم التوجيه الأكاديمي لطلبة علوم المادة وملتقى زلفى القيمي"
+      },
+      "place": {
+        "en": "DAI & Online",
+        "fr": "DAI & En ligne",
+        "ar": "دار الذكاء الاصطناعي وعن بُعد"
+      },
+      "url": "https://quantaclubdz.com/activities/2026-05-material-sciences-sm-specialization-orie"
+    },
+    {
+      "id": "2026-05-data-biology-symposium-genomics-ai-with-",
+      "date": "2026-05-02",
+      "season": "2025-2026",
+      "type": "conference",
+      "series": null,
+      "title": {
+        "en": "Data Biology Symposium: Genomics AI with Data Science Club",
+        "fr": "Colloque Data Biology : IA génomique & bio-informatique",
+        "ar": "ملتقى بيولوجيا البيانات والمعلوماتية الحيوية بشراكة Data Science Club"
+      },
+      "place": {
+        "en": "Amphi Ibn Baatouch",
+        "fr": "Amphi Ibn Baatouch",
+        "ar": "مدرج ابن بعطوش"
+      },
+      "url": "https://quantaclubdz.com/activities/2026-05-data-biology-symposium-genomics-ai-with-"
+    },
+    {
+      "id": "2026-05-handicrafts-creative-crochet-wellness-wo",
+      "date": "2026-05-02",
+      "season": "2025-2026",
+      "type": "workshop",
+      "series": null,
+      "title": {
+        "en": "Handicrafts & Creative Crochet Wellness Workshop (Part 1)",
+        "fr": "Atelier créatif crochet & gestion du stress (Partie 1)",
+        "ar": "ورشة تعليم فن الكروشيه والأعمال اليدوية (الجزء الأول)"
+      },
+      "place": {
+        "en": "Faculty Library",
+        "fr": "Bibliothèque Faculté",
+        "ar": "مكتبة كلية العلوم"
+      },
+      "url": "https://quantaclubdz.com/activities/2026-05-handicrafts-creative-crochet-wellness-wo"
+    },
+    {
+      "id": "RTS",
+      "date": "2026-04-20",
+      "season": "2025-2026",
+      "type": "flagship",
+      "series": "race-to-space",
+      "title": {
+        "en": "Race To Space 4 (Days 1–2): 150+ Participants, CRAAG & ARA Telescopes",
+        "fr": "Race To Space 4 : 2 jours d’astrophysique (150+ participants)",
+        "ar": "تظاهرة سباق نحو الفضاء 4 — الحدث الفلكي الأبرز بشراكة CRAAG وARA"
+      },
+      "place": {
+        "en": "Ibn Baatouch & Letters Block",
+        "fr": "Ibn Baatouch & Complexe Lettres",
+        "ar": "ابن بعطوش ومجمع الحروف"
+      },
+      "summary": {
+        "en": "Algiers’ flagship student space gathering attracting 150+ participants for two days of lectures and hands-on satellite tracking with CRAAG researchers and Algerian Radio Amateurs (ARA).",
+        "fr": "Rendez-vous phare d’astrophysique réunissant plus de 150 participants autour de conférences CRAAG, suivi orbital (LEO/MEO/GEO) et atelier télécoms avec l’ARA.",
+        "ar": "التظاهرة الفلكية الأبرز بالعاصمة بحضور أزيد من 150 طالباً وباحثاً على مدار يومين، بمحاضرات خبراء CRAAG وجمعية هواة اللاسلكي ARA وورشات المدارات الفضائية والرصد بالتلسكوب."
+      },
+      "highlights": [
+        {
+          "en": "150+ students & researchers · 2 full days",
+          "fr": "150+ participants · 2 journées complètes",
+          "ar": "150+ طالب وباحث على مدار يومين"
+        },
+        {
+          "en": "Partnered with CRAAG & ARA",
+          "fr": "En partenariat avec CRAAG et ARA",
+          "ar": "شراكة مع مركز CRAAG وجمعية ARA"
+        }
+      ],
+      "url": "https://quantaclubdz.com/activities/RTS"
+    },
+    {
+      "id": "2026-04-pfe-thesis-preparation-workshop-latex-zo",
+      "date": "2026-04-18",
+      "season": "2025-2026",
+      "type": "workshop",
+      "series": null,
+      "title": {
+        "en": "PFE Thesis Preparation Workshop: LaTeX, Zotero & Defense Craft",
+        "fr": "Atelier PFE : rédaction LaTeX, Zotero & soutenance",
+        "ar": "ورشة التحضير المنهجي لمذكرات التخرج PFE وبرمجية LaTeX"
+      },
+      "place": {
+        "en": "Faculty Library",
+        "fr": "Bibliothèque Faculté",
+        "ar": "مكتبة كلية العلوم"
+      },
+      "url": "https://quantaclubdz.com/activities/2026-04-pfe-thesis-preparation-workshop-latex-zo"
+    },
+    {
+      "id": "2026-04-academic-orientation-stand-discover-with",
+      "date": "2026-04-18",
+      "season": "2025-2026",
+      "type": "community",
+      "series": null,
+      "title": {
+        "en": "Academic Orientation Stand (Discover with Teryaq) for Olympiad Youth",
+        "fr": "Orientation académique au Lycée National de Mathématiques",
+        "ar": "الجناح التوجيهي النخبوي في الثانوية الوطنية للرياضيات بالقبة"
+      },
+      "place": {
+        "en": "National Math High School · Kouba",
+        "fr": "Lycée National de Maths · Kouba",
+        "ar": "الثانوية الوطنية للرياضيات · القبة"
+      },
+      "url": "https://quantaclubdz.com/activities/2026-04-academic-orientation-stand-discover-with"
+    },
+    {
+      "id": "2026-04-national-science-day-interactive-exhibit",
+      "date": "2026-04-16",
+      "season": "2025-2026",
+      "type": "conference",
+      "series": null,
+      "title": {
+        "en": "National Science Day Interactive Exhibition (4th Quanta Anniversary)",
+        "fr": "Exposition Journée du Savoir & 4e anniversaire du club",
+        "ar": "المعرض العلمي التفاعلي تخليداً ليوم العلم الوطني (16 أفريل)"
+      },
+      "place": {
+        "en": "Faculty Courtyard",
+        "fr": "Esplanade Faculté",
+        "ar": "ساحة كلية العلوم"
+      },
+      "url": "https://quantaclubdz.com/activities/2026-04-national-science-day-interactive-exhibit"
+    },
+    {
+      "id": "2026-04-relex-tour-at-usthb-quanta-talks-on-mars",
+      "date": "2026-04-08",
+      "season": "2025-2026",
+      "type": "talks",
+      "series": "quanta-talks",
+      "title": {
+        "en": "Relex Tour at USTHB & Quanta Talks on Mars Probes & Space Tech",
+        "fr": "Tournée Relex à l’USTHB & Quanta Talks Astrotech",
+        "ar": "جولة Relex الترويجية بـ USTHB وحوارات تقنيات الفضاء والمريخ"
+      },
+      "place": {
+        "en": "USTHB & Quanta HQ",
+        "fr": "USTHB & Club",
+        "ar": "جامعة USTHB ومقر النادي"
+      },
+      "url": "https://quantaclubdz.com/activities/2026-04-relex-tour-at-usthb-quanta-talks-on-mars"
+    },
+    {
+      "id": "2026-04-huawei-ict-academy-honorary-recognition-",
+      "date": "2026-04-05",
+      "season": "2025-2026",
+      "type": "community",
+      "series": null,
+      "title": {
+        "en": "Huawei ICT Academy Honorary Recognition Shield (ICT Ambassadors)",
+        "fr": "Trophée d’honneur Huawei ICT Ambassadors",
+        "ar": "تكريم نادي كوانتا بدرع التميز كسفير متميز لشركة Huawei ICT"
+      },
+      "place": {
+        "en": "Huawei Algeria HQ",
+        "fr": "Siège Huawei Algérie",
+        "ar": "مقر شركة Huawei الجزائر"
+      },
+      "url": "https://quantaclubdz.com/activities/2026-04-huawei-ict-academy-honorary-recognition-"
+    },
+    {
+      "id": "2026-04-spring-rise-summit-day-2-agile-leadershi",
+      "date": "2026-04-01",
+      "season": "2025-2026",
+      "type": "flagship",
+      "series": null,
+      "title": {
+        "en": "Spring Rise Summit Day 2: Agile Leadership & Conflict Resolution",
+        "fr": "Spring Rise Jour 2 : Leadership Agile & gestion d’équipe",
+        "ar": "ملتقى Spring Rise التكويني — اليوم 2: القيادة والعمل الجماعي"
+      },
+      "place": {
+        "en": "Faculty of Sciences",
+        "fr": "Faculté des Sciences",
+        "ar": "كلية العلوم"
+      },
+      "url": "https://quantaclubdz.com/activities/2026-04-spring-rise-summit-day-2-agile-leadershi"
+    },
+    {
+      "id": "2026-03-spring-rise-summit-day-1-design-intro-cy",
+      "date": "2026-03-31",
+      "season": "2025-2026",
+      "type": "flagship",
+      "series": null,
+      "title": {
+        "en": "Spring Rise Summit Day 1: Design, Intro Cybersecurity & Web",
+        "fr": "Spring Rise Jour 1 : Design, Cybersécurité & Web",
+        "ar": "ملتقى Spring Rise التكويني — اليوم 1: المهارات التقنية (3 مسارات)"
+      },
+      "place": {
+        "en": "Faculty of Sciences",
+        "fr": "Faculté des Sciences",
+        "ar": "كلية العلوم"
+      },
+      "url": "https://quantaclubdz.com/activities/2026-03-spring-rise-summit-day-1-design-intro-cy"
+    },
+    {
+      "id": "2026-03-full-stack-web-development-workshop-html",
+      "date": "2026-03-25",
+      "season": "2025-2026",
+      "type": "workshop",
+      "series": null,
+      "title": {
+        "en": "Full-Stack Web Development Workshop: HTML5, CSS3, JS & APIs",
+        "fr": "Atelier Développement Web Full-Stack : bases & APIs",
+        "ar": "ورشة أساسيات وتقنيات تطوير مواقع الويب الحديثة Full-Stack"
+      },
+      "place": {
+        "en": "Online",
+        "fr": "En ligne",
+        "ar": "عن بُعد"
+      },
+      "url": "https://quantaclubdz.com/activities/2026-03-full-stack-web-development-workshop-html"
+    },
+    {
+      "id": "iftar",
+      "date": "2026-03-21",
+      "season": "2025-2026",
+      "type": "community",
+      "series": "iftar",
+      "title": {
+        "en": "Faculty Community Iftar Banquet & Pre-Iftar Trivia",
+        "fr": "Iftar communautaire de la Faculté des Sciences",
+        "ar": "الإفطار الجماعي التضامني لمئات الطلبة والأساتذة والعمال"
+      },
+      "place": {
+        "en": "Faculty of Sciences",
+        "fr": "Faculté des Sciences",
+        "ar": "كلية العلوم"
+      },
+      "summary": {
+        "en": "Organized in coordination with the Deanship and sister scientific clubs, gathering hundreds of students, resident scholars, faculty professors, and staff around one Ramadan table preceded by intellectual trivia.",
+        "fr": "Organisé avec le décanat et les clubs partenaires, réunissant des centaines d’étudiants, professeurs et personnels autour d’un dîner solidaire et de jeux scientifiques.",
+        "ar": "مائدة إفطار جماعي كبرى بالتنسيق مع عمادة الكلية والأندية الشقيقة جمعت مئات الطلبة والأساتذة والعمال في أجواء أخوية تخللتها مسابقات علمية وثقافية."
+      },
+      "highlights": [
+        {
+          "en": "Joint Deanship & inter-club organization",
+          "fr": "Co-organisé avec le décanat et les clubs",
+          "ar": "تنظيم مشترك مع العمادة وأندية الكلية"
+        },
+        {
+          "en": "Hundreds of students, resident learners & faculty",
+          "fr": "Des centaines d’étudiants et enseignants réunis",
+          "ar": "مئات الطلبة والأساتذة حول مائدة واحدة"
+        }
+      ],
+      "url": "https://quantaclubdz.com/activities/iftar"
+    },
+    {
+      "id": "2026-03-international-pi-day-celebration-day-exp",
+      "date": "2026-03-14",
+      "season": "2025-2026",
+      "type": "conference",
+      "series": null,
+      "title": {
+        "en": "International Pi Day Celebration (π Day Expo)",
+        "fr": "Exposition Journée Internationale de π (3,14)",
+        "ar": "المعرض التفاعلي لإحياء اليوم العالمي للعدد باي (π)"
+      },
+      "place": {
+        "en": "Faculty of Sciences",
+        "fr": "Faculté des Sciences",
+        "ar": "كلية العلوم"
+      },
+      "url": "https://quantaclubdz.com/activities/2026-03-international-pi-day-celebration-day-exp"
+    },
+    {
+      "id": "2026-02-mental-arithmetic-rapid-mathematical-cal",
+      "date": "2026-02-28",
+      "season": "2025-2026",
+      "type": "workshop",
+      "series": null,
+      "title": {
+        "en": "Mental Arithmetic & Rapid Mathematical Calculation Workshop",
+        "fr": "Atelier calcul mental et rapidité mathématique",
+        "ar": "ورشة تقنيات الحساب الذهني وسرعة البديهة الرياضية"
+      },
+      "place": {
+        "en": "Faculty Library",
+        "fr": "Bibliothèque Faculté",
+        "ar": "مكتبة كلية العلوم"
+      },
+      "url": "https://quantaclubdz.com/activities/2026-02-mental-arithmetic-rapid-mathematical-cal"
+    },
+    {
+      "id": "2026-02-inter-club-swiss-system-chess-championsh",
+      "date": "2026-02-17",
+      "season": "2025-2026",
+      "type": "competition",
+      "series": null,
+      "title": {
+        "en": "Inter-Club Swiss-System Chess Championship",
+        "fr": "Championnat inter-clubs d’échecs (système suisse)",
+        "ar": "بطولة الشطرنج الفكرية الطلابية وفق النظام السويسري"
+      },
+      "place": {
+        "en": "Faculty Clubs Wing",
+        "fr": "Espace des clubs",
+        "ar": "مقر الأندية — كلية العلوم"
+      },
+      "url": "https://quantaclubdz.com/activities/2026-02-inter-club-swiss-system-chess-championsh"
+    },
+    {
+      "id": "2026-02-quanta-ctf-promotional-pre-challenge-awa",
+      "date": "2026-02-12",
+      "season": "2025-2026",
+      "type": "flagship",
+      "series": "quanta-ctf",
+      "title": {
+        "en": "Quanta CTF Promotional & Pre-Challenge Awareness Booth",
+        "fr": "Stand préparatoire Quanta CTF",
+        "ar": "الجناح الترويجي والتحسيسي لمسابقة الأمن السيبراني CTF"
+      },
+      "place": {
+        "en": "Letters Complex · Algiers 1",
+        "fr": "Bloc des Lettres",
+        "ar": "مجمع الحروف"
+      },
+      "url": "https://quantaclubdz.com/activities/2026-02-quanta-ctf-promotional-pre-challenge-awa"
+    },
+    {
+      "id": "hackathon",
+      "date": "2026-02-12",
+      "season": "2025-2026",
+      "type": "flagship",
+      "series": "quanta-ctf",
+      "title": {
+        "en": "Quanta CTF Competition — 24-Hour Advanced Cybersecurity Marathon",
+        "fr": "Quanta CTF — Compétition Cybersécurité 24 h non-stop",
+        "ar": "المنافسة التقنية الكبرى للأمن السيبراني Quanta CTF (24 ساعة)"
+      },
+      "place": {
+        "en": "Central Library (BUA)",
+        "fr": "Bibliothèque Centrale",
+        "ar": "المكتبة المركزية"
+      },
+      "summary": {
+        "en": "Algiers 1’s largest student cybersecurity marathon: 24 continuous hours inside the Central Library spanning Web Exploitation, Reverse Engineering, Cryptography, Digital Forensics, and Binary Pwn on dedicated cloud infrastructure.",
+        "fr": "Marathon de cybersécurité de 24 heures non-stop à la Bibliothèque Centrale couvrant Web Exploitation, Reverse Engineering, Cryptographie, Forensics et Binary Exploitation.",
+        "ar": "أضخم منافسة أمن سيبراني بالجامعة على مدار 24 ساعة متواصلة بالمكتبة المركزية في تحديات أمن الويب، الهندسة العكسية، التشفير، التحليل الجنائي الرقمي واختبار الثغرات."
+      },
+      "highlights": [
+        {
+          "en": "24 hours continuous · 5 technical categories",
+          "fr": "24 h continues · 5 catégories techniques",
+          "ar": "24 ساعة برمجة متواصلة · 5 محاور تقنية"
+        },
+        {
+          "en": "Cloud scoring infrastructure & mentorship",
+          "fr": "Plateforme cloud dédiée & mentorat technique",
+          "ar": "منصة تحكيم سحابية وتأطير تقني متواصل"
+        }
+      ],
+      "url": "https://quantaclubdz.com/activities/hackathon"
+    },
+    {
+      "id": "2026-02-semester-2-interactive-promotional-stand",
+      "date": "2026-02-09",
+      "season": "2025-2026",
+      "type": "community",
+      "series": null,
+      "title": {
+        "en": "Semester 2 Interactive Promotional Stands",
+        "fr": "Stands interactifs du second semestre",
+        "ar": "الأجنحة التعريفية التفاعلية لاستقطاب طلبة السداسي الثاني"
+      },
+      "place": {
+        "en": "Faculty Lobby · Algiers 1",
+        "fr": "Hall Faculté · Alger 1",
+        "ar": "بهو كلية العلوم"
+      },
+      "url": "https://quantaclubdz.com/activities/2026-02-semester-2-interactive-promotional-stand"
+    },
+    {
+      "id": "2026-02-how-it-works-90-second-science-communica",
+      "date": "2026-02-04",
+      "season": "2025-2026",
+      "type": "competition",
+      "series": null,
+      "title": {
+        "en": "How It Works: 90-Second Science Communication Challenge",
+        "fr": "Concours How It Works : vulgarisation en 90 secondes",
+        "ar": "تحدي تبسيط العلوم في 90 ثانية (How It Works)"
+      },
+      "place": {
+        "en": "Amphi Ibn Baatouch",
+        "fr": "Amphi Ibn Baatouch",
+        "ar": "مدرج ابن بعطوش"
+      },
+      "url": "https://quantaclubdz.com/activities/2026-02-how-it-works-90-second-science-communica"
+    },
+    {
+      "id": "2026-01-ruba-al-noufus-camp-semester-prep-rajab-",
+      "date": "2026-01-10",
+      "season": "2025-2026",
+      "type": "community",
+      "series": null,
+      "title": {
+        "en": "Ruba Al-Noufus Camp: Semester Prep (Rajab, Sha’ban, Ramadan)",
+        "fr": "Camp éducatif Ruba Al-Noufus (S2)",
+        "ar": "مخيم رُبى النفوس التربوي لمرافقة الطلبة في السداسي الثاني"
+      },
+      "place": {
+        "en": "Online",
+        "fr": "En ligne",
+        "ar": "عن بُعد"
+      },
+      "url": "https://quantaclubdz.com/activities/2026-01-ruba-al-noufus-camp-semester-prep-rajab-"
+    },
+    {
+      "id": "2025-12-cybersecurity-workshop-how-to-stay-safe-",
+      "date": "2025-12-16",
+      "season": "2025-2026",
+      "type": "workshop",
+      "series": null,
+      "title": {
+        "en": "Cybersecurity Workshop: How to Stay Safe Online & Anti-Phishing",
+        "fr": "Atelier Cybersécurité : How to Stay Safe Online",
+        "ar": "ورشة الأمن السيبراني وتقنيات الحماية الرقمية ومكافحة التصيد"
+      },
+      "place": {
+        "en": "Faculty Library",
+        "fr": "Bibliothèque Faculté",
+        "ar": "مكتبة كلية العلوم"
+      },
+      "url": "https://quantaclubdz.com/activities/2025-12-cybersecurity-workshop-how-to-stay-safe-"
+    },
+    {
+      "id": "2025-12-hospital-blood-donation-campaign-100-uni",
+      "date": "2025-12-14",
+      "season": "2025-2026",
+      "type": "community",
+      "series": null,
+      "title": {
+        "en": "Hospital Blood Donation Campaign (>100 units) & Medical Checkups",
+        "fr": "Don du sang (>100 poches) & dépistages gratuits",
+        "ar": "حملة التبرع بالدم (>100 كيس دم) وركن التحاليل الطبية"
+      },
+      "place": {
+        "en": "Faculty of Sciences",
+        "fr": "Faculté des Sciences",
+        "ar": "كلية العلوم · جامعة الجزائر 1"
+      },
+      "url": "https://quantaclubdz.com/activities/2025-12-hospital-blood-donation-campaign-100-uni"
+    },
+    {
+      "id": "astro",
+      "date": "2025-12-13",
+      "season": "2025-2026",
+      "type": "flagship",
+      "series": null,
+      "title": {
+        "en": "Astrotech Camp at ESI: Space Data & Computational Booth",
+        "fr": "Astrotech Camp à l’ESI : stand & atelier données spatiales",
+        "ar": "المشاركة في مخيم Astrotech — ورشة وجناح علوم الفضاء"
+      },
+      "place": {
+        "en": "ESI · Oued Smar",
+        "fr": "ESI · Oued Smar",
+        "ar": "المدرسة العليا للإعلام الآلي ESI"
+      },
+      "summary": {
+        "en": "At the invitation of Astrotech Club (ESI), Quanta presented an interactive space-science booth and technical workshop bridging orbital astrophysics with Python algorithms and telemetry.",
+        "fr": "Sur invitation d’Astrotech (ESI), Quanta a animé un stand interactif et un atelier reliant sciences spatiales, algorithmes et traitement de données.",
+        "ar": "تلبية لدعوة نادي Astrotech بالمدرسة العليا للإعلام الآلي، قدّم نادي كوانتا جناحاً تفاعلياً وورشة تطبيقية تربط علوم الفضاء بخوارزميات تحليل البيانات."
+      },
+      "highlights": [
+        {
+          "en": "Cross-campus Algiers 1 × ESI collaboration",
+          "fr": "Coopération inter-établissements Alger 1 × ESI",
+          "ar": "تعاون أكاديمي بين جامعة الجزائر 1 وESI"
+        }
+      ],
+      "url": "https://quantaclubdz.com/activities/astro"
+    },
+    {
+      "id": "Wissam",
+      "date": "2025-12-10",
+      "season": "2025-2026",
+      "type": "flagship",
+      "series": null,
+      "title": {
+        "en": "Wissam Al-Alim 16th Edition — Guest of Honour",
+        "fr": "Wissam Al-Alim (16e éd.) — Invité d’honneur",
+        "ar": "ضيوف شرف في الطبعة 16 من وسام العالم الجزائري"
+      },
+      "place": {
+        "en": "Cultural Center · Algiers",
+        "fr": "Centre Culturel · Alger",
+        "ar": "المركز الثقافي · الجزائر"
+      },
+      "summary": {
+        "en": "Quanta Scientific Club attended as official Guests of Honour at the 16th national Wissam Al-Alim ceremony honoring pioneering Algerian scholars and connecting youth science clubs with research laureates.",
+        "fr": "Représentation officielle en qualité d’invités d’honneur lors de la 16e cérémonie nationale Wissam Al-Alim récompensant les chercheurs algériens.",
+        "ar": "تلبية دعوة رسمية للمشاركة كضيوف شرف في الطبعة السادسة عشرة لفعالية وسام العالم الجزائري لتكريم القامات العلمية الوطنية وتعزيز التواصل مع جيل الشباب."
+      },
+      "highlights": [
+        {
+          "en": "16th Edition national scholarly tribute",
+          "fr": "16e édition de distinction académique",
+          "ar": "حضور رسمي متواصل منذ النسخة الأولى للنادي"
+        }
+      ],
+      "url": "https://quantaclubdz.com/activities/Wissam"
+    },
+    {
+      "id": "2025-12-educational-lecture-resilience-psycholog",
+      "date": "2025-12-09",
+      "season": "2025-2026",
+      "type": "talks",
+      "series": null,
+      "title": {
+        "en": "Educational Lecture: Resilience & Psychological Balance",
+        "fr": "Conférence d’accompagnement : résilience & équilibre",
+        "ar": "محاضرة توجيهية: معينات على الثبات والتوازن النفسي"
+      },
+      "place": {
+        "en": "Faculty Library · El-Ikhaa Hall",
+        "fr": "Bibliothèque Faculté",
+        "ar": "مكتبة كلية العلوم"
+      },
+      "url": "https://quantaclubdz.com/activities/2025-12-educational-lecture-resilience-psycholog"
+    },
+    {
+      "id": "2025-12-seed2-2-0-student-forum-with-ast-sanad-f",
+      "date": "2025-12-06",
+      "season": "2025-2026",
+      "type": "conference",
+      "series": null,
+      "title": {
+        "en": "SEED2 2.0 Student Forum (with AST) — SANAD & FC Map Exhibition",
+        "fr": "Forum national SEED2 2.0 : exposition SANAD & FC Map",
+        "ar": "ملتقى الأندية SEED2 2.0 وعرض مشاريع سند وخرائط الكلية"
+      },
+      "place": {
+        "en": "Sidi Abdellah Tech Pole",
+        "fr": "Pôle Technologique Sidi Abdellah",
+        "ar": "القطب التكنولوجي سيدي عبد الله"
+      },
+      "url": "https://quantaclubdz.com/activities/2025-12-seed2-2-0-student-forum-with-ast-sanad-f"
+    },
+    {
+      "id": "2025-12-food-science-applied-haccp-quality-syste",
+      "date": "2025-12-06",
+      "season": "2025-2026",
+      "type": "workshop",
+      "series": null,
+      "title": {
+        "en": "Food Science & Applied HACCP Quality Systems Workshop",
+        "fr": "Atelier Sciences alimentaires & normes HACCP",
+        "ar": "ورشة سلامة الغذاء ونظام الجودة التطبيقي HACCP"
+      },
+      "place": {
+        "en": "Faculty Library",
+        "fr": "Bibliothèque Faculté",
+        "ar": "مكتبة كلية العلوم"
+      },
+      "url": "https://quantaclubdz.com/activities/2025-12-food-science-applied-haccp-quality-syste"
+    },
+    {
+      "id": "2025-12-mecaday-participation-with-mecaholics-me",
+      "date": "2025-12-03",
+      "season": "2025-2026",
+      "type": "community",
+      "series": null,
+      "title": {
+        "en": "MecaDay Participation with Mecaholics (Mechatronics & Arduino)",
+        "fr": "MecaDay à l’ENSTA avec Mecaholics",
+        "ar": "المشاركة في تظاهرة MecaDay مع نادي Mecaholics"
+      },
+      "place": {
+        "en": "ENSTA · Dergana",
+        "fr": "ENSTA · Dergana",
+        "ar": "المدرسة الوطنية العليا للتكنولوجيا ENSTA"
+      },
+      "url": "https://quantaclubdz.com/activities/2025-12-mecaday-participation-with-mecaholics-me"
+    },
+    {
+      "id": "2025-11-archibenevole-collaboration-blue-novembe",
+      "date": "2025-11-27",
+      "season": "2025-2026",
+      "type": "community",
+      "series": null,
+      "title": {
+        "en": "ArchiBenevole Collaboration: Blue November Men’s Health Stand",
+        "fr": "Collaboration ArchiBenevole : Novembre Bleu",
+        "ar": "شراكة مع نادي ArchiBenevole لحملة التوعية الصحية"
+      },
+      "place": {
+        "en": "Architecture Department",
+        "fr": "Département d’Architecture",
+        "ar": "قسم الهندسة المعمارية"
+      },
+      "url": "https://quantaclubdz.com/activities/2025-11-archibenevole-collaboration-blue-novembe"
+    },
+    {
+      "id": "2025-11-huawei-ict-academy-conferences-cloud-5g-",
+      "date": "2025-11-25",
+      "season": "2025-2026",
+      "type": "conference",
+      "series": null,
+      "title": {
+        "en": "Huawei ICT Academy Conferences: Cloud, 5G & AI Certifications",
+        "fr": "Conférences Huawei ICT Academy : Cloud, 5G & IA",
+        "ar": "مؤتمرات أكاديمية هواوي Huawei ICT Academy للشهادات الدولية"
+      },
+      "place": {
+        "en": "Dar El-Dhaka (DAI)",
+        "fr": "Maison de l’IA (DAI)",
+        "ar": "دار الذكاء الاصطناعي — كلية العلوم"
+      },
+      "url": "https://quantaclubdz.com/activities/2025-11-huawei-ict-academy-conferences-cloud-5g-"
+    },
+    {
+      "id": "2025-11-sponsoring-workshop-advanced-negotiation",
+      "date": "2025-11-25",
+      "season": "2025-2026",
+      "type": "workshop",
+      "series": null,
+      "title": {
+        "en": "Sponsoring Workshop — Advanced Negotiation Simulation (Part 2)",
+        "fr": "Atelier Sponsoring — Négociation avancée (Partie 2)",
+        "ar": "ورشة الرعاية وبناء الشراكات — التفاوض المتقدم (الجزء الثاني)"
+      },
+      "place": {
+        "en": "Faculty Library",
+        "fr": "Bibliothèque Faculté",
+        "ar": "مكتبة كلية العلوم"
+      },
+      "url": "https://quantaclubdz.com/activities/2025-11-sponsoring-workshop-advanced-negotiation"
+    },
+    {
+      "id": "2025-11-pixelio-professional-graphic-design-cmyk",
+      "date": "2025-11-22",
+      "season": "2025-2026",
+      "type": "workshop",
+      "series": null,
+      "title": {
+        "en": "Pixelio Professional Graphic Design & CMYK Prepress Program",
+        "fr": "Formation Design graphique & prépresse chez Pixelio",
+        "ar": "دورة تكوينية ميدانية في التصميم والطباعة بشراكة Pixelio"
+      },
+      "place": {
+        "en": "Pixelio Headquarters",
+        "fr": "Siège Pixelio Design & Print",
+        "ar": "مقر شركة Pixelio"
+      },
+      "url": "https://quantaclubdz.com/activities/2025-11-pixelio-professional-graphic-design-cmyk"
+    },
+    {
+      "id": "2025-11-pink-october-blue-november-health-campai",
+      "date": "2025-11-18",
+      "season": "2025-2026",
+      "type": "community",
+      "series": null,
+      "title": {
+        "en": "Pink October & Blue November Health Campaign with Physicians",
+        "fr": "Campagne Octobre Rose & Novembre Bleu",
+        "ar": "اليوم التوعوي الصحي الشامل: أكتوبر الوردي ونوفمبر الأزرق"
+      },
+      "place": {
+        "en": "Amphi Ibn Baatouch & Letters Block",
+        "fr": "Amphi Ibn Baatouch & Bloc Lettres",
+        "ar": "مدرج ابن بعطوش ومجمع الحروف"
+      },
+      "url": "https://quantaclubdz.com/activities/2025-11-pink-october-blue-november-health-campai"
+    },
+    {
+      "id": "2025-11-radioactivity-dosimetry-nuclear-safety-w",
+      "date": "2025-11-17",
+      "season": "2025-2026",
+      "type": "workshop",
+      "series": null,
+      "title": {
+        "en": "Radioactivity, Dosimetry & Nuclear Safety Workshop",
+        "fr": "Atelier Radioactivité & sûreté nucléaire",
+        "ar": "ورشة النشاط الإشعاعي والسالمة النووية وتطبيقاتها"
+      },
+      "place": {
+        "en": "Central University Library",
+        "fr": "Bibliothèque Universitaire",
+        "ar": "مكتبة الجامعة"
+      },
+      "url": "https://quantaclubdz.com/activities/2025-11-radioactivity-dosimetry-nuclear-safety-w"
+    },
+    {
+      "id": "2025-11-official-welcome-day-induction-team-inte",
+      "date": "2025-11-15",
+      "season": "2025-2026",
+      "type": "community",
+      "series": "welcome-day",
+      "title": {
+        "en": "Official Welcome Day: Induction & Team Integration",
+        "fr": "Welcome Day officiel : accueil des nouveaux",
+        "ar": "يوم الاستقبال الرسمي للأعضاء الجدد Welcome Day"
+      },
+      "place": {
+        "en": "Amphi Ben Badis · Algiers 1",
+        "fr": "Amphi Ben Badis · Alger 1",
+        "ar": "مدرج بن باديس · كلية العلوم"
+      },
+      "url": "https://quantaclubdz.com/activities/2025-11-official-welcome-day-induction-team-inte"
+    },
+    {
+      "id": "2025-11-student-marketing-workshop-strategy-bran",
+      "date": "2025-11-10",
+      "season": "2025-2026",
+      "type": "workshop",
+      "series": null,
+      "title": {
+        "en": "Student Marketing Workshop: Strategy & Brand Building",
+        "fr": "Atelier Marketing & identité visuelle",
+        "ar": "ورشة التسويق وصناعة الصورة الطلابية والهوية الرقمية"
+      },
+      "place": {
+        "en": "Faculty Library",
+        "fr": "Bibliothèque Faculté",
+        "ar": "مكتبة كلية العلوم"
+      },
+      "url": "https://quantaclubdz.com/activities/2025-11-student-marketing-workshop-strategy-bran"
+    },
+    {
+      "id": "2025-11-constitutive-general-assembly-roadmap-go",
+      "date": "2025-11-05",
+      "season": "2025-2026",
+      "type": "community",
+      "series": null,
+      "title": {
+        "en": "Constitutive General Assembly: Roadmap & Governance Charter",
+        "fr": "Assemblée Générale constitutive 2025–2026",
+        "ar": "الجمعية العامة التأسيسية وعرض الهيكل التنظيمي"
+      },
+      "place": {
+        "en": "Faculty of Sciences",
+        "fr": "Faculté des Sciences",
+        "ar": "كلية العلوم"
+      },
+      "url": "https://quantaclubdz.com/activities/2025-11-constitutive-general-assembly-roadmap-go"
+    },
+    {
+      "id": "2025-10-techwoman-event-with-meca-club-guest-of-",
+      "date": "2025-10-30",
+      "season": "2025-2026",
+      "type": "community",
+      "series": null,
+      "title": {
+        "en": "TechWoman Event with MECA Club — Guest of Honour",
+        "fr": "TechWoman (MECA Club) — Invité d’honneur",
+        "ar": "المشاركة كضيوف شرف في فعالية TechWoman — نادي MECA"
+      },
+      "place": {
+        "en": "USTHB · Bab Ezzouar",
+        "fr": "USTHB · Bab Ezzouar",
+        "ar": "جامعة باب الزوار USTHB"
+      },
+      "url": "https://quantaclubdz.com/activities/2025-10-techwoman-event-with-meca-club-guest-of-"
+    },
+    {
+      "id": "2025-10-sponsoring-workshop-fundamentals-part-1",
+      "date": "2025-10-28",
+      "season": "2025-2026",
+      "type": "workshop",
+      "series": null,
+      "title": {
+        "en": "Sponsoring Workshop — Fundamentals (Part 1)",
+        "fr": "Atelier Sponsoring — Fondamentaux (Partie 1)",
+        "ar": "ورشة الرعاية وبناء الشراكات (الجزء الأول)"
+      },
+      "place": {
+        "en": "Faculty Library",
+        "fr": "Bibliothèque Faculté",
+        "ar": "مكتبة كلية العلوم"
+      },
+      "url": "https://quantaclubdz.com/activities/2025-10-sponsoring-workshop-fundamentals-part-1"
+    },
+    {
+      "id": "2025-09-open-day-freshmen-guidance-stand",
+      "date": "2025-09-27",
+      "season": "2025-2026",
+      "type": "community",
+      "series": "welcome-day",
+      "title": {
+        "en": "Open Day Freshmen Guidance Stand",
+        "fr": "Stand d’accueil des nouveaux étudiants",
+        "ar": "الجناح التعريفي بالطلبة الجدد — الأبواب المفتوحة"
+      },
+      "place": {
+        "en": "Faculty of Sciences · Algiers 1",
+        "fr": "Faculté des Sciences · Alger 1",
+        "ar": "كلية العلوم · جامعة الجزائر 1"
+      },
+      "url": "https://quantaclubdz.com/activities/2025-09-open-day-freshmen-guidance-stand"
+    },
+    {
+      "id": "2025-09-fusion-2-0-real-algerians-3rd-place-best",
+      "date": "2025-09-25",
+      "season": "2025-2026",
+      "type": "competition",
+      "series": null,
+      "title": {
+        "en": "Fusion 2.0 (Real Algerians) — 3rd Place Best Stand Award",
+        "fr": "Fusion 2.0 (Real Algerians) — 3e prix Meilleur Stand",
+        "ar": "المشاركة في فعالية Fusion 2.0 والتتويج بالمركز 3 كأفضل جناح"
+      },
+      "place": {
+        "en": "Faculty of Medicine · Ziania",
+        "fr": "Faculté de Médecine · Ziania",
+        "ar": "كلية الطب · الزيانية"
+      },
+      "url": "https://quantaclubdz.com/activities/2025-09-fusion-2-0-real-algerians-3rd-place-best"
+    },
+    {
+      "id": "2025-09-quanta-talks-university-life-2",
+      "date": "2025-09-19",
+      "season": "2025-2026",
+      "type": "talks",
+      "series": "quanta-talks",
+      "title": {
+        "en": "Quanta Talks: University Life 2",
+        "fr": "Quanta Talks : Vie universitaire 2",
+        "ar": "سلسلة حوارات كوانتا: الحياة الجامعية ومتطلباتها 2"
+      },
+      "place": {
+        "en": "Online",
+        "fr": "En ligne",
+        "ar": "عن بُعد"
+      },
+      "url": "https://quantaclubdz.com/activities/2025-09-quanta-talks-university-life-2"
+    },
+    {
+      "id": "2025-09-on-the-threshold-of-university-ruba-al-n",
+      "date": "2025-09-13",
+      "season": "2025-2026",
+      "type": "workshop",
+      "series": null,
+      "title": {
+        "en": "On the Threshold of University: Ruba Al-Noufus (7 days)",
+        "fr": "Programme Ruba Al-Noufus (13–20 sept.)",
+        "ar": "برنامج على عتبات الجامعة — رُبى النفوس التربوي"
+      },
+      "place": {
+        "en": "Online (Telegram)",
+        "fr": "En ligne (Telegram)",
+        "ar": "عن بُعد (تلغرام)"
+      },
+      "url": "https://quantaclubdz.com/activities/2025-09-on-the-threshold-of-university-ruba-al-n"
+    },
+    {
+      "id": "2025-09-quanta-talks-addiction-concepts-challeng",
+      "date": "2025-09-04",
+      "season": "2025-2026",
+      "type": "talks",
+      "series": "quanta-talks",
+      "title": {
+        "en": "Quanta Talks: Addiction — Concepts, Challenges & Solutions",
+        "fr": "Quanta Talks : Addiction — concepts, défis et solutions",
+        "ar": "سلسلة حوارات كوانتا: الإدمان — المفهوم، التحديات والحلول"
+      },
+      "place": {
+        "en": "Online",
+        "fr": "En ligne",
+        "ar": "عن بُعد"
+      },
+      "url": "https://quantaclubdz.com/activities/2025-09-quanta-talks-addiction-concepts-challeng"
+    },
+    {
+      "id": "2025-04-open-junior-mental-calculation-algerian-",
+      "date": "2025-04-04",
+      "season": "2024-2025",
+      "type": "competition",
+      "series": null,
+      "title": {
+        "en": "Open Junior Mental Calculation Algerian Championship (Hektoc)",
+        "fr": "Championnat national junior de calcul mental (Hektoc)",
+        "ar": "المساهمة في تنظيم البطولة الوطنية للحساب الذهني للأشبال"
+      },
+      "place": {
+        "en": "University of Algiers 1",
+        "fr": "Université d’Alger 1",
+        "ar": "جامعة الجزائر 1"
+      },
+      "url": "https://quantaclubdz.com/activities/2025-04-open-junior-mental-calculation-algerian-"
+    },
+    {
+      "id": "2025-03-quanta-talk-mental-health-stress-coping",
+      "date": "2025-03-28",
+      "season": "2024-2025",
+      "type": "talks",
+      "series": "quanta-talks",
+      "title": {
+        "en": "Quanta Talk: Mental Health & Stress Coping",
+        "fr": "Quanta Talk : Santé mentale étudiante",
+        "ar": "حوارات كوانتا: الصحة النفسية والتعامل مع ضغط الدراسة"
+      },
+      "place": {
+        "en": "Online",
+        "fr": "En ligne",
+        "ar": "عن بُعد"
+      },
+      "url": "https://quantaclubdz.com/activities/2025-03-quanta-talk-mental-health-stress-coping"
+    },
+    {
+      "id": "2025-03-cse-around-algeria-mastering-tableau-for",
+      "date": "2025-03-23",
+      "season": "2024-2025",
+      "type": "workshop",
+      "series": null,
+      "title": {
+        "en": "CSE Around Algeria: Mastering Tableau for Data Analytics",
+        "fr": "CSE Around Algeria : maîtrise de Tableau Data Analytics",
+        "ar": "ورشة تحليل البيانات ببرنامج تابلوه مع النادي العلمي CSE"
+      },
+      "place": {
+        "en": "Central Library",
+        "fr": "Bibliothèque Centrale",
+        "ar": "المكتبة المركزية"
+      },
+      "url": "https://quantaclubdz.com/activities/2025-03-cse-around-algeria-mastering-tableau-for"
+    },
+    {
+      "id": "2025-03-community-iftar-1st-anniversary-sahra-sc",
+      "date": "2025-03-20",
+      "season": "2024-2025",
+      "type": "talks",
+      "series": "sahra-science",
+      "title": {
+        "en": "Community Iftar + 1st Anniversary Sahra Science & Hunter Quanter",
+        "fr": "Iftar collectif + Sahra Science (1er anniversaire) & jeu Hunter Quanter",
+        "ar": "إفطار جماعي وسهرة علوم الرمضانية وتحدي هانتر كوانتر"
+      },
+      "place": {
+        "en": "Faculty of Sciences",
+        "fr": "Faculté des Sciences",
+        "ar": "كلية العلوم"
+      },
+      "url": "https://quantaclubdz.com/activities/2025-03-community-iftar-1st-anniversary-sahra-sc"
+    },
+    {
+      "id": "2025-03-astro-sahra-ten-nights-of-inter-club-ast",
+      "date": "2025-03-17",
+      "season": "2024-2025",
+      "type": "talks",
+      "series": "sahra-science",
+      "title": {
+        "en": "Astro Sahra: Ten Nights of Inter-Club Astronomical Dialogues",
+        "fr": "Astro Sahra : 10 nuits d’échanges astronomiques",
+        "ar": "سلسلة سهرة أسترو الرمضانية الفلكية المشتركة"
+      },
+      "place": {
+        "en": "Online (10 Ramadan Nights)",
+        "fr": "En ligne (10 soirées)",
+        "ar": "عن بُعد (17–27 مارس)"
+      },
+      "url": "https://quantaclubdz.com/activities/2025-03-astro-sahra-ten-nights-of-inter-club-ast"
+    },
+    {
+      "id": "2025-03-pi-day-interdisciplinary-applications-sh",
+      "date": "2025-03-13",
+      "season": "2024-2025",
+      "type": "conference",
+      "series": null,
+      "title": {
+        "en": "Pi Day (π) Interdisciplinary Applications Showcase",
+        "fr": "Journée de π : applications en physique, IA et biologie",
+        "ar": "يوم الثابت الرياضي باي (π) وتطبيقاته بين التخصصات"
+      },
+      "place": {
+        "en": "Faculty of Sciences",
+        "fr": "Faculté des Sciences",
+        "ar": "كلية العلوم"
+      },
+      "url": "https://quantaclubdz.com/activities/2025-03-pi-day-interdisciplinary-applications-sh"
+    },
+    {
+      "id": "2025-02-race-to-space-3-astrophysics-ai-planetar",
+      "date": "2025-02-26",
+      "season": "2024-2025",
+      "type": "flagship",
+      "series": "race-to-space",
+      "title": {
+        "en": "Race To Space 3: Astrophysics, AI, Planetarium & Junior Competition",
+        "fr": "Race To Space 3 : astrophysique, planétarium et conférences",
+        "ar": "الطبعة الثالثة لسباق نحو الفضاء 3: الفيزياء الفلكية والقبة السماوية"
+      },
+      "place": {
+        "en": "Ibn Baatouch & DAI",
+        "fr": "Ibn Baatouch & DAI",
+        "ar": "مدرج ابن بعطوش ودار الذكاء"
+      },
+      "url": "https://quantaclubdz.com/activities/2025-02-race-to-space-3-astrophysics-ai-planetar"
+    },
+    {
+      "id": "2025-02-galactic-rally-interactive-astronomy-cor",
+      "date": "2025-02-24",
+      "season": "2024-2025",
+      "type": "community",
+      "series": null,
+      "title": {
+        "en": "Galactic Rally Interactive Astronomy Corner (CIAS Club Invitation)",
+        "fr": "Galactic Rally à Blida 1 (Club CIAS)",
+        "ar": "المشاركة بركن فلكي في تظاهرة التجمع المجري — نادي CIAS"
+      },
+      "place": {
+        "en": "University of Blida 1",
+        "fr": "Université Saad Dahlab · Blida 1",
+        "ar": "جامعة سعد دحلب · البليدة 1"
+      },
+      "url": "https://quantaclubdz.com/activities/2025-02-galactic-rally-interactive-astronomy-cor"
+    },
+    {
+      "id": "2025-02-quanta-talks-university-life-perspective",
+      "date": "2025-02-19",
+      "season": "2024-2025",
+      "type": "talks",
+      "series": "quanta-talks",
+      "title": {
+        "en": "Quanta Talks: University Life Perspectives",
+        "fr": "Quanta Talks : Regards sur la vie universitaire",
+        "ar": "حوارات كوانتا: الحياة الجامعية في الجزائر"
+      },
+      "place": {
+        "en": "American Cultural Center",
+        "fr": "Centre Culturel Américain",
+        "ar": "المركز الثقافي الأمريكي"
+      },
+      "url": "https://quantaclubdz.com/activities/2025-02-quanta-talks-university-life-perspective"
+    },
+    {
+      "id": "2025-02-money-talks-algiers-3-astrolab-day-3-ast",
+      "date": "2025-02-19",
+      "season": "2024-2025",
+      "type": "community",
+      "series": null,
+      "title": {
+        "en": "Money Talks (Algiers 3) & Astrolab Day (3 Astronomy Booths)",
+        "fr": "Money Talks (Alger 3) & Astrolab Day (3 stands astronomie)",
+        "ar": "فعالية Money Talks والمشاركة بـ 3 أركان فلكية في المختبر الفلكي"
+      },
+      "place": {
+        "en": "Algiers 3 & American Center Hydra",
+        "fr": "Alger 3 & American Corner Hydra",
+        "ar": "جامعة الجزائر 3 والبيت الأمريكي بحيدرة"
+      },
+      "url": "https://quantaclubdz.com/activities/2025-02-money-talks-algiers-3-astrolab-day-3-ast"
+    },
+    {
+      "id": "2025-02-qnexus25-topological-quantum-computing-q",
+      "date": "2025-02-16",
+      "season": "2024-2025",
+      "type": "flagship",
+      "series": null,
+      "title": {
+        "en": "QNEXUS25: Topological Quantum Computing, QKD & Variational Algorithms",
+        "fr": "QNEXUS25 : Informatique quantique topologique, QKD & VQA",
+        "ar": "فعالية QNEXUS25 حول الحوسبة الكمومية الطوبولوجية والتشفير الكمومي"
+      },
+      "place": {
+        "en": "Dar El-Dhaka (DAI)",
+        "fr": "Maison de l’IA (DAI)",
+        "ar": "دار الذكاء الاصطناعي"
+      },
+      "url": "https://quantaclubdz.com/activities/2025-02-qnexus25-topological-quantum-computing-q"
+    },
+    {
+      "id": "2025-02-2nd-majalis-symposium-reading-circles-in",
+      "date": "2025-02-15",
+      "season": "2024-2025",
+      "type": "talks",
+      "series": null,
+      "title": {
+        "en": "2nd Majalis Symposium: Reading Circles in Algeria",
+        "fr": "2e Colloque Majalis : les cercles de lecture en Algérie",
+        "ar": "الملتقى الثاني لمبادرة مجالس: حلقات القراءة في الجزائر"
+      },
+      "place": {
+        "en": "Dar El-Dhaka Auditorium",
+        "fr": "Auditorium DAI",
+        "ar": "مدرج دار الذكاء الاصطناعي"
+      },
+      "url": "https://quantaclubdz.com/activities/2025-02-2nd-majalis-symposium-reading-circles-in"
+    },
+    {
+      "id": "2025-02-express-js-backend-engineering-2-day-boo",
+      "date": "2025-02-02",
+      "season": "2024-2025",
+      "type": "workshop",
+      "series": null,
+      "title": {
+        "en": "Express.js Backend Engineering 2-Day Bootcamp",
+        "fr": "Atelier Backend Express.js (Khawla Bakhtach & Nadir Djeridi)",
+        "ar": "ورشة تطوير الخوادم بـ Express.js (تأطير خولة بختاش ونذير جريدي)"
+      },
+      "place": {
+        "en": "Central Library Training Room",
+        "fr": "Bibliothèque Centrale",
+        "ar": "المكتبة المركزية"
+      },
+      "url": "https://quantaclubdz.com/activities/2025-02-express-js-backend-engineering-2-day-boo"
+    },
+    {
+      "id": "2025-01-the-mini-spell-in-bouz-super-mario-editi",
+      "date": "2025-01-30",
+      "season": "2024-2025",
+      "type": "competition",
+      "series": null,
+      "title": {
+        "en": "The Mini Spell in Bouz: Super Mario Edition (with Wati Club)",
+        "fr": "Concours d’orthographe Mini Spell : Super Mario Edition",
+        "ar": "مسابقة التهجئة بالتعاون مع نادي واتي: إصدار سوبر ماريو"
+      },
+      "place": {
+        "en": "DAI & Algiers 3",
+        "fr": "DAI & Alger 3",
+        "ar": "دار الذكاء وجامعة الجزائر 3"
+      },
+      "url": "https://quantaclubdz.com/activities/2025-01-the-mini-spell-in-bouz-super-mario-editi"
+    },
+    {
+      "id": "2025-01-innovision-inter-club-entrepreneurship-e",
+      "date": "2025-01-30",
+      "season": "2024-2025",
+      "type": "community",
+      "series": null,
+      "title": {
+        "en": "Innovision Inter-Club Entrepreneurship Exchange",
+        "fr": "Rencontre inter-clubs Innovision à Hydra",
+        "ar": "المشاركة في ملتقى الابتكار وريادة الأعمال Innovision"
+      },
+      "place": {
+        "en": "IN-Network Center · Hydra",
+        "fr": "Centre IN-Network · Hydra",
+        "ar": "مركز IN-Network · حيدرة"
+      },
+      "url": "https://quantaclubdz.com/activities/2025-01-innovision-inter-club-entrepreneurship-e"
+    },
+    {
+      "id": "2025-01-board-leadership-governance-workshop-by-",
+      "date": "2025-01-29",
+      "season": "2024-2025",
+      "type": "workshop",
+      "series": null,
+      "title": {
+        "en": "Board Leadership & Governance Workshop (by Ayoub Sarri)",
+        "fr": "Atelier Leadership pour le bureau (Ayoub Sarri)",
+        "ar": "ورشة القيادة وتسيير الفرق لمسؤولي المكتب بإشراف صاري أيوب"
+      },
+      "place": {
+        "en": "Central Library",
+        "fr": "Bibliothèque Centrale",
+        "ar": "المكتبة المركزية"
+      },
+      "url": "https://quantaclubdz.com/activities/2025-01-board-leadership-governance-workshop-by-"
+    },
+    {
+      "id": "2025-01-quanta-talk-pop-science-public-scientifi",
+      "date": "2025-01-22",
+      "season": "2024-2025",
+      "type": "talks",
+      "series": "quanta-talks",
+      "title": {
+        "en": "Quanta Talk: Pop Science & Public Scientific Storytelling",
+        "fr": "Quanta Talk : Pop Science & vulgarisation",
+        "ar": "حوارات كوانتا: العلوم المبسّطة (Pop Science)"
+      },
+      "place": {
+        "en": "American Cultural Center",
+        "fr": "Centre Culturel Américain",
+        "ar": "المركز الثقافي الأمريكي"
+      },
+      "url": "https://quantaclubdz.com/activities/2025-01-quanta-talk-pop-science-public-scientifi"
+    },
+    {
+      "id": "2024-12-2024-2025-welcome-day-internal-charter-p",
+      "date": "2024-12-21",
+      "season": "2024-2025",
+      "type": "community",
+      "series": "welcome-day",
+      "title": {
+        "en": "2024–2025 Welcome Day & Internal Charter Presentation",
+        "fr": "Welcome Day 2024–2025 & présentation du règlement intérieur",
+        "ar": "يوم الاستقبال الرسمي لأعضاء 2024–2025 وعرض القانون الداخلي"
+      },
+      "place": {
+        "en": "Dar El-Dhaka (DAI)",
+        "fr": "Maison de l’IA (DAI)",
+        "ar": "دار الذكاء الاصطناعي"
+      },
+      "url": "https://quantaclubdz.com/activities/2024-12-2024-2025-welcome-day-internal-charter-p"
+    },
+    {
+      "id": "2024-12-khebbich-camp-5-day-exam-prep-movie-day-",
+      "date": "2024-12-21",
+      "season": "2024-2025",
+      "type": "workshop",
+      "series": null,
+      "title": {
+        "en": "Khebbich Camp 5-Day Exam Prep + Movie Day (The Martian)",
+        "fr": "Khebbich Camp (5 jours de révisions) & ciné-débat The Martian",
+        "ar": "أسبوع المراجعة المكثف «خبيش كامب» وعرض فيلم The Martian"
+      },
+      "place": {
+        "en": "Central Library & DAI",
+        "fr": "Bibliothèque Centrale & DAI",
+        "ar": "المكتبة المركزية ودار الذكاء"
+      },
+      "url": "https://quantaclubdz.com/activities/2024-12-khebbich-camp-5-day-exam-prep-movie-day-"
+    },
+    {
+      "id": "2024-12-kherdja-science-ecological-field-trip-in",
+      "date": "2024-12-20",
+      "season": "2024-2025",
+      "type": "community",
+      "series": null,
+      "title": {
+        "en": "Kherdja Science Ecological Field Trip (Inter-Club)",
+        "fr": "Sortie scientifique Kherdja Science au Lac Dhaya",
+        "ar": "الرحلة العلمية والاستكشافية «خرجة علوم» ببحيرة داية"
+      },
+      "place": {
+        "en": "Lac Dhaya · Médéa",
+        "fr": "Lac Dhaya · Médéa",
+        "ar": "بحيرة داية · المدية"
+      },
+      "url": "https://quantaclubdz.com/activities/2024-12-kherdja-science-ecological-field-trip-in"
+    },
+    {
+      "id": "2024-12-world-arabic-language-scientific-day-cel",
+      "date": "2024-12-18",
+      "season": "2024-2025",
+      "type": "community",
+      "series": null,
+      "title": {
+        "en": "World Arabic Language Scientific Day Celebration",
+        "fr": "Journée scientifique de la langue arabe",
+        "ar": "إحياء اليوم العالمي للغة العربية في العلوم والمعرفة"
+      },
+      "place": {
+        "en": "Faculty Square & Central Library",
+        "fr": "Parvis de la Faculté & Bibliothèque",
+        "ar": "ساحة كلية العلوم والمكتبة المركزية"
+      },
+      "url": "https://quantaclubdz.com/activities/2024-12-world-arabic-language-scientific-day-cel"
+    },
+    {
+      "id": "2024-12-wissam-al-alim-organization-support-algi",
+      "date": "2024-12-10",
+      "season": "2024-2025",
+      "type": "flagship",
+      "series": null,
+      "title": {
+        "en": "Wissam Al-Alim Organization Support (Algiers & Laghouat)",
+        "fr": "Co-organisation de Wissam Al-Alim (Alger & Laghouat)",
+        "ar": "المساهمة في تنظيم وسام العالم الجزائري بالعاصمة والأغواط"
+      },
+      "place": {
+        "en": "Djamaâ El-Djazaïr & Laghouat Univ",
+        "fr": "Djamaâ El-Djazaïr & Univ. Laghouat",
+        "ar": "جامع الجزائر الكبير وجامعة الأغواط"
+      },
+      "url": "https://quantaclubdz.com/activities/2024-12-wissam-al-alim-organization-support-algi"
+    },
+    {
+      "id": "2024-12-quanta-talks-impact-of-ai-in-our-daily-l",
+      "date": "2024-12-04",
+      "season": "2024-2025",
+      "type": "talks",
+      "series": "quanta-talks",
+      "title": {
+        "en": "Quanta Talks: Impact of AI in Our Daily Lives",
+        "fr": "Quanta Talks : L’impact de l’IA dans nos vies",
+        "ar": "حوارات كوانتا: تأثير الذكاء الاصطناعي في حياتنا اليومية"
+      },
+      "place": {
+        "en": "American Cultural Center",
+        "fr": "Centre Culturel Américain",
+        "ar": "المركز الثقافي الأمريكي"
+      },
+      "url": "https://quantaclubdz.com/activities/2024-12-quanta-talks-impact-of-ai-in-our-daily-l"
+    },
+    {
+      "id": "2024-11-sahra-science-november-history-present-r",
+      "date": "2024-11-28",
+      "season": "2024-2025",
+      "type": "talks",
+      "series": "sahra-science",
+      "title": {
+        "en": "Sahra Science: November History & Present Reconstruction",
+        "fr": "Sahra Science : Histoire de Novembre avec des historiens",
+        "ar": "سهرة علوم مع أساتذة التاريخ: «نوفمبر تاريخ نحكيوه وحاضر نبنيوه»"
+      },
+      "place": {
+        "en": "Faculty of Sciences",
+        "fr": "Faculté des Sciences",
+        "ar": "كلية العلوم"
+      },
+      "url": "https://quantaclubdz.com/activities/2024-11-sahra-science-november-history-present-r"
+    },
+    {
+      "id": "2024-11-workshop-how-to-choose-what-to-read-by-a",
+      "date": "2024-11-26",
+      "season": "2024-2025",
+      "type": "workshop",
+      "series": null,
+      "title": {
+        "en": "Workshop: How to Choose What to Read? (by Amina Dahoui)",
+        "fr": "Atelier : Comment choisir ses lectures (Amina Dahoui)",
+        "ar": "ورشة تكوينية: «كيف تختار ماذا تقرأ؟» من تقديم أمينة ضحوي"
+      },
+      "place": {
+        "en": "Central University Library",
+        "fr": "Bibliothèque Centrale",
+        "ar": "المكتبة المركزية"
+      },
+      "url": "https://quantaclubdz.com/activities/2024-11-workshop-how-to-choose-what-to-read-by-a"
+    },
+    {
+      "id": "2024-11-egm-week-university-tour-science-entrepr",
+      "date": "2024-11-21",
+      "season": "2024-2025",
+      "type": "community",
+      "series": null,
+      "title": {
+        "en": "EGM Week University Tour — Science × Entrepreneurship Pavilions",
+        "fr": "Journée EGM Week University Tour à la Faculté",
+        "ar": "مشاركة علمية في جولة الأسبوع الجامعي لنادي EGM"
+      },
+      "place": {
+        "en": "Faculty of Sciences",
+        "fr": "Faculté des Sciences",
+        "ar": "كلية العلوم"
+      },
+      "url": "https://quantaclubdz.com/activities/2024-11-egm-week-university-tour-science-entrepr"
+    },
+    {
+      "id": "2024-11-young-leader-russian-school-student-lead",
+      "date": "2024-11-19",
+      "season": "2024-2025",
+      "type": "community",
+      "series": null,
+      "title": {
+        "en": "Young Leader Russian School Student Leadership Exchange",
+        "fr": "Accueil et co-organisation : École des Jeunes Leaders",
+        "ar": "المساهمة في تنظيم المدرسة الروسية «القادة الشباب»"
+      },
+      "place": {
+        "en": "Dar El-Dhaka (DAI)",
+        "fr": "Maison de l’IA (DAI)",
+        "ar": "دار الذكاء الاصطناعي"
+      },
+      "url": "https://quantaclubdz.com/activities/2024-11-young-leader-russian-school-student-lead"
+    },
+    {
+      "id": "2024-11-algiers-expo-sciences-4th-edition-intera",
+      "date": "2024-11-16",
+      "season": "2024-2025",
+      "type": "flagship",
+      "series": null,
+      "title": {
+        "en": "Algiers Expo Sciences (4th Edition) Interactive Science Pavilion",
+        "fr": "Algiers Expo Sciences (4e éd.) — Pavillon Quanta",
+        "ar": "المشاركة بجناح علمي في معرض الجزائر العلمي — الطبعة الرابعة"
+      },
+      "place": {
+        "en": "Mokhtar Aribi Sports Hall",
+        "fr": "Salle Mokhtar Aribi · Alger",
+        "ar": "قاعة مختار عريبي · العاصمة"
+      },
+      "url": "https://quantaclubdz.com/activities/2024-11-algiers-expo-sciences-4th-edition-intera"
+    },
+    {
+      "id": "2024-11-quanta-talk-prostate-cancer-early-screen",
+      "date": "2024-11-15",
+      "season": "2024-2025",
+      "type": "talks",
+      "series": "quanta-talks",
+      "title": {
+        "en": "Quanta Talk: Prostate Cancer Early Screening",
+        "fr": "Quanta Talk : Cancer de la prostate",
+        "ar": "حوارات كوانتا: التوعية بسرطان البروستاتا والكشف المبكر"
+      },
+      "place": {
+        "en": "Online",
+        "fr": "En ligne",
+        "ar": "عن بُعد"
+      },
+      "url": "https://quantaclubdz.com/activities/2024-11-quanta-talk-prostate-cancer-early-screen"
+    },
+    {
+      "id": "2024-11-inter-club-pink-october-blue-november-ca",
+      "date": "2024-11-06",
+      "season": "2024-2025",
+      "type": "community",
+      "series": null,
+      "title": {
+        "en": "Inter-Club Pink October & Blue November Campus Stands",
+        "fr": "Journée Octobre Rose & Novembre Bleu en inter-clubs",
+        "ar": "أروقة التوعية المشتركة لأكتوبر الوردي ونوفمبر الأزرق"
+      },
+      "place": {
+        "en": "University of Algiers 1",
+        "fr": "Université d’Alger 1",
+        "ar": "جامعة الجزائر 1"
+      },
+      "url": "https://quantaclubdz.com/activities/2024-11-inter-club-pink-october-blue-november-ca"
+    },
+    {
+      "id": "2024-11-sahra-science-oncology-panel-with-specia",
+      "date": "2024-11-06",
+      "season": "2024-2025",
+      "type": "talks",
+      "series": "sahra-science",
+      "title": {
+        "en": "Sahra Science Oncology Panel with Specialist Physicians",
+        "fr": "Veillée Sahra Science avec médecins spécialistes",
+        "ar": "سهرة علوم التوعوية حول أمراض السرطان بمشاركة أطباء مختصين"
+      },
+      "place": {
+        "en": "Faculty of Sciences",
+        "fr": "Faculté des Sciences",
+        "ar": "كلية العلوم"
+      },
+      "url": "https://quantaclubdz.com/activities/2024-11-sahra-science-oncology-panel-with-specia"
+    },
+    {
+      "id": "2024-10-journee-d-art-et-de-solidarite-aiesec-al",
+      "date": "2024-10-31",
+      "season": "2024-2025",
+      "type": "community",
+      "series": null,
+      "title": {
+        "en": "Journée d’Art et de Solidarité (AIESEC × Alumni HEC Media Partner)",
+        "fr": "Journée d’Art et de Solidarité (Partenaire média)",
+        "ar": "الشريك الإعلامي ليوم الفن والتضامن (آيزيك وألمني HEC)"
+      },
+      "place": {
+        "en": "In-tuition · Saïd Hamdine",
+        "fr": "In-tuition · Saïd Hamdine",
+        "ar": "مقر إن-تيويشن · سعيد حمدين"
+      },
+      "url": "https://quantaclubdz.com/activities/2024-10-journee-d-art-et-de-solidarite-aiesec-al"
+    },
+    {
+      "id": "2024-10-egm-pink-october-hope-heals-media-collab",
+      "date": "2024-10-28",
+      "season": "2024-2025",
+      "type": "community",
+      "series": null,
+      "title": {
+        "en": "EGM Pink October \"Hope Heals\" Media Collaboration",
+        "fr": "Collaboration média EGM : Octobre Rose à Alger 3",
+        "ar": "تغطية إعلامية وتعاون مع نادي EGM: أكتوبر الوردي"
+      },
+      "place": {
+        "en": "University of Algiers 3",
+        "fr": "Université d’Alger 3",
+        "ar": "جامعة الجزائر 3"
+      },
+      "url": "https://quantaclubdz.com/activities/2024-10-egm-pink-october-hope-heals-media-collab"
+    },
+    {
+      "id": "2024-10-quanta-talks-breast-cancer-awareness-wit",
+      "date": "2024-10-25",
+      "season": "2024-2025",
+      "type": "talks",
+      "series": "quanta-talks",
+      "title": {
+        "en": "Quanta Talks: Breast Cancer Awareness with Medical Students",
+        "fr": "Quanta Talks : Sensibilisation cancer du sein",
+        "ar": "حوارات كوانتا: التوعية العلمية بسرطان الثدي بمشاركة طلبة الطب"
+      },
+      "place": {
+        "en": "Online",
+        "fr": "En ligne",
+        "ar": "عن بُعد"
+      },
+      "url": "https://quantaclubdz.com/activities/2024-10-quanta-talks-breast-cancer-awareness-wit"
+    },
+    {
+      "id": "2024-09-quanta-talks-uni-life-orientation",
+      "date": "2024-09-20",
+      "season": "2024-2025",
+      "type": "talks",
+      "series": "quanta-talks",
+      "title": {
+        "en": "Quanta Talks: Uni-Life Orientation",
+        "fr": "Quanta Talks : Uni-Life",
+        "ar": "حوارات كوانتا: الحياة الجامعية UNI-LIFE"
+      },
+      "place": {
+        "en": "Online",
+        "fr": "En ligne",
+        "ar": "عن بُعد"
+      },
+      "url": "https://quantaclubdz.com/activities/2024-09-quanta-talks-uni-life-orientation"
+    },
+    {
+      "id": "2024-09-quanta-talks-bio-terrorism-biosafety",
+      "date": "2024-09-08",
+      "season": "2024-2025",
+      "type": "talks",
+      "series": "quanta-talks",
+      "title": {
+        "en": "Quanta Talks: Bio-terrorism & Biosafety",
+        "fr": "Quanta Talks : Bioterrorisme & biosûreté",
+        "ar": "حوارات كوانتا: الإرهاب البيولوجي والأمن الحيوي"
+      },
+      "place": {
+        "en": "Online",
+        "fr": "En ligne",
+        "ar": "عن بُعد"
+      },
+      "url": "https://quantaclubdz.com/activities/2024-09-quanta-talks-bio-terrorism-biosafety"
+    },
+    {
+      "id": "2024-09-tekkid-event-participation-united-algeri",
+      "date": "2024-09-03",
+      "season": "2024-2025",
+      "type": "community",
+      "series": null,
+      "title": {
+        "en": "TEKKID Event Participation (United Algeria Foundation Invitation)",
+        "fr": "Participation à TEKKID à Bordj El Kiffan",
+        "ar": "المشاركة في حدث TEKKID ببرج الكيفان بدعوة مؤسسة الجزائر المتحدة"
+      },
+      "place": {
+        "en": "Higher Institute of Science · Bordj El Kiffan",
+        "fr": "ISS · Bordj El Kiffan",
+        "ar": "المعهد العالي للعلوم · برج الكيفان"
+      },
+      "url": "https://quantaclubdz.com/activities/2024-09-tekkid-event-participation-united-algeri"
+    },
+    {
+      "id": "2024-09-arab-astrophotographer-2nd-edition-colla",
+      "date": "2024-09-01",
+      "season": "2024-2025",
+      "type": "competition",
+      "series": null,
+      "title": {
+        "en": "Arab Astrophotographer 2nd Edition Collaboration with Taleed",
+        "fr": "Partenariat 2e concours astrophotographe arabe avec Taleed",
+        "ar": "شراكة مع مؤسسة تليد في الطبعة الثانية لمسابقة المصوّر الفلكي العربي"
+      },
+      "place": {
+        "en": "Arab Union of Astronomy",
+        "fr": "Union Arabe d’Astronomie",
+        "ar": "الاتحاد العربي لعلم الفلك ومؤسسة تليد"
+      },
+      "url": "https://quantaclubdz.com/activities/2024-09-arab-astrophotographer-2nd-edition-colla"
+    },
+    {
+      "id": "2024-08-quanta-talks-mental-health",
+      "date": "2024-08-23",
+      "season": "2024-2025",
+      "type": "talks",
+      "series": "quanta-talks",
+      "title": {
+        "en": "Quanta Talks: Mental Health",
+        "fr": "Quanta Talks : Santé mentale",
+        "ar": "حوارات كوانتا: الصحة النفسية"
+      },
+      "place": {
+        "en": "Online",
+        "fr": "En ligne",
+        "ar": "عن بُعد"
+      },
+      "url": "https://quantaclubdz.com/activities/2024-08-quanta-talks-mental-health"
+    },
+    {
+      "id": "2024-08-quanta-talks-why-does-time-fly",
+      "date": "2024-08-13",
+      "season": "2024-2025",
+      "type": "talks",
+      "series": "quanta-talks",
+      "title": {
+        "en": "Quanta Talks: Why Does Time Fly?",
+        "fr": "Quanta Talks : Pourquoi le temps semble-t-il passer vite ?",
+        "ar": "حوارات كوانتا: لماذا يمر الوقت سريعاً؟"
+      },
+      "place": {
+        "en": "Online",
+        "fr": "En ligne",
+        "ar": "عن بُعد"
+      },
+      "url": "https://quantaclubdz.com/activities/2024-08-quanta-talks-why-does-time-fly"
+    },
+    {
+      "id": "2024-08-quanta-talks-the-evolution-of-the-univer",
+      "date": "2024-08-03",
+      "season": "2024-2025",
+      "type": "talks",
+      "series": "quanta-talks",
+      "title": {
+        "en": "Quanta Talks: The Evolution of the Universe",
+        "fr": "Quanta Talks : L’évolution de l’Univers",
+        "ar": "حوارات كوانتا: تطوّر الكون والنشأة"
+      },
+      "place": {
+        "en": "Online",
+        "fr": "En ligne",
+        "ar": "عن بُعد"
+      },
+      "url": "https://quantaclubdz.com/activities/2024-08-quanta-talks-the-evolution-of-the-univer"
+    },
+    {
+      "id": "2024-06-inaugural-6-day-quanta-science-summer-ca",
+      "date": "2024-06-22",
+      "season": "2023-2024",
+      "type": "flagship",
+      "series": "summer-camp",
+      "title": {
+        "en": "Inaugural 6-Day Quanta Science Summer Camp (Photo, Photoshop, Web, Python, First Aid, Microbiology)",
+        "fr": "Premier Summer Camp Quanta (6 jours : Design, Web, Python, Microbiologie)",
+        "ar": "المخيم العلمي الصيفي الأول (6 أيام: التصوير، التصميم، الويب، بايثون والميكروبيولوجيا)"
+      },
+      "place": {
+        "en": "Faculty of Sciences (6 days)",
+        "fr": "Faculté des Sciences (22–29 juin)",
+        "ar": "كلية العلوم (22–29 جوان)"
+      },
+      "url": "https://quantaclubdz.com/activities/2024-06-inaugural-6-day-quanta-science-summer-ca"
+    },
+    {
+      "id": "2024-06-tipaza-equestrian-team-cohesion-outing",
+      "date": "2024-06-21",
+      "season": "2023-2024",
+      "type": "community",
+      "series": null,
+      "title": {
+        "en": "Tipaza Equestrian & Team Cohesion Outing",
+        "fr": "Sortie cohésion équitation à Tipaza",
+        "ar": "خرجة ترفيهية لركوب الخيل بولاية تيبازة"
+      },
+      "place": {
+        "en": "Tipaza",
+        "fr": "Tipaza",
+        "ar": "ولاية تيبازة"
+      },
+      "url": "https://quantaclubdz.com/activities/2024-06-tipaza-equestrian-team-cohesion-outing"
+    },
+    {
+      "id": "2024-06-ouas-documentary-screening-commemorating",
+      "date": "2024-06-07",
+      "season": "2023-2024",
+      "type": "community",
+      "series": null,
+      "title": {
+        "en": "OUAS Documentary Screening Commemorating Central Library Burning",
+        "fr": "Documentaire Quanta Production : mémoire de la Bibliothèque Centrale",
+        "ar": "وثائقي من إنتاج QUANTA لإحياء ذكرى حريق المكتبة المركزية"
+      },
+      "place": {
+        "en": "Central Library",
+        "fr": "Bibliothèque Centrale",
+        "ar": "المكتبة المركزية"
+      },
+      "url": "https://quantaclubdz.com/activities/2024-06-ouas-documentary-screening-commemorating"
+    },
+    {
+      "id": "2024-05-sahra-science-3rd-ed-attended-by-dean-m-",
+      "date": "2024-05-30",
+      "season": "2023-2024",
+      "type": "talks",
+      "series": "sahra-science",
+      "title": {
+        "en": "Sahra Science 3rd Ed. (Attended by Dean M. Mahdjoub & Minister Yacine Walid)",
+        "fr": "Sahra Science 3e éd. (Présence du Doyen & Ministre Yacine Walid)",
+        "ar": "سهرة علوم 3 بحضور عميد الكلية ووزير اقتصاد المعرفة ياسين وليد"
+      },
+      "place": {
+        "en": "Faculty of Sciences",
+        "fr": "Faculté des Sciences",
+        "ar": "كلية العلوم"
+      },
+      "url": "https://quantaclubdz.com/activities/2024-05-sahra-science-3rd-ed-attended-by-dean-m-"
+    },
+    {
+      "id": "2024-05-best-university-club-award-national-cere",
+      "date": "2024-05-19",
+      "season": "2023-2024",
+      "type": "community",
+      "series": null,
+      "title": {
+        "en": "\"Best University Club\" Award + National Ceremony Delegate (Yasmine Bouketir)",
+        "fr": "Prix « Meilleur Club d’Alger 1 » + délégation nationale",
+        "ar": "التتويج بوسام «أفضل نادي في الجامعة» وتمثيل الجامعة بسيدي عبد الله"
+      },
+      "place": {
+        "en": "Algiers 1 & Sidi Abdellah Tech Pole",
+        "fr": "Alger 1 & Pôle Sidi Abdellah",
+        "ar": "جامعة الجزائر 1 وسيدي عبد الله"
+      },
+      "url": "https://quantaclubdz.com/activities/2024-05-best-university-club-award-national-cere"
+    },
+    {
+      "id": "2024-05-spacecraft-national-aerospace-event-asal",
+      "date": "2024-05-05",
+      "season": "2023-2024",
+      "type": "flagship",
+      "series": null,
+      "title": {
+        "en": "SPACECRAFT National Aerospace Event (ASAL, CRAAG, Algerian Astronaut)",
+        "fr": "Événement SPACECRAFT (ASAL, CRAAG, 11 clubs & associations)",
+        "ar": "التظاهرة الفضائية SPACECRAFT بمشاركة الوكالة الفضائية ASAL وCRAAG"
+      },
+      "place": {
+        "en": "Ziania Faculty of Medicine",
+        "fr": "Faculté de Médecine Ziania",
+        "ar": "كلية الطب الزيانية"
+      },
+      "url": "https://quantaclubdz.com/activities/2024-05-spacecraft-national-aerospace-event-asal"
+    },
+    {
+      "id": "2024-04-the-mini-spell-in-bouz-marvel-edition-wi",
+      "date": "2024-04-28",
+      "season": "2023-2024",
+      "type": "competition",
+      "series": null,
+      "title": {
+        "en": "The Mini Spell in Bouz: Marvel Edition (with Wati Club)",
+        "fr": "Concours d’orthographe Mini Spell : Marvel Edition",
+        "ar": "مسابقة التهجئة بالتعاون مع نادي واتي: نسخة مارفل"
+      },
+      "place": {
+        "en": "Central Library",
+        "fr": "Bibliothèque Centrale",
+        "ar": "المكتبة المركزية"
+      },
+      "url": "https://quantaclubdz.com/activities/2024-04-the-mini-spell-in-bouz-marvel-edition-wi"
+    },
+    {
+      "id": "2024-04-sahra-science-the-mathematical-lens",
+      "date": "2024-04-22",
+      "season": "2023-2024",
+      "type": "talks",
+      "series": "sahra-science",
+      "title": {
+        "en": "Sahra Science: The Mathematical Lens",
+        "fr": "Sahra Science : The Mathematical Lens",
+        "ar": "سهرة علوم — العدسة الرياضية وتطبيقاتها في الحياة اليومية"
+      },
+      "place": {
+        "en": "Faculty of Sciences",
+        "fr": "Faculté des Sciences",
+        "ar": "كلية العلوم"
+      },
+      "url": "https://quantaclubdz.com/activities/2024-04-sahra-science-the-mathematical-lens"
+    },
+    {
+      "id": "2024-04-scientific-typesetting-with-latex-by-ime",
+      "date": "2024-04-20",
+      "season": "2023-2024",
+      "type": "workshop",
+      "series": null,
+      "title": {
+        "en": "Scientific Typesetting with LaTeX (by Imene Bikouche)",
+        "fr": "Atelier rédaction scientifique LaTeX (Imene Bikouche)",
+        "ar": "ورشة كتابة النصوص والأوراق العلمية بنظام LaTeX (إيمان بيكوش)"
+      },
+      "place": {
+        "en": "Faculty of Sciences",
+        "fr": "Faculté des Sciences",
+        "ar": "كلية العلوم"
+      },
+      "url": "https://quantaclubdz.com/activities/2024-04-scientific-typesetting-with-latex-by-ime"
+    },
+    {
+      "id": "2024-04-youm-el-ilm-science-day-commemoration-an",
+      "date": "2024-04-16",
+      "season": "2023-2024",
+      "type": "conference",
+      "series": null,
+      "title": {
+        "en": "Youm El Ilm (Science Day) Commemoration & Anniversary",
+        "fr": "Célébration du 16 Avril — Youm El Ilm",
+        "ar": "نشاط علمي بمناسبة يوم العلم (16 أفريل) وذكرى تأسيس النادي"
+      },
+      "place": {
+        "en": "University of Algiers 1",
+        "fr": "Université d’Alger 1",
+        "ar": "جامعة الجزائر 1"
+      },
+      "url": "https://quantaclubdz.com/activities/2024-04-youm-el-ilm-science-day-commemoration-an"
+    },
+    {
+      "id": "2024-03-1st-annual-inter-club-faculty-community-",
+      "date": "2024-03-28",
+      "season": "2023-2024",
+      "type": "community",
+      "series": "iftar",
+      "title": {
+        "en": "1st Annual Inter-Club & Faculty Community Iftar",
+        "fr": "Iftar communautaire de la Faculté 2024",
+        "ar": "الإفطار الجماعي التضامني بالتعاون مع كلية العلوم والنوادي"
+      },
+      "place": {
+        "en": "Faculty of Sciences",
+        "fr": "Faculté des Sciences",
+        "ar": "كلية العلوم"
+      },
+      "url": "https://quantaclubdz.com/activities/2024-03-1st-annual-inter-club-faculty-community-"
+    },
+    {
+      "id": "2024-03-programming-paradigms-conference-by-prof",
+      "date": "2024-03-17",
+      "season": "2023-2024",
+      "type": "workshop",
+      "series": null,
+      "title": {
+        "en": "Programming Paradigms Conference (by Prof. Toumi Mohamed)",
+        "fr": "Atelier langages de programmation (Prof. Toumi)",
+        "ar": "ورشة لغات البرمجة وتطبيقاتها العلمية (البروفيسور تومي محمد)"
+      },
+      "place": {
+        "en": "Central Library · Algiers 1",
+        "fr": "Bibliothèque Centrale · Alger 1",
+        "ar": "المكتبة المركزية"
+      },
+      "url": "https://quantaclubdz.com/activities/2024-03-programming-paradigms-conference-by-prof"
+    },
+    {
+      "id": "2024-03-inaugural-pi-day-workshops-math-games",
+      "date": "2024-03-14",
+      "season": "2023-2024",
+      "type": "conference",
+      "series": null,
+      "title": {
+        "en": "Inaugural Pi Day (π) Workshops & Math Games",
+        "fr": "Journée de π : ateliers et défis mathématiques",
+        "ar": "فعالية يوم باي (π) ومسابقات الرياضيات التفاعلية"
+      },
+      "place": {
+        "en": "University of Algiers 1",
+        "fr": "Université d’Alger 1",
+        "ar": "جامعة الجزائر 1"
+      },
+      "url": "https://quantaclubdz.com/activities/2024-03-inaugural-pi-day-workshops-math-games"
+    },
+    {
+      "id": "2024-03-scientific-storytelling-voiceover-studio",
+      "date": "2024-03-10",
+      "season": "2023-2024",
+      "type": "workshop",
+      "series": null,
+      "title": {
+        "en": "Scientific Storytelling & Voiceover Studio Workshop",
+        "fr": "Atelier Voix off & prise de parole scientifique",
+        "ar": "ورشة التعليق الصوتي وتقنيات الإلقاء العلمي والإعلامي"
+      },
+      "place": {
+        "en": "Central Library 1st Floor",
+        "fr": "Bibliothèque Centrale",
+        "ar": "المكتبة المركزية (الطابق 1)"
+      },
+      "url": "https://quantaclubdz.com/activities/2024-03-scientific-storytelling-voiceover-studio"
+    },
+    {
+      "id": "2024-03-a-la-bonne-heure-live-tv-interview-on-qu",
+      "date": "2024-03-04",
+      "season": "2023-2024",
+      "type": "community",
+      "series": null,
+      "title": {
+        "en": "\"À la Bonne Heure\" Live TV Interview on Quanta Youth Impact",
+        "fr": "Émission « À la Bonne Heure » sur Canal Algérie",
+        "ar": "استضافة نادي كوانتا في برنامج À la Bonne Heure على قناة الجزائرية"
+      },
+      "place": {
+        "en": "Canal Algérie TV",
+        "fr": "Canal Algérie TV",
+        "ar": "قناة الجزائرية"
+      },
+      "url": "https://quantaclubdz.com/activities/2024-03-a-la-bonne-heure-live-tv-interview-on-qu"
+    },
+    {
+      "id": "2024-02-astro-ai-week-artificial-intelligence-ap",
+      "date": "2024-02-29",
+      "season": "2023-2024",
+      "type": "conference",
+      "series": null,
+      "title": {
+        "en": "ASTRO AI Week: Artificial Intelligence Applications in Astronomy",
+        "fr": "Semaine ASTRO AI : l’IA en astrophysique",
+        "ar": "فعالية ASTRO AI حول تطبيقات الذكاء الاصطناعي في علوم الفضاء"
+      },
+      "place": {
+        "en": "Dar El-Dhaka (29 Feb – 7 Mar)",
+        "fr": "Maison de l’IA (29 fév – 7 mars)",
+        "ar": "دار الذكاء الاصطناعي (29 فيفري – 7 مارس)"
+      },
+      "url": "https://quantaclubdz.com/activities/2024-02-astro-ai-week-artificial-intelligence-ap"
+    },
+    {
+      "id": "2024-02-introduction-to-web-development-html-css",
+      "date": "2024-02-24",
+      "season": "2023-2024",
+      "type": "workshop",
+      "series": null,
+      "title": {
+        "en": "Introduction to Web Development (HTML, CSS, JS by Nabil Lakrib)",
+        "fr": "Atelier Développement Web (Nabil Lakrib)",
+        "ar": "ورشة تطوير الويب HTML/CSS/JS من تقديم نبيل لقريب"
+      },
+      "place": {
+        "en": "Central Library · Algiers 1",
+        "fr": "Bibliothèque Centrale · Alger 1",
+        "ar": "المكتبة المركزية"
+      },
+      "url": "https://quantaclubdz.com/activities/2024-02-introduction-to-web-development-html-css"
+    },
+    {
+      "id": "2024-02-okrs-strategic-planning-key-results-meth",
+      "date": "2024-02-13",
+      "season": "2023-2024",
+      "type": "workshop",
+      "series": null,
+      "title": {
+        "en": "OKRs Strategic Planning & Key Results Methodology Workshop",
+        "fr": "Atelier planification stratégique OKRs",
+        "ar": "ورشة منهجية التخطيط الاستراتيجي بالأهداف والنتائج الرئيسية (OKRs)"
+      },
+      "place": {
+        "en": "Faculty of Sciences",
+        "fr": "Faculté des Sciences",
+        "ar": "كلية العلوم"
+      },
+      "url": "https://quantaclubdz.com/activities/2024-02-okrs-strategic-planning-key-results-meth"
+    },
+    {
+      "id": "2024-02-team-building-field-outing-at-jardin-d-e",
+      "date": "2024-02-02",
+      "season": "2023-2024",
+      "type": "community",
+      "series": null,
+      "title": {
+        "en": "Team Building & Field Outing at Jardin d’Essai",
+        "fr": "Sortie de cohésion au Jardin d’Essai",
+        "ar": "خرجة علمية وترفيهية بحديقة التجارب"
+      },
+      "place": {
+        "en": "Jardin d’Essai du Hamma",
+        "fr": "Jardin d’Essai du Hamma",
+        "ar": "حديقة التجارب بالحامة"
+      },
+      "url": "https://quantaclubdz.com/activities/2024-02-team-building-field-outing-at-jardin-d-e"
+    },
+    {
+      "id": "2024-01-growth-marketing-workshop-for-scientific",
+      "date": "2024-01-27",
+      "season": "2023-2024",
+      "type": "workshop",
+      "series": null,
+      "title": {
+        "en": "Growth Marketing Workshop for Scientific Initiatives",
+        "fr": "Atelier Growth Marketing digital",
+        "ar": "ورشة التسويق الرقمي وتطوير المشاريع العلمية"
+      },
+      "place": {
+        "en": "NeuronCowork · Algiers",
+        "fr": "NeuronCowork · Alger",
+        "ar": "فضاء NeuronCowork"
+      },
+      "url": "https://quantaclubdz.com/activities/2024-01-growth-marketing-workshop-for-scientific"
+    },
+    {
+      "id": "2023-12-space-cinema-scientific-debate-movie-day",
+      "date": "2023-12-28",
+      "season": "2023-2024",
+      "type": "talks",
+      "series": null,
+      "title": {
+        "en": "Space Cinema & Scientific Debate Movie Day",
+        "fr": "Ciné-débat Sciences & Espace",
+        "ar": "يوم الفيلم العلمي ومناقشة أفلام استكشاف الفضاء"
+      },
+      "place": {
+        "en": "Dar El-Dhaka (DAI)",
+        "fr": "Maison de l’IA (DAI)",
+        "ar": "دار الذكاء الاصطناعي"
+      },
+      "url": "https://quantaclubdz.com/activities/2023-12-space-cinema-scientific-debate-movie-day"
+    },
+    {
+      "id": "2023-12-wissam-al-alim-organization-assistance",
+      "date": "2023-12-25",
+      "season": "2023-2024",
+      "type": "flagship",
+      "series": null,
+      "title": {
+        "en": "Wissam Al-Alim Organization Assistance",
+        "fr": "Appui à l’organisation de Wissam Al-Alim",
+        "ar": "المشاركة في تنظيم حفل توزيع وسام العالم الجزائري"
+      },
+      "place": {
+        "en": "Atlas Hall · Bab El Oued",
+        "fr": "Salle Atlas · Bab El Oued",
+        "ar": "قاعة الأطلس · باب الواد"
+      },
+      "url": "https://quantaclubdz.com/activities/2023-12-wissam-al-alim-organization-assistance"
+    },
+    {
+      "id": "2023-12-race-to-space-2-bonjour-d-algerie-tv-bro",
+      "date": "2023-12-14",
+      "season": "2023-2024",
+      "type": "flagship",
+      "series": "race-to-space",
+      "title": {
+        "en": "Race To Space 2 + \"Bonjour d’Algérie\" TV Broadcast (15 Dec)",
+        "fr": "Race To Space 2 + Passage TV Canal Algérie",
+        "ar": "تظاهرة Race to Space 2 واستضافة قناة الجزائرية (Bonjour d’Algérie)"
+      },
+      "place": {
+        "en": "Amphi Ben Baatouch + Canal Algérie",
+        "fr": "Amphi Ben Baatouch + Canal Algérie",
+        "ar": "قاعة بن بعطوش وقناة الجزائرية"
+      },
+      "url": "https://quantaclubdz.com/activities/2023-12-race-to-space-2-bonjour-d-algerie-tv-bro"
+    },
+    {
+      "id": "2023-11-international-day-of-solidarity-with-the",
+      "date": "2023-11-29",
+      "season": "2023-2024",
+      "type": "community",
+      "series": null,
+      "title": {
+        "en": "International Day of Solidarity with the Palestinian People",
+        "fr": "Journée internationale de solidarité avec la Palestine",
+        "ar": "اليوم العالمي للتضامن مع الشعب الفلسطيني بالتنسيق مع نيابة الجامعة"
+      },
+      "place": {
+        "en": "Dar El-Dhaka (DAI)",
+        "fr": "Maison de l’IA (DAI)",
+        "ar": "دار الذكاء الاصطناعي"
+      },
+      "url": "https://quantaclubdz.com/activities/2023-11-international-day-of-solidarity-with-the"
+    },
+    {
+      "id": "2023-11-introduction-to-python-programming-works",
+      "date": "2023-11-25",
+      "season": "2023-2024",
+      "type": "workshop",
+      "series": null,
+      "title": {
+        "en": "Introduction to Python Programming Workshop (by Alaa Eddine Siouane)",
+        "fr": "Atelier Python (Alaa Eddine Siouane)",
+        "ar": "ورشة مقدمة إلى البرمجة بلغة Python (علاء الدين سيوان)"
+      },
+      "place": {
+        "en": "Central Library · Algiers 1",
+        "fr": "Bibliothèque Centrale · Alger 1",
+        "ar": "المكتبة المركزية"
+      },
+      "url": "https://quantaclubdz.com/activities/2023-11-introduction-to-python-programming-works"
+    },
+    {
+      "id": "2023-11-welcome-day-2023-open-campus-exchange",
+      "date": "2023-11-18",
+      "season": "2023-2024",
+      "type": "community",
+      "series": "welcome-day",
+      "title": {
+        "en": "Welcome Day 2023 Open Campus Exchange",
+        "fr": "Welcome Day 2023 à la Maison de l’IA",
+        "ar": "يوم الاستقبال الترحيبي بدار الذكاء الاصطناعي"
+      },
+      "place": {
+        "en": "Dar El-Dhaka (DAI)",
+        "fr": "Maison de l’IA (DAI)",
+        "ar": "دار الذكاء الاصطناعي"
+      },
+      "url": "https://quantaclubdz.com/activities/2023-11-welcome-day-2023-open-campus-exchange"
+    },
+    {
+      "id": "2023-10-space-astronomy-week-at-usthb-physica-cl",
+      "date": "2023-10-25",
+      "season": "2023-2024",
+      "type": "community",
+      "series": null,
+      "title": {
+        "en": "Space & Astronomy Week at USTHB (Physica Club Invitation)",
+        "fr": "Semaine Astronomique à l’USTHB (Physica Club)",
+        "ar": "المشاركة في أسبوع الفضاء الفلكي بجامعة باب الزوار"
+      },
+      "place": {
+        "en": "USTHB · Bab Ezzouar",
+        "fr": "USTHB · Bab Ezzouar",
+        "ar": "جامعة USTHB · باب الزوار"
+      },
+      "url": "https://quantaclubdz.com/activities/2023-10-space-astronomy-week-at-usthb-physica-cl"
+    },
+    {
+      "id": "2023-10-academic-year-opening-presentations-stud",
+      "date": "2023-10-20",
+      "season": "2023-2024",
+      "type": "community",
+      "series": null,
+      "title": {
+        "en": "Academic Year Opening Presentations & Student Reception",
+        "fr": "Journée d’ouverture universitaire & stands",
+        "ar": "عروض افتتاح السنة الجامعية واستقبال الطلبة الجدد"
+      },
+      "place": {
+        "en": "University of Algiers 1",
+        "fr": "Université d’Alger 1",
+        "ar": "جامعة الجزائر 1"
+      },
+      "url": "https://quantaclubdz.com/activities/2023-10-academic-year-opening-presentations-stud"
+    },
+    {
+      "id": "2023-10-pink-october-breast-cancer-awareness-cam",
+      "date": "2023-10-16",
+      "season": "2023-2024",
+      "type": "community",
+      "series": null,
+      "title": {
+        "en": "Pink October Breast Cancer Awareness Campaign (3 days)",
+        "fr": "Campagne Octobre Rose avec la Vice-Rectrice RELEX",
+        "ar": "حملة أكتوبر الوردي للتوعية بالكشف المبكر (16–18 أكتوبر)"
+      },
+      "place": {
+        "en": "University Medical Center · Algiers 1",
+        "fr": "Centre médical universitaire",
+        "ar": "جامعة الجزائر 1 والمركز الطبي"
+      },
+      "url": "https://quantaclubdz.com/activities/2023-10-pink-october-breast-cancer-awareness-cam"
+    },
+    {
+      "id": "2023-08-visiophysics-national-olympiad-algerian-",
+      "date": "2023-08-13",
+      "season": "2023-2024",
+      "type": "competition",
+      "series": null,
+      "title": {
+        "en": "VisioPhysics National Olympiad (Algerian Young Physicists × Physica × Quanta)",
+        "fr": "VisioPhysics : concours et ateliers de physique",
+        "ar": "ورشة ومسابقة VisioPhysics بالشراكة مع نادي فيزيكا"
+      },
+      "place": {
+        "en": "Online (6 days)",
+        "fr": "En ligne (13–18 août)",
+        "ar": "عن بُعد (13–18 أوت)"
+      },
+      "url": "https://quantaclubdz.com/activities/2023-08-visiophysics-national-olympiad-algerian-"
+    }
+  ]
+}

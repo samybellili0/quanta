@@ -2,7 +2,8 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 
 export const LANGS = ['en', 'fr', 'ar'];
 export const LANG_NAMES = { en: 'English', fr: 'Français', ar: 'العربية' };
-export const LANG_SHORT = { en: 'EN', fr: 'FR', ar: 'ع' };
+export const LANG_SHORT = { en: 'EN', fr: 'FR', ar: 'عربي' };
+export const LANG_CODES = { en: 'EN', fr: 'FR', ar: 'AR' };
 const KEY = 'quanta_lang';
 
 const T = {

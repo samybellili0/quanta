@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/generate-seo-ai.mjs",
+    "extract:pdf": "python scripts/extract-magazine-text.py",
     "lint": "eslint .",
     "preview": "vite preview"
   },

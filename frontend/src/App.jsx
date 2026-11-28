@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect } from 'react';
 import { Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import { LangProvider, useLang } from './i18n.jsx';
+import { getRouteMeta, OG_LOCALES, SITE_URL } from './data/seo.js';
 import { Header, Footer } from './components/ui.jsx';
 import { ScrollProgress } from './components/MotionPrimitives.jsx';
 import Home from './pages/Home.jsx';
@@ -21,25 +22,81 @@ function Redirect({ to }) {
   return <Navigate to={to.replace(':id', p.id || '').replace(':slug', p.slug || '')} replace />;
 }
 
+function upsertMeta(attr, key, content) {
+  let el = document.head.querySelector(`meta[${attr}="${key}"]`);
+  if (!el) {
+    el = document.createElement('meta');
+    el.setAttribute(attr, key);
+    document.head.appendChild(el);
+  }
+  el.setAttribute('content', content);
+}
+
+function upsertLink(rel, href, extra = {}) {
+  const selector = extra.hreflang
+    ? `link[rel="${rel}"][hreflang="${extra.hreflang}"]`
+    : `link[rel="${rel}"]`;
+  let el = document.head.querySelector(selector);
+  if (!el) {
+    el = document.createElement('link');
+    el.setAttribute('rel', rel);
+    Object.entries(extra).forEach(([k, v]) => el.setAttribute(k, v));
+    document.head.appendChild(el);
+  }
+  el.setAttribute('href', href);
+}
+
 function Chrome() {
   const { pathname } = useLocation();
-  const { t } = useLang();
+  const { lang } = useLang();
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
 
   useEffect(() => {
-    const seg = pathname.split('/')[1];
-    const name = {
-      activities: t('nav.activities'),
-      lab: t('nav.lab'),
-      qscience: 'Qscience',
-      team: t('nav.team'),
-      join: t('nav.join'),
-    }[seg];
-    document.title = name ? `${name} | Quanta` : 'Quanta Scientific Club | University of Algiers 1';
-  }, [pathname, t]);
+    const meta = getRouteMeta(pathname, lang);
+    document.title = meta.title;
+    upsertMeta('name', 'description', meta.description);
+    upsertLink('canonical', meta.canonical);
+
+    const routePath = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
+    upsertLink('alternate', `${SITE_URL}${routePath}?lang=en`, { hreflang: 'en' });
+    upsertLink('alternate', `${SITE_URL}${routePath}?lang=fr`, { hreflang: 'fr' });
+    upsertLink('alternate', `${SITE_URL}${routePath}?lang=ar`, { hreflang: 'ar' });
+    upsertLink('alternate', meta.canonical, { hreflang: 'x-default' });
+
+    upsertMeta('property', 'og:type', meta.ogType);
+    upsertMeta('property', 'og:url', meta.canonical);
+    upsertMeta('property', 'og:locale', OG_LOCALES[lang] || 'en_US');
+    upsertMeta('property', 'og:title', meta.title);
+    upsertMeta('property', 'og:description', meta.description);
+    upsertMeta('property', 'og:image', meta.ogImage);
+    upsertMeta('property', 'og:image:alt', meta.ogImageAlt);
+
+    upsertMeta('name', 'twitter:title', meta.title);
+    upsertMeta('name', 'twitter:description', meta.description);
+    upsertMeta('name', 'twitter:image', meta.ogImage);
+    upsertMeta('name', 'twitter:image:alt', meta.ogImageAlt);
+
+    document.head.querySelectorAll('meta[data-quanta-scholar="1"]').forEach((n) => n.remove());
+    (meta.scholarMeta || []).forEach(({ name, content }) => {
+      const m = document.createElement('meta');
+      m.setAttribute('name', name);
+      m.setAttribute('content', content);
+      m.setAttribute('data-quanta-scholar', '1');
+      document.head.appendChild(m);
+    });
+
+    let ld = document.getElementById('quanta-ld-json');
+    if (!ld) {
+      ld = document.createElement('script');
+      ld.id = 'quanta-ld-json';
+      ld.type = 'application/ld+json';
+      document.head.appendChild(ld);
+    }
+    ld.textContent = JSON.stringify(meta.jsonLd);
+  }, [pathname, lang]);
 
   return null;
 }

@@ -36,6 +36,7 @@ Old addresses (`/events/:id`, `/projects/:slug`, `/magazine`) redirect to the ne
 - **Partner logo**: drop the file in `public/partners/` and set `logo: '/partners/<file>'` on the partner in `PARTNERS` (`src/data/club.js`). Without a logo, a clean wordmark is shown.
 - **Project**: `src/data/projects.js` (goal, quote, numbers, features, team, stack, gallery with `kind: 'wide' | 'phone'`).
 - **Magazine**: `src/data/magazine.js`.
+- **SEO & AI Indexing (`robots.txt`, `sitemap.xml`, `/llms.txt`, `/llms-full.txt`, PDFs)**: `npm run build` automatically runs `scripts/generate-seo-ai.mjs` to emit `robots.txt`, bilingual/trilingual `sitemap.xml`, `/llms.txt`, `/llms-full.txt`, `/ai-knowledge.json`, and 150 pre-rendered route shells with Schema.org `@graph` JSON-LD and Open Graph tags. When publishing future Qscience issues (`MAGAZINE_PUBLISHED = true` + PDF in `public/downloads/`), run `npm run extract:pdf` before `npm run build` so full PDF text and Google Scholar / `DigitalDocument` metadata are indexed automatically for search engines and AI assistants.
 - **Text of the interface** (three languages): `src/i18n.jsx`.
 
 ## Languages

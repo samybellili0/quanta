@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Check, ChevronDown, Globe, Mail, Menu, Plus, X } from 'lucide-react';
-import { useLang, LANGS, LANG_NAMES, LANG_SHORT } from '../i18n.jsx';
+import { useLang, LANGS, LANG_NAMES, LANG_SHORT, LANG_CODES } from '../i18n.jsx';
 import { CLUB_INFO } from '../data/club.js';
 import { PROJECTS } from '../data/projects.js';
 import { EASE_OUT_EXPO, Magnetic, SPRING_SNAPPY } from './MotionPrimitives.jsx';
@@ -79,12 +79,14 @@ export function StatusPill({ quiet = false }) {
 }
 
 /**
- * Single Compact Language Button + Popover Menu (EN / FR / ع).
+ * Single Tactile Language Capsule + Frosted Popover Menu (EN / FR / العربية).
  */
 export function LangSeg({ placement = 'bottom' }) {
   const { lang, setLang, t } = useLang();
   const [open, setOpen] = useState(false);
   const wrapRef = useRef(null);
+  const triggerRef = useRef(null);
+  const optionRefs = useRef([]);
   const shouldReduce = useReducedMotion();
 
   useEffect(() => {
@@ -95,7 +97,18 @@ export function LangSeg({ placement = 'bottom' }) {
       }
     };
     const onKey = (e) => {
-      if (e.key === 'Escape') setOpen(false);
+      if (e.key === 'Escape') {
+        setOpen(false);
+        triggerRef.current?.focus();
+      } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        const idx = optionRefs.current.findIndex((el) => el === document.activeElement);
+        const step = e.key === 'ArrowDown' ? 1 : -1;
+        const next = idx < 0
+          ? (e.key === 'ArrowDown' ? 0 : LANGS.length - 1)
+          : (idx + step + LANGS.length) % LANGS.length;
+        optionRefs.current[next]?.focus();
+      }
     };
     document.addEventListener('pointerdown', onPointer);
     document.addEventListener('keydown', onKey);
@@ -108,6 +121,7 @@ export function LangSeg({ placement = 'bottom' }) {
   return (
     <div ref={wrapRef} className={`langmenu langmenu--${placement}`}>
       <button
+        ref={triggerRef}
         type="button"
         className={`langbtn ${open ? 'is-open' : ''}`}
         aria-haspopup="listbox"
@@ -115,42 +129,54 @@ export function LangSeg({ placement = 'bottom' }) {
         aria-label={`${t('nav.lang')}: ${LANG_NAMES[lang]}`}
         onClick={() => setOpen((v) => !v)}
       >
-        <Globe size={14} strokeWidth={1.75} aria-hidden="true" />
+        <span className="langbtn__orb" aria-hidden="true">
+          <Globe size={13} strokeWidth={1.85} />
+        </span>
         <span className="langbtn__code" lang={lang}>{LANG_SHORT[lang]}</span>
-        <ChevronDown size={13} strokeWidth={1.8} className="langbtn__chev" aria-hidden="true" />
+        <span className="langbtn__sep" aria-hidden="true" />
+        <ChevronDown size={13} strokeWidth={2} className="langbtn__chev" aria-hidden="true" />
       </button>
 
       <AnimatePresence>
         {open && (
-          <motion.ul
+          <motion.div
+            className="langmenu__list"
             role="listbox"
             aria-label={t('nav.lang')}
-            className="langmenu__list"
-            initial={shouldReduce ? false : { opacity: 0, y: placement === 'top' ? 6 : -6, scale: 0.97 }}
+            initial={shouldReduce ? false : { opacity: 0, y: placement === 'top' ? 8 : -8, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={shouldReduce ? { opacity: 0 } : { opacity: 0, y: placement === 'top' ? 4 : -4, scale: 0.98 }}
-            transition={{ duration: 0.16, ease: EASE_OUT_EXPO }}
+            exit={shouldReduce ? { opacity: 0 } : { opacity: 0, y: placement === 'top' ? 5 : -5, scale: 0.97 }}
+            transition={{ duration: 0.18, ease: EASE_OUT_EXPO }}
           >
-            {LANGS.map((l) => {
-              const on = lang === l;
-              return (
-                <li key={l} role="option" aria-selected={on}>
-                  <button
-                    type="button"
-                    lang={l}
-                    className={`langmenu__item ${on ? 'is-on' : ''}`}
-                    onClick={() => {
-                      setLang(l);
-                      setOpen(false);
-                    }}
-                  >
-                    <span>{LANG_NAMES[l]}</span>
-                    {on && <Check size={14} strokeWidth={2} aria-hidden="true" />}
-                  </button>
-                </li>
-              );
-            })}
-          </motion.ul>
+            <div className="langmenu__head" aria-hidden="true">{t('nav.lang')}</div>
+            <ul className="langmenu__opts">
+              {LANGS.map((l, i) => {
+                const on = lang === l;
+                return (
+                  <li key={l} role="option" aria-selected={on}>
+                    <button
+                      ref={(el) => { optionRefs.current[i] = el; }}
+                      type="button"
+                      lang={l}
+                      className={`langmenu__item ${on ? 'is-on' : ''}`}
+                      onClick={() => {
+                        setLang(l);
+                        setOpen(false);
+                      }}
+                    >
+                      <span className="langmenu__left">
+                        <span className="langmenu__tag" dir="ltr">{LANG_CODES[l]}</span>
+                        <span>{LANG_NAMES[l]}</span>
+                      </span>
+                      <span className={`langmenu__check ${on ? 'is-on' : ''}`} aria-hidden="true">
+                        {on && <Check size={12} strokeWidth={2.4} />}
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </motion.div>
         )}
       </AnimatePresence>
     </div>
