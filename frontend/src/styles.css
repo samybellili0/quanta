@@ -715,6 +715,107 @@ html[dir='rtl'] .hero-cover__dateline {
 .hero-cover__bottom {
   flex: none;
 }
+.hero-cover__mob-sky {
+  display: none;
+}
+@media (max-aspect-ratio: 999/1000) and (min-height: 620px) {
+  .hero-cover__mob-sky {
+    display: block;
+    margin-top: clamp(14px, 2.8vh, 26px);
+    margin-bottom: auto;
+  }
+  .hero-cover__mob-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.9rem;
+    padding: 0.85rem 1rem;
+    border-radius: var(--r-m);
+    background: linear-gradient(135deg, rgba(7, 9, 13, 0.56) 0%, rgba(12, 16, 24, 0.38) 100%);
+    border: 1px solid rgba(242, 240, 235, 0.16);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+  }
+  .hero-cover__mob-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+  }
+  .hero-cover__mob-place {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--cyan-2);
+    letter-spacing: 0.02em;
+  }
+  .hero-cover__mob-place i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 8px var(--cyan);
+    flex: none;
+  }
+  .hero-cover__mob-stat {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.38rem;
+  }
+  .hero-cover__mob-num {
+    font-family: var(--f-display);
+    font-size: clamp(1.45rem, 6vw, 1.85rem);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    color: #F2F0EB;
+    font-variant-numeric: tabular-nums;
+  }
+  .hero-cover__mob-label {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: rgba(242, 240, 235, 0.88);
+    line-height: 1.3;
+  }
+  .hero-cover__mob-coords {
+    font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.02em;
+    color: rgba(242, 240, 235, 0.72);
+  }
+  html[dir='rtl'] .hero-cover__mob-coords {
+    font-family: var(--f-body);
+    letter-spacing: 0;
+    font-size: 10.5px;
+  }
+  .hero-cover__mob-reticle {
+    width: 68px;
+    height: 68px;
+    flex: none;
+  }
+  .hero-cover__mob-reticle svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .hero-cover__mob-orbit {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: hero-reticle-spin 36s linear infinite;
+  }
+}
+@media (max-aspect-ratio: 999/1000) and (max-height: 700px) {
+  .hero-cover__mob-card { padding: 0.68rem 0.85rem; }
+  .hero-cover__mob-reticle { width: 56px; height: 56px; }
+}
+@keyframes hero-reticle-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
 .hero-cover__meta-row {
   display: flex;
   align-items: flex-end;
