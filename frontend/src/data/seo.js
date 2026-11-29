@@ -68,11 +68,11 @@ const OG_ALT = {
 
 const ROOT_META = {
   en: {
-    title: 'Quanta Scientific Club — University of Algiers 1 Science Club',
+    title: 'Quanta Scientific Club — Faculty of Sciences, University of Algiers 1',
     desc: 'Official student science club at the Faculty of Sciences, University of Algiers 1 Benyoucef Benkhedda. Explore 150+ activities, Quanta Lab, and Qscience.',
   },
   fr: {
-    title: 'Club Scientifique Quanta — Faculté des Sciences, Alger 1',
+    title: 'Club Scientifique Quanta — Faculté des Sciences, Université d’Alger 1',
     desc: 'Club scientifique étudiant de la Faculté des Sciences, Université d’Alger 1 Benyoucef Benkhedda : +150 activités STEM, Quanta Lab et Qscience.',
   },
   ar: {
@@ -88,7 +88,7 @@ export function buildOrganizationNode() {
     name: 'Quanta Scientific Club',
     alternateName: [
       'Quanta',
-      'Quanta Multidisciplinaire',
+      'Quanta Club',
       'Quanta Club DZ',
       'Club Scientifique Quanta',
       'نادي كوانتا العلمي',
@@ -141,9 +141,8 @@ export function buildWebsiteNode() {
     '@type': 'WebSite',
     '@id': WEBSITE_ID,
     url: `${SITE_URL}/`,
-    name: 'Quanta Scientific Club — University of Algiers 1',
+    name: 'Quanta Scientific Club',
     alternateName: [
-      'Quanta Scientific Club',
       'Club Scientifique Quanta',
       'نادي كوانتا العلمي',
     ],

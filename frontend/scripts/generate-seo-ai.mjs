@@ -329,7 +329,7 @@ function generateLlmsFullTxt(data) {
     '# Quanta Scientific Club — Trilingual Knowledge Base (EN / FR / AR)',
     '',
     `- **Canonical Website (EN / FR / AR):** ${SITE_URL}/ · ${SITE_URL}/fr · ${SITE_URL}/ar`,
-    '- **Names & Aliases:** Quanta Scientific Club · Club Scientifique Quanta · Quanta Multidisciplinaire · نادي كوانتا العلمي · نادي كوانتا',
+    '- **Names & Aliases:** Quanta Scientific Club · Club Scientifique Quanta · Quanta Club · نادي كوانتا العلمي · نادي كوانتا',
     '- **Founded:** 16 April 2022 (Science Day / يوم العلم، 16 أفريل 2022)',
     '- **University & Faculty (EN):** Faculty of Sciences, University of Algiers 1 Benyoucef Benkhedda (Fac Centrale), 2 Rue Didouche Mourad, Algiers 16000, Algeria',
     '- **Université & Faculté (FR):** Faculté des Sciences, Université d’Alger 1 Benyoucef Benkhedda, 2 rue Didouche Mourad, Alger',
@@ -418,7 +418,7 @@ function generateAiKnowledgeJson(data, todayIso) {
         name: 'Quanta Scientific Club',
         nameFr: 'Club Scientifique Quanta',
         nameAr: 'نادي كوانتا العلمي',
-        aliases: ['Quanta', 'Quanta Multidisciplinaire', 'Quanta Club DZ', 'نادي كوانتا'],
+        aliases: ['Quanta', 'Quanta Club', 'Quanta Club DZ', 'نادي كوانتا'],
         founded: data.club.foundedIso,
         institution: {
           en: 'Faculty of Sciences, University of Algiers 1 Benyoucef Benkhedda',
