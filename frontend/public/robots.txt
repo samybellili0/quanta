@@ -1,10 +1,13 @@
 # Quanta Scientific Club — Search & AI Retrieval Crawler Policy
-# Official host: https://quantaclubdz.com
+# Official canonical host: https://www.quantaclubdz.com
+# University of Algiers 1 Benyoucef Benkhedda — Faculty of Sciences
 # We welcome search engines, academic indexers, and AI search/answer assistants
-# across all public club pages, projects, activities, and published Qscience magazine PDFs.
+# across English, French (/fr), and Arabic (/ar) pages and published Qscience PDFs.
 
 User-agent: Googlebot
 Allow: /
+Allow: /fr
+Allow: /ar
 Allow: /activities
 Allow: /lab
 Allow: /qscience
@@ -21,6 +24,8 @@ Disallow: /downloads/*.exe
 
 User-agent: Googlebot-Image
 Allow: /
+Allow: /fr
+Allow: /ar
 Allow: /activities
 Allow: /lab
 Allow: /qscience
@@ -37,6 +42,8 @@ Disallow: /downloads/*.exe
 
 User-agent: Bingbot
 Allow: /
+Allow: /fr
+Allow: /ar
 Allow: /activities
 Allow: /lab
 Allow: /qscience
@@ -53,6 +60,8 @@ Disallow: /downloads/*.exe
 
 User-agent: DuckDuckBot
 Allow: /
+Allow: /fr
+Allow: /ar
 Allow: /activities
 Allow: /lab
 Allow: /qscience
@@ -69,6 +78,8 @@ Disallow: /downloads/*.exe
 
 User-agent: Applebot
 Allow: /
+Allow: /fr
+Allow: /ar
 Allow: /activities
 Allow: /lab
 Allow: /qscience
@@ -85,6 +96,8 @@ Disallow: /downloads/*.exe
 
 User-agent: YandexBot
 Allow: /
+Allow: /fr
+Allow: /ar
 Allow: /activities
 Allow: /lab
 Allow: /qscience
@@ -101,6 +114,8 @@ Disallow: /downloads/*.exe
 
 User-agent: OAI-SearchBot
 Allow: /
+Allow: /fr
+Allow: /ar
 Allow: /activities
 Allow: /lab
 Allow: /qscience
@@ -117,6 +132,8 @@ Disallow: /downloads/*.exe
 
 User-agent: ChatGPT-User
 Allow: /
+Allow: /fr
+Allow: /ar
 Allow: /activities
 Allow: /lab
 Allow: /qscience
@@ -133,6 +150,8 @@ Disallow: /downloads/*.exe
 
 User-agent: GPTBot
 Allow: /
+Allow: /fr
+Allow: /ar
 Allow: /activities
 Allow: /lab
 Allow: /qscience
@@ -149,6 +168,8 @@ Disallow: /downloads/*.exe
 
 User-agent: Google-Extended
 Allow: /
+Allow: /fr
+Allow: /ar
 Allow: /activities
 Allow: /lab
 Allow: /qscience
@@ -165,6 +186,8 @@ Disallow: /downloads/*.exe
 
 User-agent: GoogleOther
 Allow: /
+Allow: /fr
+Allow: /ar
 Allow: /activities
 Allow: /lab
 Allow: /qscience
@@ -181,6 +204,8 @@ Disallow: /downloads/*.exe
 
 User-agent: ClaudeBot
 Allow: /
+Allow: /fr
+Allow: /ar
 Allow: /activities
 Allow: /lab
 Allow: /qscience
@@ -197,6 +222,8 @@ Disallow: /downloads/*.exe
 
 User-agent: Claude-SearchBot
 Allow: /
+Allow: /fr
+Allow: /ar
 Allow: /activities
 Allow: /lab
 Allow: /qscience
@@ -213,6 +240,8 @@ Disallow: /downloads/*.exe
 
 User-agent: Claude-User
 Allow: /
+Allow: /fr
+Allow: /ar
 Allow: /activities
 Allow: /lab
 Allow: /qscience
@@ -229,6 +258,8 @@ Disallow: /downloads/*.exe
 
 User-agent: PerplexityBot
 Allow: /
+Allow: /fr
+Allow: /ar
 Allow: /activities
 Allow: /lab
 Allow: /qscience
@@ -245,6 +276,8 @@ Disallow: /downloads/*.exe
 
 User-agent: Perplexity-User
 Allow: /
+Allow: /fr
+Allow: /ar
 Allow: /activities
 Allow: /lab
 Allow: /qscience
@@ -261,6 +294,8 @@ Disallow: /downloads/*.exe
 
 User-agent: Applebot-Extended
 Allow: /
+Allow: /fr
+Allow: /ar
 Allow: /activities
 Allow: /lab
 Allow: /qscience
@@ -277,6 +312,8 @@ Disallow: /downloads/*.exe
 
 User-agent: meta-externalagent
 Allow: /
+Allow: /fr
+Allow: /ar
 Allow: /activities
 Allow: /lab
 Allow: /qscience
@@ -293,6 +330,8 @@ Disallow: /downloads/*.exe
 
 User-agent: CCBot
 Allow: /
+Allow: /fr
+Allow: /ar
 Allow: /activities
 Allow: /lab
 Allow: /qscience
@@ -309,6 +348,8 @@ Disallow: /downloads/*.exe
 
 User-agent: MistralAI-User
 Allow: /
+Allow: /fr
+Allow: /ar
 Allow: /activities
 Allow: /lab
 Allow: /qscience
@@ -325,6 +366,8 @@ Disallow: /downloads/*.exe
 
 User-agent: cohere-ai
 Allow: /
+Allow: /fr
+Allow: /ar
 Allow: /activities
 Allow: /lab
 Allow: /qscience
@@ -341,6 +384,8 @@ Disallow: /downloads/*.exe
 
 User-agent: Amazonbot
 Allow: /
+Allow: /fr
+Allow: /ar
 Allow: /activities
 Allow: /lab
 Allow: /qscience
@@ -357,6 +402,8 @@ Disallow: /downloads/*.exe
 
 User-agent: *
 Allow: /
+Allow: /fr
+Allow: /ar
 Allow: /activities
 Allow: /lab
 Allow: /qscience
@@ -371,6 +418,6 @@ Allow: /sitemap.xml
 Disallow: /api/
 Disallow: /downloads/*.exe
 
-Sitemap: https://quantaclubdz.com/sitemap.xml
-# LLMs Index: https://quantaclubdz.com/llms.txt
-# LLMs Full Knowledge Base: https://quantaclubdz.com/llms-full.txt
+Sitemap: https://www.quantaclubdz.com/sitemap.xml
+# LLMs Index: https://www.quantaclubdz.com/llms.txt
+# LLMs Full Knowledge Base: https://www.quantaclubdz.com/llms-full.txt

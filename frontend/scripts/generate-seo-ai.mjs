@@ -3,8 +3,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   buildFullSummaryData,
+  buildHreflangs,
   getRouteMeta,
   OG_LOCALES,
+  parseLocalizedPath,
   SITE_URL,
 } from '../src/data/seo.js';
 
@@ -34,6 +36,20 @@ const writePublicAndDist = (relPath, content) => {
   }
 };
 
+function getCoreRoutes(data) {
+  return [
+    '/',
+    '/activities',
+    '/lab',
+    '/qscience',
+    '/team',
+    '/join',
+    ...data.projects.map((p) => `/lab/${p.slug}`),
+    ...data.activities.map((a) => `/activities/${a.id}`),
+    ...data.executiveBoard.map((m) => `/team/${m.id}`),
+  ];
+}
+
 function generateRobotsTxt() {
   const bots = [
     'Googlebot',
@@ -62,6 +78,8 @@ function generateRobotsTxt() {
 
   const allowBlock = [
     'Allow: /',
+    'Allow: /fr',
+    'Allow: /ar',
     'Allow: /activities',
     'Allow: /lab',
     'Allow: /qscience',
@@ -79,9 +97,10 @@ function generateRobotsTxt() {
 
   const lines = [
     '# Quanta Scientific Club — Search & AI Retrieval Crawler Policy',
-    '# Official host: https://quantaclubdz.com',
+    `# Official canonical host: ${SITE_URL}`,
+    '# University of Algiers 1 Benyoucef Benkhedda — Faculty of Sciences',
     '# We welcome search engines, academic indexers, and AI search/answer assistants',
-    '# across all public club pages, projects, activities, and published Qscience magazine PDFs.',
+    '# across English, French (/fr), and Arabic (/ar) pages and published Qscience PDFs.',
     '',
     ...bots.map((b) => `User-agent: ${b}\n${allowBlock}\n`),
     `User-agent: *\n${allowBlock}`,
@@ -96,52 +115,63 @@ function generateRobotsTxt() {
 
 function generateSitemapXml(data, todayIso) {
   const latestActDate = data.activities[0]?.date || todayIso;
-  const entries = [
-    { path: '/', lastmod: latestActDate, priority: '1.0', changefreq: 'weekly', i18n: true },
-    { path: '/activities', lastmod: latestActDate, priority: '0.9', changefreq: 'weekly', i18n: true },
-    { path: '/lab', lastmod: todayIso, priority: '0.9', changefreq: 'monthly', i18n: true },
-    { path: '/qscience', lastmod: todayIso, priority: '0.85', changefreq: 'weekly', i18n: true },
-    { path: '/team', lastmod: todayIso, priority: '0.8', changefreq: 'monthly', i18n: true },
-    { path: '/join', lastmod: todayIso, priority: '0.85', changefreq: 'monthly', i18n: true },
+  const baseDefs = [
+    { basePath: '/', lastmod: latestActDate, priority: '1.0', changefreq: 'weekly' },
+    { basePath: '/activities', lastmod: latestActDate, priority: '0.9', changefreq: 'weekly' },
+    { basePath: '/lab', lastmod: todayIso, priority: '0.9', changefreq: 'monthly' },
+    { basePath: '/qscience', lastmod: todayIso, priority: '0.85', changefreq: 'weekly' },
+    { basePath: '/team', lastmod: todayIso, priority: '0.8', changefreq: 'monthly' },
+    { basePath: '/join', lastmod: todayIso, priority: '0.85', changefreq: 'monthly' },
     ...data.projects.map((p) => ({
-      path: `/lab/${p.slug}`,
+      basePath: `/lab/${p.slug}`,
       lastmod: `${p.year}-01-01`,
       priority: '0.85',
       changefreq: 'monthly',
-      i18n: true,
     })),
     ...data.activities.map((a) => ({
-      path: `/activities/${a.id}`,
+      basePath: `/activities/${a.id}`,
       lastmod: a.date || latestActDate,
       priority: '0.75',
       changefreq: 'yearly',
-      i18n: true,
     })),
     ...data.executiveBoard.map((m) => ({
-      path: `/team/${m.id}`,
+      basePath: `/team/${m.id}`,
       lastmod: todayIso,
       priority: '0.7',
       changefreq: 'monthly',
-      i18n: true,
     })),
   ];
+
+  const entries = [];
+  for (const def of baseDefs) {
+    const hl = buildHreflangs(def.basePath);
+    for (const [lang, loc] of [['en', hl.en], ['fr', hl.fr], ['ar', hl.ar]]) {
+      entries.push({
+        loc,
+        lastmod: def.lastmod,
+        changefreq: def.changefreq,
+        priority: lang === 'en' ? def.priority : (Number(def.priority) * 0.95).toFixed(2),
+        hreflangs: hl,
+      });
+    }
+  }
 
   if (data.magazinePublished) {
     for (const issue of data.magazineIssues) {
       entries.push({
-        path: `/qscience/${issue.id}.md`,
+        loc: `${SITE_URL}/qscience/${issue.id}.md`,
         lastmod: todayIso,
         priority: '0.8',
         changefreq: 'monthly',
-        i18n: false,
+        hreflangs: null,
       });
       if (issue.pdfUrl) {
         entries.push({
-          path: issue.pdfUrl,
+          loc: `${SITE_URL}${issue.pdfUrl}`,
           lastmod: todayIso,
           priority: '0.85',
           changefreq: 'monthly',
-          i18n: false,
+          hreflangs: null,
         });
       }
     }
@@ -149,19 +179,17 @@ function generateSitemapXml(data, todayIso) {
 
   const urlsXml = entries
     .map((e) => {
-      const loc = `${SITE_URL}${e.path}`;
-      const hreflangs = e.i18n
-        ? ['en', 'fr', 'ar']
-            .map(
-              (l) =>
-                `    <xhtml:link rel="alternate" hreflang="${l}" href="${escXml(`${loc}?lang=${l}`)}" />`,
-            )
-            .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${escXml(loc)}" />`)
-            .join('\n')
+      const hreflangs = e.hreflangs
+        ? [
+            `    <xhtml:link rel="alternate" hreflang="en" href="${escXml(e.hreflangs.en)}" />`,
+            `    <xhtml:link rel="alternate" hreflang="fr" href="${escXml(e.hreflangs.fr)}" />`,
+            `    <xhtml:link rel="alternate" hreflang="ar" href="${escXml(e.hreflangs.ar)}" />`,
+            `    <xhtml:link rel="alternate" hreflang="x-default" href="${escXml(e.hreflangs.xDefault)}" />`,
+          ].join('\n')
         : '';
       return [
         '  <url>',
-        `    <loc>${escXml(loc)}</loc>`,
+        `    <loc>${escXml(e.loc)}</loc>`,
         e.lastmod ? `    <lastmod>${escXml(e.lastmod)}</lastmod>` : '',
         `    <changefreq>${e.changefreq}</changefreq>`,
         `    <priority>${e.priority}</priority>`,
@@ -199,7 +227,7 @@ function generateIssueMarkdown(issue) {
     `- **Arabic Title:** ${issue.theme.ar}`,
     `- **French Title:** ${issue.theme.fr}`,
     `- **Publication Date:** ${issue.date.en} (${issue.date.ar})`,
-    `- **Publisher:** Quanta Scientific Club, Faculty of Sciences, University of Algiers 1`,
+    '- **Publisher:** Quanta Scientific Club, Faculty of Sciences, University of Algiers 1 Benyoucef Benkhedda',
     issue.pdfUrl ? `- **Full PDF:** ${SITE_URL}${issue.pdfUrl}` : '',
     `- **Canonical Web Page:** ${SITE_URL}/qscience`,
     '',
@@ -207,7 +235,9 @@ function generateIssueMarkdown(issue) {
     '',
     issue.about.en,
     '',
-    `> Arabic: ${issue.about.ar}`,
+    `> Français : ${issue.about.fr}`,
+    '',
+    `> العربية: ${issue.about.ar}`,
     '',
     `## Editorial (by ${issue.editorialBy})`,
     '',
@@ -255,30 +285,35 @@ function generateLlmsTxt(data) {
     : `- [Qscience Magazine](${SITE_URL}/qscience): Quanta’s multilingual student science magazine at University of Algiers 1 (Status: Coming soon — curated student research, interdisciplinary dossiers, and Algerian researcher interviews).`;
 
   return [
-    '# Quanta Scientific Club (نادي كوانتا العلمي)',
+    '# Quanta Scientific Club · Club Scientifique Quanta · نادي كوانتا العلمي',
     '',
-    '> Official website of Quanta Scientific Club at the Faculty of Sciences, University of Algiers 1 Benyoucef Benkhedda (founded on Science Day, 16 April 2022). Quanta builds student-led open software tools, hosts 150+ scientific talks, workshops, STEM summer camps, and astronomy events, and publishes Qscience.',
+    '> Official student science club at the Faculty of Sciences, University of Algiers 1 Benyoucef Benkhedda (Faculté des Sciences, Université d’Alger 1 / كلية العلوم، جامعة الجزائر 1 بن يوسف بن خدة), founded on Science Day, 16 April 2022. Quanta builds student-led open software tools, hosts 150+ scientific activities, workshops, STEM summer camps, and astronomy events with CRAAG, and publishes Qscience.',
+    '',
+    '## Multilingual Editions',
+    '',
+    `- [English Edition](${SITE_URL}/): Canonical club portal, lab showcase, and activities archive.`,
+    `- [Édition Française](${SITE_URL}/fr): Portail francophone du Club Scientifique Quanta (Faculté des Sciences, Université d’Alger 1).`,
+    `- [النسخة العربية](${SITE_URL}/ar): البوابة العربية لنادي كوانتا العلمي بكلية العلوم، جامعة الجزائر 1 بن يوسف بن خدة.`,
     '',
     '## Key Pages',
     '',
-    `- [Home](${SITE_URL}/): Overview, Season 05 flagship cover, live activity count, five seasons, Quanta Lab showcase, Qscience magazine, executive board, and partners.`,
-    `- [Activities Archive](${SITE_URL}/activities): Searchable catalogue of ${data.activities.length} scientific activities from 2023 to 2026 across 6 tracks.`,
+    `- [Activities & Unified Search](${SITE_URL}/activities): Searchable trilingual catalogue of ${data.activities.length} scientific activities (2023–2026) plus matching Quanta Lab projects, teams, and departments.`,
     `- [Quanta Lab](${SITE_URL}/lab): Five digital tools engineered by club members for civic relief, campus navigation, ecology, club operations, and motion-controlled STEM.`,
     qscienceLine,
     `- [Executive Board & Departments](${SITE_URL}/team): Leadership roster, 6 operating departments, and 6 specialized science teams.`,
-    `- [Join Quanta](${SITE_URL}/join): Live recruitment status, 3-session induction roadmap, member commitments, and charter.`,
+    `- [Join Quanta](${SITE_URL}/join): Live recruitment status, 4-step onboarding path, commitments, and charter.`,
     '',
     '## Quanta Lab Projects',
     '',
     ...data.projects.map(
-      (p) => `- [${p.name}](${SITE_URL}/lab/${p.slug}): ${p.kicker.en} — ${p.tagline.en}`,
+      (p) => `- [${p.name}](${SITE_URL}/lab/${p.slug}): ${p.kicker.en} / ${p.kicker.fr} / ${p.kicker.ar} — ${p.tagline.en}`,
     ),
     '',
     '## Machine-Readable Endpoints',
     '',
-    `- [Full Knowledge Base (Markdown)](${SITE_URL}/llms-full.txt): Complete plain-text knowledge export of all club seasons, activities, software tools, team, partners, and published magazine articles.`,
+    `- [Full Knowledge Base (EN / FR / AR Markdown)](${SITE_URL}/llms-full.txt): Complete trilingual export of all seasons, activities, software tools, team profiles, partners, and published magazine articles.`,
     `- [Structured Knowledge Graph (JSON)](${SITE_URL}/ai-knowledge.json): Programmatic JSON feed of Quanta entities and catalogues.`,
-    `- [XML Sitemap](${SITE_URL}/sitemap.xml): Canonical bilingual/trilingual sitemap of all public URLs.`,
+    `- [XML Sitemap](${SITE_URL}/sitemap.xml): Canonical trilingual sitemap of all public URLs.`,
     ...(data.magazinePublished
       ? data.magazineIssues.map(
           (i) =>
@@ -291,57 +326,59 @@ function generateLlmsTxt(data) {
 
 function generateLlmsFullTxt(data) {
   const sections = [
-    '# Quanta Scientific Club — Complete Knowledge Base',
+    '# Quanta Scientific Club — Trilingual Knowledge Base (EN / FR / AR)',
     '',
-    `- **Canonical Website:** ${SITE_URL}`,
-    `- **Arabic Name:** نادي كوانتا العلمي`,
-    `- **French Name:** Club Scientifique Quanta`,
-    `- **Founded:** 16 April 2022 (Science Day, Algiers)`,
-    `- **Institution:** Faculty of Sciences, University of Algiers 1 Benyoucef Benkhedda, 2 Rue Didouche Mourad, Algiers, Algeria`,
+    `- **Canonical Website (EN / FR / AR):** ${SITE_URL}/ · ${SITE_URL}/fr · ${SITE_URL}/ar`,
+    '- **Names & Aliases:** Quanta Scientific Club · Club Scientifique Quanta · Quanta Multidisciplinaire · نادي كوانتا العلمي · نادي كوانتا',
+    '- **Founded:** 16 April 2022 (Science Day / يوم العلم، 16 أفريل 2022)',
+    '- **University & Faculty (EN):** Faculty of Sciences, University of Algiers 1 Benyoucef Benkhedda (Fac Centrale), 2 Rue Didouche Mourad, Algiers 16000, Algeria',
+    '- **Université & Faculté (FR):** Faculté des Sciences, Université d’Alger 1 Benyoucef Benkhedda, 2 rue Didouche Mourad, Alger',
+    '- **الجامعة والكلية (AR):** كلية العلوم، جامعة الجزائر 1 بن يوسف بن خدة (الكلية المركزية)، 2 شارع ديدوش مراد، الجزائر',
+    '- **Topics & Discovery:** Algerian university student scientific clubs (النوادي العلمية في جامعة الجزائر 1 · clubs scientifiques Alger), Astronomy & Astrophysics (CRAAG), AI & Computer Science, Cybersecurity CTF, Mathematics, Biology, Chemistry, Health Sciences, Civic Software, Scientific Journalism.',
     `- **Email:** ${data.club.email}`,
-    `- **Languages:** English (EN), French (FR), Arabic (AR RTL)`,
     `- **Social Links:** ${data.club.socials.map((s) => `${s.label} (${s.url})`).join(' | ')}`,
     '',
     '## Key Numbers',
     '',
-    ...data.stats.map((s) => `- **${s.prefix}${s.value}** ${s.label.en}`),
+    ...data.stats.map((s) => `- **${s.prefix}${s.value}** ${s.label.en} / ${s.label.fr} / ${s.label.ar}`),
     '',
     '## Five Academic Seasons (2022–2027)',
     '',
     ...data.seasons.map(
-      (s) => `- **${s.id} — ${s.name.en}** (${s.countLabel.en}): ${s.text.en}`,
+      (s) => `- **${s.id} — ${s.name.en} / ${s.name.fr} / ${s.name.ar}** (${s.countLabel.en}): ${s.text.en}`,
     ),
     '',
     '## Six Operating Departments',
     '',
     ...data.departments.map(
-      (d) => `- **${d.code} · ${d.title.en}** (Lead: ${d.lead}): ${d.role.en}`,
+      (d) => `- **${d.code} · ${d.title.en} / ${d.title.fr} / ${d.title.ar}** (Lead: ${d.lead}): ${d.role.en}`,
     ),
     '',
     '## Six Scientific Divisions',
     '',
-    ...data.scientificTeams.map((t) => `- ${t.en} (${t.fr} / ${t.ar})`),
+    ...data.scientificTeams.map((t) => `- ${t.en} / ${t.fr} / ${t.ar}`),
     '',
     '## Executive Board',
     '',
     ...data.executiveBoard.map(
       (m) =>
-        `- **${m.name}** — ${m.role.en} (${m.department.en}, ${m.field}) · Profile: ${SITE_URL}/team/${m.id}`,
+        `- **${m.name}** — ${m.role.en} / ${m.role.fr} / ${m.role.ar} (${m.department.en}, ${m.field}) · ${SITE_URL}/team/${m.id}`,
     ),
     '',
     '## Quanta Lab Software Projects',
     '',
     ...data.projects.flatMap((p) => [
-      `### ${p.name} (${p.year}) — ${SITE_URL}/lab/${p.slug}`,
-      `- **Category:** ${p.kicker.en}`,
+      `### ${p.name} (${p.nameAr}, ${p.year}) — ${SITE_URL}/lab/${p.slug}`,
+      `- **Category (EN/FR/AR):** ${p.kicker.en} / ${p.kicker.fr} / ${p.kicker.ar}`,
       `- **Status:** ${p.status.en}`,
       p.liveUrl ? `- **Live URL:** ${p.liveUrl}` : '',
       p.download ? `- **Windows Release:** v${p.download.version} (${p.download.platform}, ${p.download.size})` : '',
       p.playUrl ? `- **Browser Play Path:** ${SITE_URL}${p.playUrl}` : '',
-      `- **Summary:** ${p.tagline.en}`,
-      `- **Mission & Story:** ${p.goal.en}`,
+      `- **Summary (EN):** ${p.tagline.en}`,
+      `- **Résumé (FR):** ${p.tagline.fr}`,
+      `- **الملخص (AR):** ${p.tagline.ar}`,
+      `- **Story:** ${p.goal.en}`,
       `- **Key Metrics:** ${p.numbers.map((n) => `${n.value} ${n.label.en}`).join(' · ')}`,
-      `- **Core Capabilities:** ${p.features.map((f) => `${f.title.en}: ${f.text.en}`).join(' | ')}`,
       `- **Tech Stack:** ${(p.stack || []).join(', ')}`,
       '',
     ]),
@@ -349,11 +386,11 @@ function generateLlmsFullTxt(data) {
     '',
     data.magazinePublished
       ? data.magazineIssues.map((i) => generateIssueMarkdown(i)).join('\n')
-      : 'Status: Coming soon at https://quantaclubdz.com/qscience. Student-authored interdisciplinary magazine spanning physics, mathematics, chemistry, biology, computer science, architecture, and interviews with Algerian researchers at University of Algiers 1 and CRAAG.',
+      : `Status: Coming soon at ${SITE_URL}/qscience. Student-authored interdisciplinary magazine spanning physics, mathematics, chemistry, biology, computer science, architecture, and interviews with Algerian researchers at University of Algiers 1 and CRAAG.`,
     '',
     '## Commitments & Onboarding Charter',
     '',
-    ...data.commitments.map((c) => `- **${c.en[0]}:** ${c.en[1]}`),
+    ...data.commitments.map((c) => `- **${c.en[0]}** (${c.fr[0]} / ${c.ar[0]}): ${c.en[1]}`),
     '',
     '## Institutional Partners, Companies & Student Clubs',
     '',
@@ -364,7 +401,7 @@ function generateLlmsFullTxt(data) {
     ...data.activities.map((a) => {
       const sum = a.summary?.en ? `: ${a.summary.en}` : '';
       const hl = a.highlights?.length ? ` Highlights: ${a.highlights.map((h) => h.en).join('; ')}.` : '';
-      return `- **${a.date}** [${a.type}${a.season ? ` · ${a.season}` : ''}] **${a.title.en}** — *${a.place.en}*${sum}${hl} (${SITE_URL}/activities/${a.id})`;
+      return `- **${a.date}** [${a.type}${a.season ? ` · ${a.season}` : ''}] **${a.title.en}** | ${a.title.fr} | ${a.title.ar} — *${a.place.en}*${sum}${hl} (${SITE_URL}/activities/${a.id})`;
     }),
     '',
   ];
@@ -376,12 +413,19 @@ function generateAiKnowledgeJson(data, todayIso) {
     {
       generatedAt: todayIso,
       siteUrl: SITE_URL,
+      editions: { en: `${SITE_URL}/`, fr: `${SITE_URL}/fr`, ar: `${SITE_URL}/ar` },
       organization: {
         name: 'Quanta Scientific Club',
+        nameFr: 'Club Scientifique Quanta',
         nameAr: 'نادي كوانتا العلمي',
+        aliases: ['Quanta', 'Quanta Multidisciplinaire', 'Quanta Club DZ', 'نادي كوانتا'],
         founded: data.club.foundedIso,
-        institution: 'Faculty of Sciences, University of Algiers 1 Benyoucef Benkhedda',
-        address: '2 Rue Didouche Mourad, Algiers, Algeria',
+        institution: {
+          en: 'Faculty of Sciences, University of Algiers 1 Benyoucef Benkhedda',
+          fr: 'Faculté des Sciences, Université d’Alger 1 Benyoucef Benkhedda',
+          ar: 'كلية العلوم، جامعة الجزائر 1 بن يوسف بن خدة',
+        },
+        address: '2 Rue Didouche Mourad, Fac Centrale, Algiers 16000, Algeria',
         email: data.club.email,
         socials: data.club.socials,
       },
@@ -449,94 +493,141 @@ function generateAiKnowledgeJson(data, todayIso) {
   );
 }
 
-function buildStaticRootHtml(routePath, data) {
-  const nav = [
-    ['/', 'Home'],
-    ['/activities', 'Activities'],
-    ['/lab', 'Quanta Lab'],
-    ['/qscience', 'Qscience'],
-    ['/team', 'Executive Board'],
-    ['/join', 'Join Quanta'],
-  ]
-    .map(([href, label]) => `<a href="${href}">${escHtml(label)}</a>`)
+const NAV_LABELS = {
+  en: ['Home', 'Activities', 'Quanta Lab', 'Qscience', 'Executive Board', 'Join Quanta'],
+  fr: ['Accueil', 'Activités', 'Quanta Lab', 'Qscience', 'Équipe', 'Rejoindre'],
+  ar: ['الرئيسية', 'النشاطات', 'مختبر كوانتا', 'Qscience', 'الفريق', 'انضم إلى كوانتا'],
+};
+
+function buildStaticRootHtml(routePath, data, lang = 'en') {
+  const prefix = lang === 'en' ? '' : `/${lang}`;
+  const { basePath } = parseLocalizedPath(routePath);
+  const labels = NAV_LABELS[lang] || NAV_LABELS.en;
+  const links = ['/', '/activities', '/lab', '/qscience', '/team', '/join'];
+  const nav = links
+    .map((bp, idx) => {
+      const href = prefix ? (bp === '/' ? prefix : `${prefix}${bp}`) : bp;
+      return `<a href="${href}">${escHtml(labels[idx])}</a>`;
+    })
     .join(' · ');
 
+  const langNav = [
+    ['en', 'English', basePath],
+    ['fr', 'Français', basePath === '/' ? '/fr' : `/fr${basePath}`],
+    ['ar', 'العربية', basePath === '/' ? '/ar' : `/ar${basePath}`],
+  ]
+    .map(([l, label, href]) => `<a href="${href}" lang="${l}">${escHtml(label)}</a>`)
+    .join(' · ');
+
+  const pickL = (v) => (typeof v === 'string' ? v : v?.[lang] || v?.en || '');
   let body = '';
-  if (routePath === '/') {
+
+  if (basePath === '/') {
+    if (lang === 'ar') {
+      body = `
+        <h1>نادي كوانتا العلمي — كلية العلوم، جامعة الجزائر 1 بن يوسف بن خدة</h1>
+        <p>النادي العلمي الطلابي الرائد بكلية العلوم، جامعة الجزائر 1 (الكلية المركزية، تأسس يوم العلم 16 أفريل 2022). يجمع أكثر من 201 طالباً وطالبة عبر ست فرق علمية وستة أقسام، مع أكثر من 150 نشاطاً علمياً، ومختبر كوانتا للبرمجيات، ومجلة Qscience.</p>
+        <section><h2>مختبر كوانتا — مشاريع طلابية مفتوحة</h2><ul>${data.projects
+          .map((p) => `<li><a href="${prefix}/lab/${escHtml(p.slug)}"><strong>${escHtml(p.name)}</strong></a> — ${escHtml(pickL(p.tagline))}</li>`)
+          .join('')}</ul></section>
+        <section><h2>أحدث النشاطات العلمية بجامعة الجزائر 1</h2><ul>${data.activities
+          .slice(0, 12)
+          .map((a) => `<li><a href="${prefix}/activities/${escHtml(a.id)}">${escHtml(a.date)} · ${escHtml(pickL(a.title))}</a></li>`)
+          .join('')}</ul></section>`;
+    } else if (lang === 'fr') {
+      body = `
+        <h1>Club Scientifique Quanta — Faculté des Sciences, Université d’Alger 1</h1>
+        <p>Club scientifique étudiant de la Faculté des Sciences, Université d’Alger 1 Benyoucef Benkhedda (Fac Centrale, fondé le 16 avril 2022). +201 membres actifs, 6 départements, 6 équipes STEM, +150 activités scientifiques, Quanta Lab et le magazine Qscience.</p>
+        <section><h2>Quanta Lab — Projets numériques étudiants</h2><ul>${data.projects
+          .map((p) => `<li><a href="${prefix}/lab/${escHtml(p.slug)}"><strong>${escHtml(p.name)}</strong></a> — ${escHtml(pickL(p.tagline))}</li>`)
+          .join('')}</ul></section>
+        <section><h2>Dernières activités scientifiques</h2><ul>${data.activities
+          .slice(0, 12)
+          .map((a) => `<li><a href="${prefix}/activities/${escHtml(a.id)}">${escHtml(a.date)} · ${escHtml(pickL(a.title))}</a></li>`)
+          .join('')}</ul></section>`;
+    } else {
+      body = `
+        <h1>Quanta Scientific Club — Faculty of Sciences, University of Algiers 1</h1>
+        <p>Student science club of the Faculty of Sciences, University of Algiers 1 Benyoucef Benkhedda (Fac Centrale, founded 16 April 2022). +201 members across six operating departments and six STEM divisions, 150+ activities, Quanta Lab software tools, and Qscience magazine.</p>
+        <section><h2>Quanta Lab Projects</h2><ul>${data.projects
+          .map((p) => `<li><a href="/lab/${escHtml(p.slug)}"><strong>${escHtml(p.name)}</strong></a> — ${escHtml(p.tagline.en)}</li>`)
+          .join('')}</ul></section>
+        <section><h2>Latest Activities at University of Algiers 1</h2><ul>${data.activities
+          .slice(0, 12)
+          .map((a) => `<li><a href="/activities/${escHtml(a.id)}">${escHtml(a.date)} · ${escHtml(a.title.en)}</a></li>`)
+          .join('')}</ul></section>`;
+    }
+  } else if (basePath === '/activities') {
     body = `
-      <h1>Quanta Scientific Club — Season 05 (2026–2027)</h1>
-      <p>Student science club of the Faculty of Sciences, University of Algiers 1 Benyoucef Benkhedda (founded 16 April 2022). +201 members, 150+ activities, 2,500+ annual participants, six operating departments, and six scientific divisions.</p>
-      <section><h2>Quanta Lab Projects</h2><ul>${data.projects
-        .map((p) => `<li><a href="/lab/${escHtml(p.slug)}"><strong>${escHtml(p.name)}</strong></a> — ${escHtml(p.tagline.en)}</li>`)
-        .join('')}</ul></section>
-      <section><h2>Latest Activities</h2><ul>${data.activities
-        .slice(0, 12)
-        .map((a) => `<li><a href="/activities/${escHtml(a.id)}">${escHtml(a.date)} · ${escHtml(a.title.en)}</a></li>`)
-        .join('')}</ul></section>`;
-  } else if (routePath === '/activities') {
-    body = `
-      <h1>Quanta Scientific Activities Archive (2023–2026)</h1>
-      <p>${data.activities.length} talks, workshops, STEM summer camps, astronomy sessions, and cybersecurity events at University of Algiers 1.</p>
+      <h1>${escHtml(lang === 'ar' ? 'أرشيف النشاطات العلمية (2023–2026)' : lang === 'fr' ? 'Archives des activités scientifiques (2023–2026)' : 'Quanta Scientific Activities Archive (2023–2026)')}</h1>
+      <p>${data.activities.length} STEM events, talks, workshops, camps, and competitions at Faculty of Sciences, University of Algiers 1.</p>
       <ul>${data.activities
         .map(
           (a) =>
-            `<li><a href="/activities/${escHtml(a.id)}">${escHtml(a.date)} — ${escHtml(a.title.en)}</a> (${escHtml(a.place.en)}): ${escHtml(a.summary?.en || '')}</li>`,
+            `<li><a href="${prefix}/activities/${escHtml(a.id)}">${escHtml(a.date)} — ${escHtml(pickL(a.title))}</a> (${escHtml(pickL(a.place))}): ${escHtml(pickL(a.summary))}</li>`,
         )
         .join('')}</ul>`;
-  } else if (routePath.startsWith('/activities/')) {
-    const a = data.activities.find((x) => `/activities/${x.id}` === routePath);
+  } else if (basePath.startsWith('/activities/')) {
+    const a = data.activities.find((x) => `/activities/${x.id}` === basePath);
     body = a
-      ? `<h1>${escHtml(a.title.en)}</h1><p>${escHtml(a.date)} · ${escHtml(a.place.en)}</p><p>${escHtml(a.summary?.en || '')}</p><p dir="rtl" lang="ar">${escHtml(a.title.ar)} — ${escHtml(a.summary?.ar || '')}</p>`
+      ? `<h1>${escHtml(pickL(a.title))}</h1><p>${escHtml(a.date)} · ${escHtml(pickL(a.place))}</p><p>${escHtml(pickL(a.summary))}</p>`
       : '<h1>Activity</h1>';
-  } else if (routePath === '/lab') {
+  } else if (basePath === '/lab') {
     body = `
-      <h1>Quanta Lab — Open Student Software</h1>
+      <h1>${escHtml(lang === 'ar' ? 'مختبر كوانتا — برمجيات وأدوات طلابية' : lang === 'fr' ? 'Quanta Lab — Logiciels étudiants' : 'Quanta Lab — Open Student Software')}</h1>
       <ul>${data.projects
-        .map((p) => `<li><a href="/lab/${escHtml(p.slug)}"><strong>${escHtml(p.name)}</strong></a> (${escHtml(p.year)}): ${escHtml(p.tagline.en)}</li>`)
+        .map((p) => `<li><a href="${prefix}/lab/${escHtml(p.slug)}"><strong>${escHtml(p.name)}</strong></a> (${escHtml(p.year)}): ${escHtml(pickL(p.tagline))}</li>`)
         .join('')}</ul>`;
-  } else if (routePath.startsWith('/lab/')) {
-    const p = data.projects.find((x) => `/lab/${x.slug}` === routePath);
+  } else if (basePath.startsWith('/lab/')) {
+    const p = data.projects.find((x) => `/lab/${x.slug}` === basePath);
     body = p
-      ? `<h1>${escHtml(p.name)} — ${escHtml(p.kicker.en)}</h1><p>${escHtml(p.tagline.en)}</p><p>${escHtml(p.goal.en)}</p><ul>${p.features
-          .map((f) => `<li><strong>${escHtml(f.title.en)}:</strong> ${escHtml(f.text.en)}</li>`)
+      ? `<h1>${escHtml(p.name)} — ${escHtml(pickL(p.kicker))}</h1><p>${escHtml(pickL(p.tagline))}</p><p>${escHtml(pickL(p.goal))}</p><ul>${p.features
+          .map((f) => `<li><strong>${escHtml(pickL(f.title))}:</strong> ${escHtml(pickL(f.text))}</li>`)
           .join('')}</ul>`
       : '<h1>Quanta Lab Project</h1>';
-  } else if (routePath === '/qscience') {
+  } else if (basePath === '/qscience') {
     if (!data.magazinePublished) {
-      body = `<h1>Qscience — Student Science Magazine</h1><p>Coming soon at the Faculty of Sciences, University of Algiers 1. Written by students and reviewed with Algerian researchers.</p>`;
+      body = `<h1>Qscience — ${escHtml(lang === 'ar' ? 'مجلة علمية طلابية (قريباً)' : lang === 'fr' ? 'Magazine scientifique étudiant (bientôt)' : 'Student Science Magazine (Coming Soon)')}</h1><p>${escHtml(lang === 'ar' ? 'مجلة Qscience الطلابية بكلية العلوم، جامعة الجزائر 1 بن يوسف بن خدة — قيد التحضير النهائي.' : lang === 'fr' ? 'Qscience, magazine scientifique étudiant de la Faculté des Sciences, Université d’Alger 1 — bientôt disponible.' : 'Qscience, Quanta’s multilingual student science magazine at Faculty of Sciences, University of Algiers 1 — coming soon.')}</p>`;
     } else {
       const i = data.magazineIssues[0];
-      body = `<h1>Qscience Issue ${escHtml(i.number)} — ${escHtml(i.theme.en)}</h1><p>${escHtml(i.headline.en)}</p><p>${escHtml(i.about.en)}</p><p><a href="${escHtml(i.pdfUrl)}">Download PDF</a> · <a href="/qscience/${escHtml(i.id)}.md">Read Full Index (Markdown)</a></p><ul>${i.articles
-        .map((a) => `<li>p. ${escHtml(a.page)} — ${escHtml(a.title.en)} (${escHtml(a.author)})</li>`)
+      body = `<h1>Qscience ${escHtml(i.number)} — ${escHtml(pickL(i.theme))}</h1><p>${escHtml(pickL(i.headline))}</p><p>${escHtml(pickL(i.about))}</p><p><a href="${escHtml(i.pdfUrl)}">PDF</a> · <a href="/qscience/${escHtml(i.id)}.md">Markdown Index</a></p><ul>${i.articles
+        .map((a) => `<li>p. ${escHtml(a.page)} — ${escHtml(pickL(a.title))} (${escHtml(a.author)})</li>`)
         .join('')}</ul>`;
     }
-  } else if (routePath === '/team') {
+  } else if (basePath === '/team') {
     body = `
-      <h1>Quanta Executive Board, Departments & Scientific Teams</h1>
+      <h1>${escHtml(lang === 'ar' ? 'المكتب التنفيذي والأقسام والفرق العلمية — نادي كوانتا' : lang === 'fr' ? 'Bureau exécutif, départements et équipes STEM — Quanta Alger 1' : 'Quanta Executive Board, Departments & Science Teams')}</h1>
       <ul>${data.executiveBoard
-        .map((m) => `<li><a href="/team/${escHtml(m.id)}"><strong>${escHtml(m.name)}</strong></a> — ${escHtml(m.role.en)} (${escHtml(m.field)})</li>`)
+        .map((m) => `<li><a href="${prefix}/team/${escHtml(m.id)}"><strong>${escHtml(m.name)}</strong></a> — ${escHtml(pickL(m.role))} (${escHtml(m.field)})</li>`)
         .join('')}</ul>
       <ul>${data.departments
-        .map((d) => `<li><strong>${escHtml(d.code)} ${escHtml(d.title.en)}</strong> — ${escHtml(d.lead)}: ${escHtml(d.role.en)}</li>`)
+        .map((d) => `<li><strong>${escHtml(d.code)} ${escHtml(pickL(d.title))}</strong> — ${escHtml(d.lead)}: ${escHtml(pickL(d.role))}</li>`)
         .join('')}</ul>`;
-  } else if (routePath.startsWith('/team/')) {
-    const m = data.executiveBoard.find((x) => `/team/${x.id}` === routePath);
+  } else if (basePath.startsWith('/team/')) {
+    const m = data.executiveBoard.find((x) => `/team/${x.id}` === basePath);
     body = m
-      ? `<h1>${escHtml(m.name)}</h1><p>${escHtml(m.role.en)} · ${escHtml(m.department.en)} · ${escHtml(m.field)}</p>`
+      ? `<h1>${escHtml(m.name)}</h1><p>${escHtml(pickL(m.role))} · ${escHtml(pickL(m.department))} · ${escHtml(m.field)}</p>`
       : '<h1>Team Member</h1>';
-  } else if (routePath === '/join') {
+  } else if (basePath === '/join') {
     body = `
-      <h1>Join Quanta Scientific Club</h1>
-      <p>Open to students at the Faculty of Sciences, University of Algiers 1 across six departments and six scientific teams. Contact: ${escHtml(data.club.email)}</p>`;
+      <h1>${escHtml(lang === 'ar' ? 'انضم إلى نادي كوانتا العلمي — جامعة الجزائر 1' : lang === 'fr' ? 'Rejoindre le Club Scientifique Quanta — Université d’Alger 1' : 'Join Quanta Scientific Club — University of Algiers 1')}</h1>
+      <p>${escHtml(lang === 'ar' ? 'مفتوح لطلبة كلية العلوم بجامعة الجزائر 1 بن يوسف بن خدة عبر ستة أقسام وست فرق علمية.' : lang === 'fr' ? 'Ouvert aux étudiants de la Faculté des Sciences, Université d’Alger 1 à travers 6 départements et 6 équipes scientifiques.' : 'Open to students at the Faculty of Sciences, University of Algiers 1 Benyoucef Benkhedda across six departments and six scientific divisions.')} (${escHtml(data.club.email)})</p>`;
   }
 
-  return `<div class="seo-boot"><header><nav aria-label="Main">${nav}</nav></header><main>${body}</main><footer><p>© 2022–2026 Quanta Scientific Club · Faculty of Sciences, University of Algiers 1 · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">sitemap.xml</a></p></footer></div>`;
+  return `<div class="seo-boot"><header><nav aria-label="Main">${nav}</nav><nav aria-label="Languages">${langNav}</nav></header><main>${body}</main><footer><p>© 2022–2026 Quanta Scientific Club · Club Scientifique Quanta · نادي كوانتا العلمي · Faculty of Sciences, University of Algiers 1 Benyoucef Benkhedda (كلية العلوم، جامعة الجزائر 1) · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">sitemap.xml</a></p></footer></div>`;
 }
 
 function renderHtmlForRoute(templateHtml, routePath, data) {
-  const meta = getRouteMeta(routePath, 'en');
+  const { pathLang } = parseLocalizedPath(routePath);
+  const lang = pathLang || 'en';
+  const dir = lang === 'ar' ? 'rtl' : 'ltr';
+  const meta = getRouteMeta(routePath, lang);
   let html = templateHtml;
 
+  html = html.replace(
+    /<html\s+lang="[^"]*"\s+dir="[^"]*">/,
+    () => `<html lang="${lang}" dir="${dir}">`,
+  );
   html = html.replace(/<title>[\s\S]*?<\/title>/, () => `<title>${escHtml(meta.title)}</title>`);
   html = html.replace(
     /<meta\s+name="description"\s+content="[^"]*"\s*\/>/,
@@ -547,21 +638,27 @@ function renderHtmlForRoute(templateHtml, routePath, data) {
     () => `<link rel="canonical" href="${escHtml(meta.canonical)}" />`,
   );
 
-  for (const l of ['en', 'fr', 'ar']) {
-    html = html.replace(
-      new RegExp(`<link\\s+rel="alternate"\\s+hreflang="${l}"\\s+href="[^"]*"\\s*\\/>`),
-      () => `<link rel="alternate" hreflang="${l}" href="${escHtml(`${meta.canonical}?lang=${l}`)}" />`,
-    );
-  }
+  html = html.replace(
+    /<link\s+rel="alternate"\s+hreflang="en"\s+href="[^"]*"\s*\/>/,
+    () => `<link rel="alternate" hreflang="en" href="${escHtml(meta.hreflangs.en)}" />`,
+  );
+  html = html.replace(
+    /<link\s+rel="alternate"\s+hreflang="fr"\s+href="[^"]*"\s*\/>/,
+    () => `<link rel="alternate" hreflang="fr" href="${escHtml(meta.hreflangs.fr)}" />`,
+  );
+  html = html.replace(
+    /<link\s+rel="alternate"\s+hreflang="ar"\s+href="[^"]*"\s*\/>/,
+    () => `<link rel="alternate" hreflang="ar" href="${escHtml(meta.hreflangs.ar)}" />`,
+  );
   html = html.replace(
     /<link\s+rel="alternate"\s+hreflang="x-default"\s+href="[^"]*"\s*\/>/,
-    () => `<link rel="alternate" hreflang="x-default" href="${escHtml(meta.canonical)}" />`,
+    () => `<link rel="alternate" hreflang="x-default" href="${escHtml(meta.hreflangs.xDefault)}" />`,
   );
 
   const metaSwaps = [
     ['property', 'og:type', meta.ogType],
     ['property', 'og:url', meta.canonical],
-    ['property', 'og:locale', OG_LOCALES.en],
+    ['property', 'og:locale', OG_LOCALES[lang] || 'en_US'],
     ['property', 'og:title', meta.title],
     ['property', 'og:description', meta.description],
     ['property', 'og:image', meta.ogImage],
@@ -596,7 +693,7 @@ function renderHtmlForRoute(templateHtml, routePath, data) {
 
   html = html.replace(
     '<div id="root"></div>',
-    () => `<div id="root">${buildStaticRootHtml(routePath, data)}</div>`,
+    () => `<div id="root">${buildStaticRootHtml(routePath, data, lang)}</div>`,
   );
   return html;
 }
@@ -620,19 +717,14 @@ function main() {
   const distIndexPath = path.join(DIST_DIR, 'index.html');
   if (fs.existsSync(distIndexPath)) {
     const templateHtml = fs.readFileSync(distIndexPath, 'utf8');
-    const routes = [
-      '/',
-      '/activities',
-      '/lab',
-      '/qscience',
-      '/team',
-      '/join',
-      ...data.projects.map((p) => `/lab/${p.slug}`),
-      ...data.activities.map((a) => `/activities/${a.id}`),
-      ...data.executiveBoard.map((m) => `/team/${m.id}`),
+    const core = getCoreRoutes(data);
+    const allRoutes = [
+      ...core,
+      ...core.map((bp) => (bp === '/' ? '/fr' : `/fr${bp}`)),
+      ...core.map((bp) => (bp === '/' ? '/ar' : `/ar${bp}`)),
     ];
 
-    for (const rt of routes) {
+    for (const rt of allRoutes) {
       const html = renderHtmlForRoute(templateHtml, rt, data);
       const outPath =
         rt === '/'
@@ -642,7 +734,7 @@ function main() {
       fs.writeFileSync(outPath, html, 'utf8');
     }
     console.log(
-      `Generated SEO + AI assets & pre-rendered ${routes.length} routes in dist/ (magazinePublished=${data.magazinePublished}).`,
+      `Generated trilingual SEO + AI assets & pre-rendered ${allRoutes.length} routes in dist/ (EN/FR/AR, magazinePublished=${data.magazinePublished}).`,
     );
   } else {
     console.log('Generated public SEO + AI assets (dist/index.html not built yet).');

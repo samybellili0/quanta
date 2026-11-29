@@ -12,7 +12,7 @@ import { PROJECTS } from './projects.js';
 import { ACTIVITIES } from './activities.js';
 import { MAGAZINE_ISSUES, MAGAZINE_PUBLISHED } from './magazine.js';
 
-export const SITE_URL = 'https://quantaclubdz.com';
+export const SITE_URL = 'https://www.quantaclubdz.com';
 export const OG_IMAGE = `${SITE_URL}/og.jpg`;
 export const ORG_ID = `${SITE_URL}/#organization`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
@@ -29,17 +29,36 @@ const pickVal = (v, lang = 'en') => {
   return v[lang] || v.en || v.fr || v.ar || '';
 };
 
-const clipDesc = (text, max = 160) => {
+const clipDesc = (text, max = 158) => {
   const clean = String(text || '').replace(/\s+/g, ' ').trim();
   if (clean.length <= max) return clean;
-  return `${clean.slice(0, max - 1).trimEnd()}…`;
+  const sliced = clean.slice(0, max - 1);
+  const wordSafe = sliced.replace(/\s+\S*$/, '').trimEnd();
+  return `${wordSafe || sliced.trimEnd()}…`;
 };
 
-const normPath = (pathname = '/') => {
-  if (!pathname || pathname === '/') return '/';
-  const cleaned = `/${pathname}`.replace(/\/+/g, '/').replace(/\/+$/, '');
-  return cleaned || '/';
-};
+export function parseLocalizedPath(rawPathname = '/') {
+  let clean = !rawPathname || rawPathname === '/'
+    ? '/'
+    : `/${rawPathname}`.replace(/\/+/g, '/').replace(/\/+$/, '') || '/';
+  if (clean === '/fr' || clean.startsWith('/fr/')) {
+    return { pathLang: 'fr', basePath: clean === '/fr' ? '/' : clean.slice(3) || '/' };
+  }
+  if (clean === '/ar' || clean.startsWith('/ar/')) {
+    return { pathLang: 'ar', basePath: clean === '/ar' ? '/' : clean.slice(3) || '/' };
+  }
+  return { pathLang: null, basePath: clean };
+}
+
+export function buildHreflangs(basePath = '/') {
+  const suffix = basePath === '/' ? '' : basePath;
+  return {
+    en: `${SITE_URL}${basePath}`,
+    fr: `${SITE_URL}/fr${suffix}`,
+    ar: `${SITE_URL}/ar${suffix}`,
+    xDefault: `${SITE_URL}${basePath}`,
+  };
+}
 
 const OG_ALT = {
   en: 'Quanta Scientific Club — Season 05, Faculty of Sciences, University of Algiers 1',
@@ -49,16 +68,16 @@ const OG_ALT = {
 
 const ROOT_META = {
   en: {
-    title: 'Quanta Scientific Club | Faculty of Sciences · University of Algiers 1',
-    desc: 'Quanta is the student science club at the Faculty of Sciences, University of Algiers 1 (founded 16 April 2022). Explore 150+ activities, five student-built tools in Quanta Lab, and Qscience magazine.',
+    title: 'Quanta Scientific Club — University of Algiers 1 Science Club',
+    desc: 'Official student science club at the Faculty of Sciences, University of Algiers 1 Benyoucef Benkhedda. Explore 150+ activities, Quanta Lab, and Qscience.',
   },
   fr: {
-    title: 'Club Scientifique Quanta | Faculté des Sciences · Université d’Alger 1',
-    desc: 'Club scientifique étudiant de la Faculté des Sciences, Université d’Alger 1 (fondé le 16 avril 2022) : plus de 150 activités, 5 logiciels dans Quanta Lab et le magazine Qscience.',
+    title: 'Club Scientifique Quanta — Faculté des Sciences, Alger 1',
+    desc: 'Club scientifique étudiant de la Faculté des Sciences, Université d’Alger 1 Benyoucef Benkhedda : +150 activités STEM, Quanta Lab et Qscience.',
   },
   ar: {
-    title: 'نادي كوانتا العلمي | كلية العلوم · جامعة الجزائر 1',
-    desc: 'نادي كوانتا العلمي بكلية العلوم، جامعة الجزائر 1 (تأسس في 16 أفريل 2022): أكثر من 150 نشاطاً علمياً، 5 برمجيات طلابية في مختبر كوانتا، ومجلة Qscience.',
+    title: 'نادي كوانتا العلمي — كلية العلوم، جامعة الجزائر 1',
+    desc: 'النادي العلمي الطلابي بكلية العلوم، جامعة الجزائر 1 بن يوسف بن خدة (تأسس 2022): أكثر من 150 نشاطاً علمياً، مختبر كوانتا ومجلة Qscience.',
   },
 };
 
@@ -67,7 +86,14 @@ export function buildOrganizationNode() {
     '@type': ['EducationalOrganization', 'Organization'],
     '@id': ORG_ID,
     name: 'Quanta Scientific Club',
-    alternateName: ['Quanta', 'Club Scientifique Quanta', 'نادي كوانتا العلمي'],
+    alternateName: [
+      'Quanta',
+      'Quanta Multidisciplinaire',
+      'Quanta Club DZ',
+      'Club Scientifique Quanta',
+      'نادي كوانتا العلمي',
+      'نادي كوانتا',
+    ],
     url: `${SITE_URL}/`,
     foundingDate: CLUB_INFO.foundedIso,
     email: CLUB_INFO.email,
@@ -81,14 +107,32 @@ export function buildOrganizationNode() {
     sameAs: CLUB_INFO.socials.map((s) => s.url),
     address: {
       '@type': 'PostalAddress',
-      streetAddress: '2 Rue Didouche Mourad, Faculty of Sciences',
-      addressLocality: 'Algiers',
+      streetAddress: '2 Rue Didouche Mourad, Faculty of Sciences (Fac Centrale)',
+      addressLocality: 'Alger Centre, Algiers',
+      postalCode: '16000',
       addressCountry: 'DZ',
     },
     parentOrganization: {
       '@type': 'CollegeOrUniversity',
-      name: 'University of Algiers 1 Benyoucef Benkhedda — Faculty of Sciences',
+      name: 'Faculty of Sciences — University of Algiers 1 Benyoucef Benkhedda',
+      alternateName: [
+        'Faculté des Sciences, Université d’Alger 1 Benyoucef Benkhedda',
+        'كلية العلوم، جامعة الجزائر 1 بن يوسف بن خدة',
+        'Fac Centrale, Alger',
+        'الكلية المركزية، الجزائر',
+      ],
     },
+    knowsAbout: [
+      'University of Algiers 1 student scientific clubs',
+      'Clubs scientifiques Université d’Alger 1',
+      'النوادي العلمية في جامعة الجزائر 1',
+      'Astronomy and Astrophysics (CRAAG)',
+      'Computer Science and Artificial Intelligence',
+      'Cybersecurity CTF',
+      'Mathematics, Biology, Chemistry & Health Sciences',
+      'Open-source civic software (SANAD, NABTA, FC Map)',
+      'Qscience student science magazine',
+    ],
   };
 }
 
@@ -97,8 +141,12 @@ export function buildWebsiteNode() {
     '@type': 'WebSite',
     '@id': WEBSITE_ID,
     url: `${SITE_URL}/`,
-    name: 'Quanta Scientific Club',
-    alternateName: 'نادي كوانتا العلمي',
+    name: 'Quanta Scientific Club — University of Algiers 1',
+    alternateName: [
+      'Quanta Scientific Club',
+      'Club Scientifique Quanta',
+      'نادي كوانتا العلمي',
+    ],
     inLanguage: ['en', 'fr', 'ar'],
     publisher: { '@id': ORG_ID },
     potentialAction: {
@@ -109,44 +157,50 @@ export function buildWebsiteNode() {
   };
 }
 
-function breadcrumbs(items) {
+function breadcrumbs(items, prefix = '') {
   return {
     '@type': 'BreadcrumbList',
     itemListElement: items.map(([name, path], idx) => ({
       '@type': 'ListItem',
       position: idx + 1,
       name,
-      item: `${SITE_URL}${path}`,
+      item: `${SITE_URL}${path === '/' ? (prefix || '/') : `${prefix}${path}`}`,
     })),
   };
 }
 
-export function getRouteMeta(rawPathname = '/', lang = 'en') {
-  const pathname = normPath(rawPathname);
-  const canonical = `${SITE_URL}${pathname === '/' ? '/' : pathname}`;
+export function getRouteMeta(rawPathname = '/', explicitLang) {
+  const { pathLang, basePath: pathname } = parseLocalizedPath(rawPathname);
+  const lang = explicitLang || pathLang || 'en';
+  const prefix = pathLang ? `/${pathLang}` : (lang === 'en' ? '' : '');
+  const hreflangs = buildHreflangs(pathname);
+  const canonical = pathLang === 'fr' ? hreflangs.fr : pathLang === 'ar' ? hreflangs.ar : hreflangs.en;
+
   const ogAlt = OG_ALT[lang] || OG_ALT.en;
   const orgNode = buildOrganizationNode();
   const siteNode = buildWebsiteNode();
-
   const homeLabel = lang === 'ar' ? 'الرئيسية' : lang === 'fr' ? 'Accueil' : 'Home';
   const baseGraph = [orgNode, siteNode];
 
-  // 1. Home
   if (pathname === '/') {
     const r = ROOT_META[lang] || ROOT_META.en;
+    const desc = clipDesc(r.desc);
     const labList = {
       '@type': 'ItemList',
-      name: 'Quanta Lab Software Projects',
+      name: lang === 'ar' ? 'مشاريع مختبر كوانتا' : lang === 'fr' ? 'Projets Quanta Lab' : 'Quanta Lab Software Projects',
       itemListElement: PROJECTS.map((p, i) => ({
         '@type': 'ListItem',
         position: i + 1,
         name: p.name,
-        url: `${SITE_URL}/lab/${p.slug}`,
+        url: `${SITE_URL}${prefix}/lab/${p.slug}`,
       })),
     };
     return {
+      lang,
+      basePath: pathname,
+      hreflangs,
       title: r.title,
-      description: clipDesc(r.desc),
+      description: desc,
       canonical,
       ogType: 'website',
       ogImage: OG_IMAGE,
@@ -161,35 +215,37 @@ export function getRouteMeta(rawPathname = '/', lang = 'en') {
             '@id': `${canonical}#webpage`,
             url: canonical,
             name: r.title,
-            description: clipDesc(r.desc),
+            description: desc,
             inLanguage: lang,
             isPartOf: { '@id': WEBSITE_ID },
             about: { '@id': ORG_ID },
             primaryImageOfPage: { '@type': 'ImageObject', url: OG_IMAGE },
           },
-          breadcrumbs([[homeLabel, '/']]),
+          breadcrumbs([[homeLabel, '/']], prefix),
           labList,
         ],
       },
     };
   }
 
-  // 2. Activities Index
   if (pathname === '/activities') {
     const title = lang === 'ar'
-      ? 'الأنشطة والأرشيف | نادي كوانتا العلمي'
+      ? 'الأنشطة والأرشيف | نادي كوانتا — جامعة الجزائر 1'
       : lang === 'fr'
-        ? 'Activités et archives (2023–2026) | Quanta'
-        : 'Activities & Archive (2023–2026) | Quanta';
+        ? 'Activités et archives | Club Quanta — Alger 1'
+        : 'Activities & Search Archive | Quanta — Algiers 1';
     const desc = clipDesc(
       lang === 'ar'
-        ? `أرشيف ${ACTIVITIES.length} نشاطاً علمياً وتكوينياً منذ 2023 في كلية العلوم، جامعة الجزائر 1: المؤتمرات، الورشات، المخيّمات، ومسابقات الفضاء.`
+        ? `أرشيف ${ACTIVITIES.length} نشاطاً علمياً بكلية العلوم جامعة الجزائر 1: مؤتمرات، ورشات، مخيمات صيفية، وسباق نحو الفضاء.`
         : lang === 'fr'
-          ? `Catalogue complet de ${ACTIVITIES.length} activités scientifiques depuis 2023 à la Faculté des Sciences d'Alger 1 : conférences, ateliers, camps et compétitions.`
-          : `Complete searchable archive of ${ACTIVITIES.length} scientific activities since 2023 at Algiers 1: talks, workshops, STEM summer camps, Race To Space, and CTF summits.`,
+          ? `Catalogue complet et moteur de recherche des ${ACTIVITIES.length} activités scientifiques du club Quanta à la Faculté des Sciences d’Alger 1.`
+          : `Search all ${ACTIVITIES.length} activities, Quanta Lab apps, departments, and executive board members at Faculty of Sciences, University of Algiers 1.`,
     );
     const label = lang === 'ar' ? 'الأنشطة' : lang === 'fr' ? 'Activités' : 'Activities';
     return {
+      lang,
+      basePath: pathname,
+      hreflangs,
       title,
       description: desc,
       canonical,
@@ -210,13 +266,12 @@ export function getRouteMeta(rawPathname = '/', lang = 'en') {
             inLanguage: lang,
             isPartOf: { '@id': WEBSITE_ID },
           },
-          breadcrumbs([[homeLabel, '/'], [label, '/activities']]),
+          breadcrumbs([[homeLabel, '/'], [label, '/activities']], prefix),
         ],
       },
     };
   }
 
-  // 3. Single Activity
   if (pathname.startsWith('/activities/')) {
     const id = pathname.slice('/activities/'.length);
     const act = ACTIVITIES.find((a) => a.id === id);
@@ -227,6 +282,9 @@ export function getRouteMeta(rawPathname = '/', lang = 'en') {
       const desc = clipDesc(actSummary);
       const label = lang === 'ar' ? 'الأنشطة' : lang === 'fr' ? 'Activités' : 'Activities';
       return {
+        lang,
+        basePath: pathname,
+        hreflangs,
         title,
         description: desc,
         canonical,
@@ -259,29 +317,31 @@ export function getRouteMeta(rawPathname = '/', lang = 'en') {
               organizer: { '@id': ORG_ID },
               image: act.image ? `${SITE_URL}${act.image}` : OG_IMAGE,
             },
-            breadcrumbs([[homeLabel, '/'], [label, '/activities'], [actTitle, pathname]]),
+            breadcrumbs([[homeLabel, '/'], [label, '/activities'], [actTitle, pathname]], prefix),
           ],
         },
       };
     }
   }
 
-  // 4. Lab Index
   if (pathname === '/lab') {
     const title = lang === 'ar'
-      ? 'مختبر كوانتا | مشاريع برمجية ومجتمعية طلابية'
+      ? 'مختبر كوانتا | مشاريع طلبة كلية العلوم — الجزائر 1'
       : lang === 'fr'
-        ? 'Quanta Lab | Outils et logiciels conçus par les étudiants'
-        : 'Quanta Lab | Student-Built Software & Civic Tools';
+        ? 'Quanta Lab | Logiciels étudiants — Université d’Alger 1'
+        : 'Quanta Lab | Student Software — University of Algiers 1';
     const desc = clipDesc(
       lang === 'ar'
-        ? 'خمسة مشاريع رقمية بُنيت داخل نادي كوانتا: سند للإغاثة (SANAD)، نبتة للبيئة (NABTA)، خريطة كلية العلوم FC Map، كوانترز QUANTERS، وأركيد كوانتا.'
+        ? 'خمسة مشاريع رقمية بُنيت داخل نادي كوانتا: سند للإغاثة، نبتة للبيئة، خريطة كلية العلوم FC Map، كوانترز، وأركيد كوانتا.'
         : lang === 'fr'
-          ? 'Cinq logiciels conçus au sein du club Quanta : SANAD, NABTA, FC Map, QUANTERS et Quanta Arcade.'
-          : 'Five open tools built inside Quanta Scientific Club: SANAD wildfire relief map, NABTA green atlas, FC Map campus navigator, QUANTERS member platform, and Quanta Arcade.',
+          ? 'Cinq logiciels conçus à la Faculté des Sciences d’Alger 1 : SANAD, NABTA, FC Map, QUANTERS et Quanta Arcade.'
+          : 'Five software tools built inside Quanta Lab at Algiers 1: SANAD relief map, NABTA green atlas, FC Map campus app, QUANTERS, and Quanta Arcade.',
     );
     const label = lang === 'ar' ? 'المختبر' : 'Quanta Lab';
     return {
+      lang,
+      basePath: pathname,
+      hreflangs,
       title,
       description: desc,
       canonical,
@@ -302,13 +362,12 @@ export function getRouteMeta(rawPathname = '/', lang = 'en') {
             inLanguage: lang,
             isPartOf: { '@id': WEBSITE_ID },
           },
-          breadcrumbs([[homeLabel, '/'], [label, '/lab']]),
+          breadcrumbs([[homeLabel, '/'], [label, '/lab']], prefix),
         ],
       },
     };
   }
 
-  // 5. Single Lab Project
   if (pathname.startsWith('/lab/')) {
     const slug = pathname.slice('/lab/'.length);
     const proj = PROJECTS.find((p) => p.slug === slug);
@@ -319,6 +378,9 @@ export function getRouteMeta(rawPathname = '/', lang = 'en') {
       const desc = clipDesc(`${tagline} ${goal}`);
       const label = lang === 'ar' ? 'المختبر' : 'Quanta Lab';
       return {
+        lang,
+        basePath: pathname,
+        hreflangs,
         title,
         description: desc,
         canonical,
@@ -351,30 +413,32 @@ export function getRouteMeta(rawPathname = '/', lang = 'en') {
               isAccessibleForFree: true,
               image: proj.cover ? `${SITE_URL}${proj.cover}` : OG_IMAGE,
             },
-            breadcrumbs([[homeLabel, '/'], [label, '/lab'], [proj.name, pathname]]),
+            breadcrumbs([[homeLabel, '/'], [label, '/lab'], [proj.name, pathname]], prefix),
           ],
         },
       };
     }
   }
 
-  // 6. Qscience Magazine
   if (pathname === '/qscience') {
     const issue = MAGAZINE_ISSUES[0];
     if (!MAGAZINE_PUBLISHED) {
       const title = lang === 'ar'
-        ? 'مجلة Qscience — قريباً | نادي كوانتا العلمي'
+        ? 'مجلة Qscience — قريباً | نادي كوانتا جامعة الجزائر 1'
         : lang === 'fr'
-          ? 'Magazine Qscience — Bientôt disponible | Quanta'
-          : 'Qscience Magazine — Coming Soon | Quanta Scientific Club';
+          ? 'Magazine Qscience — Bientôt | Club Quanta Alger 1'
+          : 'Qscience Magazine — Coming Soon | Quanta, Algiers 1';
       const desc = clipDesc(
         lang === 'ar'
-          ? 'مجلة Qscience الطلابية العلمية لنادي كوانتا بكلية العلوم، جامعة الجزائر 1 — قريباً بمقالات طلابية وحوارات مع باحثين جزائريين.'
+          ? 'مجلة Qscience العلمية الطلابية لنادي كوانتا بكلية العلوم، جامعة الجزائر 1 — مقالات طلابية وحوارات مع باحثين جزائريين قريباً.'
           : lang === 'fr'
-            ? 'Qscience, le magazine scientifique étudiant du club Quanta (Université d’Alger 1) — bientôt disponible.'
-            : 'Qscience is Quanta Scientific Club’s peer-reviewed student science magazine at the Faculty of Sciences, University of Algiers 1 — launching soon.',
+            ? 'Qscience, le magazine scientifique étudiant de la Faculté des Sciences, Université d’Alger 1 — bientôt disponible.'
+            : 'Qscience is Quanta’s student science magazine at the Faculty of Sciences, University of Algiers 1 Benyoucef Benkhedda — launching soon.',
       );
       return {
+        lang,
+        basePath: pathname,
+        hreflangs,
         title,
         description: desc,
         canonical,
@@ -404,7 +468,7 @@ export function getRouteMeta(rawPathname = '/', lang = 'en') {
               inLanguage: ['ar', 'en', 'fr'],
               publisher: { '@id': ORG_ID },
             },
-            breadcrumbs([[homeLabel, '/'], ['Qscience', '/qscience']]),
+            breadcrumbs([[homeLabel, '/'], ['Qscience', '/qscience']], prefix),
           ],
         },
       };
@@ -414,6 +478,9 @@ export function getRouteMeta(rawPathname = '/', lang = 'en') {
     const desc = clipDesc(`${pickVal(issue.headline, lang)} ${pickVal(issue.about, lang)}`);
     const pdfAbs = `${SITE_URL}${issue.pdfUrl}`;
     return {
+      lang,
+      basePath: pathname,
+      hreflangs,
       title: issueTitle,
       description: desc,
       canonical,
@@ -473,28 +540,30 @@ export function getRouteMeta(rawPathname = '/', lang = 'en') {
               isAccessibleForFree: true,
             })),
           },
-          breadcrumbs([[homeLabel, '/'], ['Qscience', '/qscience']]),
+          breadcrumbs([[homeLabel, '/'], ['Qscience', '/qscience']], prefix),
         ],
       },
     };
   }
 
-  // 7. Team Index
   if (pathname === '/team') {
     const title = lang === 'ar'
-      ? 'الفريق والمكتب التنفيذي | نادي كوانتا العلمي'
+      ? 'الفريق والمكتب التنفيذي | نادي كوانتا — جامعة الجزائر 1'
       : lang === 'fr'
-        ? 'Équipe et bureau exécutif | Quanta'
-        : 'Executive Board & Departments | Quanta';
+        ? 'Équipe et départements | Club Quanta — Alger 1'
+        : 'Executive Board & Science Teams | Quanta — Algiers 1';
     const desc = clipDesc(
       lang === 'ar'
-        ? `المكتب التنفيذي (${EXECUTIVE_BOARD.length} أعضاء)، ستة أقسام تشغيلية وست فرق علمية متخصصة في كلية العلوم، جامعة الجزائر 1.`
+        ? `المكتب التنفيذي (${EXECUTIVE_BOARD.length} أعضاء)، ستة أقسام تشغيلية وست فرق علمية بكلية العلوم، جامعة الجزائر 1 بن يوسف بن خدة.`
         : lang === 'fr'
-          ? `Bureau exécutif (${EXECUTIVE_BOARD.length} membres), 6 départements et 6 équipes scientifiques de Quanta à l'Université d'Alger 1.`
-          : `Meet the ${EXECUTIVE_BOARD.length}-member executive board, ${DEPARTMENTS.length} operating departments, and ${SCIENTIFIC_TEAMS.length} scientific divisions driving Quanta at Algiers 1.`,
+          ? `Bureau exécutif (${EXECUTIVE_BOARD.length} membres), 6 départements et 6 équipes scientifiques à la Faculté des Sciences, Université d’Alger 1.`
+          : `Meet the ${EXECUTIVE_BOARD.length}-member executive board, ${DEPARTMENTS.length} departments, and ${SCIENTIFIC_TEAMS.length} science divisions at Algiers 1.`,
     );
     const label = lang === 'ar' ? 'الفريق' : lang === 'fr' ? 'Équipe' : 'Team';
     return {
+      lang,
+      basePath: pathname,
+      hreflangs,
       title,
       description: desc,
       canonical,
@@ -515,13 +584,12 @@ export function getRouteMeta(rawPathname = '/', lang = 'en') {
             inLanguage: lang,
             isPartOf: { '@id': WEBSITE_ID },
           },
-          breadcrumbs([[homeLabel, '/'], [label, '/team']]),
+          breadcrumbs([[homeLabel, '/'], [label, '/team']], prefix),
         ],
       },
     };
   }
 
-  // 8. Member Profile
   if (pathname.startsWith('/team/')) {
     const id = pathname.slice('/team/'.length);
     const member = EXECUTIVE_BOARD.find((m) => m.id === id);
@@ -529,9 +597,12 @@ export function getRouteMeta(rawPathname = '/', lang = 'en') {
       const role = pickVal(member.role, lang);
       const dept = pickVal(member.department, lang);
       const title = `${member.name} — ${role} | Quanta`;
-      const desc = clipDesc(`${member.name}, ${role} · ${dept} · ${member.field} · Quanta Scientific Club, University of Algiers 1.`);
+      const desc = clipDesc(`${member.name}, ${role} · ${dept} · ${member.field} · Faculty of Sciences, University of Algiers 1.`);
       const label = lang === 'ar' ? 'الفريق' : lang === 'fr' ? 'Équipe' : 'Team';
       return {
+        lang,
+        basePath: pathname,
+        hreflangs,
         title,
         description: desc,
         canonical,
@@ -560,29 +631,31 @@ export function getRouteMeta(rawPathname = '/', lang = 'en') {
                 image: member.image ? `${SITE_URL}${member.image}` : OG_IMAGE,
               },
             },
-            breadcrumbs([[homeLabel, '/'], [label, '/team'], [member.name, pathname]]),
+            breadcrumbs([[homeLabel, '/'], [label, '/team'], [member.name, pathname]], prefix),
           ],
         },
       };
     }
   }
 
-  // 9. Join
   if (pathname === '/join') {
     const title = lang === 'ar'
-      ? 'انضم إلى كوانتا | الترشّح ونظام العضوية'
+      ? 'انضم إلى نادي كوانتا | كلية العلوم، جامعة الجزائر 1'
       : lang === 'fr'
-        ? 'Rejoindre Quanta | Candidatures et parcours membre'
-        : 'Join Quanta Scientific Club | Recruitment & Onboarding';
+        ? 'Rejoindre le Club Quanta | Faculté des Sciences, Alger 1'
+        : 'Join Quanta Science Club | University of Algiers 1';
     const desc = clipDesc(
       lang === 'ar'
-        ? 'تعرّف على شروط الانضمام إلى نادي كوانتا العلمي بكلية العلوم، الأقسام الستة، وميثاق العضوية والمرافقة.'
+        ? 'انضم إلى نادي كوانتا العلمي بكلية العلوم، جامعة الجزائر 1 بن يوسف بن خدة: مسار الانخراط، الأقسام الستة والفرق العلمية.'
         : lang === 'fr'
-          ? 'Découvrez comment rejoindre le Club Scientifique Quanta à l’Université d’Alger 1, nos 6 départements et notre parcours d’intégration.'
-          : 'Apply to join Quanta Scientific Club at the Faculty of Sciences, University of Algiers 1: recruitment status, onboarding roadmap, six departments, and charter.',
+          ? 'Rejoignez le Club Scientifique Quanta à la Faculté des Sciences, Université d’Alger 1 Benyoucef Benkhedda.'
+          : 'Apply to join Quanta Scientific Club at the Faculty of Sciences, University of Algiers 1 Benyoucef Benkhedda: status, roadmap, and charter.',
     );
     const label = lang === 'ar' ? 'انضم' : lang === 'fr' ? 'Rejoindre' : 'Join';
     return {
+      lang,
+      basePath: pathname,
+      hreflangs,
       title,
       description: desc,
       canonical,
@@ -603,7 +676,7 @@ export function getRouteMeta(rawPathname = '/', lang = 'en') {
             inLanguage: lang,
             isPartOf: { '@id': WEBSITE_ID },
           },
-          breadcrumbs([[homeLabel, '/'], [label, '/join']]),
+          breadcrumbs([[homeLabel, '/'], [label, '/join']], prefix),
         ],
       },
     };
@@ -611,6 +684,9 @@ export function getRouteMeta(rawPathname = '/', lang = 'en') {
 
   const fallback = ROOT_META[lang] || ROOT_META.en;
   return {
+    lang,
+    basePath: pathname,
+    hreflangs,
     title: fallback.title,
     description: clipDesc(fallback.desc),
     canonical,

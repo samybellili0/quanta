@@ -60,11 +60,16 @@ function Chrome() {
     upsertMeta('name', 'description', meta.description);
     upsertLink('canonical', meta.canonical);
 
-    const routePath = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
-    upsertLink('alternate', `${SITE_URL}${routePath}?lang=en`, { hreflang: 'en' });
-    upsertLink('alternate', `${SITE_URL}${routePath}?lang=fr`, { hreflang: 'fr' });
-    upsertLink('alternate', `${SITE_URL}${routePath}?lang=ar`, { hreflang: 'ar' });
-    upsertLink('alternate', meta.canonical, { hreflang: 'x-default' });
+    const routeHreflangs = meta.hreflangs || {
+      en: `${SITE_URL}/`,
+      fr: `${SITE_URL}/fr`,
+      ar: `${SITE_URL}/ar`,
+      xDefault: `${SITE_URL}/`,
+    };
+    upsertLink('alternate', routeHreflangs.en, { hreflang: 'en' });
+    upsertLink('alternate', routeHreflangs.fr, { hreflang: 'fr' });
+    upsertLink('alternate', routeHreflangs.ar, { hreflang: 'ar' });
+    upsertLink('alternate', routeHreflangs.xDefault, { hreflang: 'x-default' });
 
     upsertMeta('property', 'og:type', meta.ogType);
     upsertMeta('property', 'og:url', meta.canonical);
@@ -101,6 +106,20 @@ function Chrome() {
   return null;
 }
 
+const CORE_ROUTES = [
+  ['/', Home],
+  ['/activities', Acts],
+  ['/activities/:id', Act],
+  ['/lab', Lab],
+  ['/lab/:slug', Project],
+  ['/qscience', Qs],
+  ['/team', Team],
+  ['/team/:id', Member],
+  ['/join', Join],
+];
+
+const LANG_PREFIXES = ['', '/fr', '/ar'];
+
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
@@ -111,15 +130,12 @@ export default function App() {
         <main id="main">
           <Suspense fallback={<div className="loading" aria-hidden="true" />}>
             <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/activities" element={<Acts />} />
-              <Route path="/activities/:id" element={<Act />} />
-              <Route path="/lab" element={<Lab />} />
-              <Route path="/lab/:slug" element={<Project />} />
-              <Route path="/qscience" element={<Qs />} />
-              <Route path="/team" element={<Team />} />
-              <Route path="/team/:id" element={<Member />} />
-              <Route path="/join" element={<Join />} />
+              {LANG_PREFIXES.flatMap((prefix) =>
+                CORE_ROUTES.map(([routePath, Comp]) => {
+                  const fullPath = prefix ? (routePath === '/' ? prefix : `${prefix}${routePath}`) : routePath;
+                  return <Route key={fullPath} path={fullPath} element={<Comp />} />;
+                }),
+              )}
               {/* Legacy routes preserved */}
               <Route path="/events" element={<Navigate to="/activities" replace />} />
               <Route path="/events/:id" element={<Redirect to="/activities/:id" />} />

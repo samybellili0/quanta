@@ -1,4 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { useLocation } from 'react-router-dom';
+import { parseLocalizedPath } from './data/seo.js';
 
 export const LANGS = ['en', 'fr', 'ar'];
 export const LANG_NAMES = { en: 'English', fr: 'Français', ar: 'العربية' };
@@ -196,7 +198,8 @@ const T = {
       title: 'Activities',
       lead: '+150 activities since our founding on Science Day 2022.',
       totalMag: '+150 activities since 2022',
-      search: 'Search title or place…',
+      search: 'Search activities, labs, team, topics…',
+      alsoFound: 'Also across Quanta',
       all: 'All',
       allYears: 'All seasons',
       season: 'Season',
@@ -220,7 +223,7 @@ const T = {
     },
     footer: {
       motto: 'The future is ours.',
-      address: 'Faculty of Sciences, University of Algiers 1 · 2 Rue Didouche Mourad, Algiers',
+      address: 'Faculty of Sciences, University of Algiers 1 Benyoucef Benkhedda · 2 Rue Didouche Mourad, Algiers',
       explore: 'Navigation',
       projects: 'Quanta Lab',
       follow: 'Connect',
@@ -419,7 +422,8 @@ const T = {
       title: 'Activités',
       lead: '+150 activités depuis la fondation du club en 2022.',
       totalMag: '+150 activités depuis 2022',
-      search: 'Chercher un titre ou un lieu…',
+      search: 'Chercher activités, projets, équipe, thèmes…',
+      alsoFound: 'Aussi dans Quanta',
       all: 'Tout',
       allYears: 'Toutes les saisons',
       season: 'Saison',
@@ -443,7 +447,7 @@ const T = {
     },
     footer: {
       motto: 'L’avenir est à nous.',
-      address: 'Faculté des Sciences, Université d’Alger 1 · 2 rue Didouche Mourad, Alger',
+      address: 'Faculté des Sciences, Université d’Alger 1 Benyoucef Benkhedda · 2 rue Didouche Mourad, Alger',
       explore: 'Navigation',
       projects: 'Quanta Lab',
       follow: 'Suivre',
@@ -642,7 +646,8 @@ const T = {
       title: 'النشاطات',
       lead: '\u2066+150\u2069 نشاطاً منذ تأسيس النادي في يوم العلم 2022.',
       totalMag: '\u2066+150\u2069 نشاطاً منذ 2022',
-      search: 'ابحث عن عنوان أو مكان…',
+      search: 'ابحث في النشاطات، المشاريع، الفريق، المواضيع…',
+      alsoFound: 'أيضاً في كوانتا',
       all: 'الكل',
       allYears: 'كل المواسم',
       season: 'الموسم',
@@ -666,7 +671,7 @@ const T = {
     },
     footer: {
       motto: 'المستقبل لنا.',
-      address: 'كلية العلوم، جامعة الجزائر 1 · 2 شارع ديدوش مراد، الجزائر',
+      address: 'كلية العلوم، جامعة الجزائر 1 بن يوسف بن خدة · 2 شارع ديدوش مراد، الجزائر',
       explore: 'التصفّح',
       projects: 'مختبر كوانتا',
       follow: 'تواصل معنا',
@@ -681,6 +686,8 @@ const Ctx = createContext(null);
 
 function initial() {
   try {
+    const { pathLang } = parseLocalizedPath(window.location.pathname);
+    if (LANGS.includes(pathLang)) return pathLang;
     const q = new URLSearchParams(window.location.search).get('lang');
     if (LANGS.includes(q)) return q;
     const s = localStorage.getItem(KEY);
@@ -690,8 +697,14 @@ function initial() {
 }
 
 export function LangProvider({ children }) {
+  const { pathname } = useLocation();
   const [lang, setLangState] = useState(initial);
   const dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+  useEffect(() => {
+    const { pathLang } = parseLocalizedPath(pathname);
+    if (pathLang && pathLang !== lang) setLangState(pathLang);
+  }, [pathname]);
 
   useEffect(() => {
     document.documentElement.lang = lang;

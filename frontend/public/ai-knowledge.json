@@ -1,12 +1,28 @@
 {
-  "generatedAt": "2026-11-28",
-  "siteUrl": "https://quantaclubdz.com",
+  "generatedAt": "2026-11-29",
+  "siteUrl": "https://www.quantaclubdz.com",
+  "editions": {
+    "en": "https://www.quantaclubdz.com/",
+    "fr": "https://www.quantaclubdz.com/fr",
+    "ar": "https://www.quantaclubdz.com/ar"
+  },
   "organization": {
     "name": "Quanta Scientific Club",
+    "nameFr": "Club Scientifique Quanta",
     "nameAr": "نادي كوانتا العلمي",
+    "aliases": [
+      "Quanta",
+      "Quanta Multidisciplinaire",
+      "Quanta Club DZ",
+      "نادي كوانتا"
+    ],
     "founded": "2022-04-16",
-    "institution": "Faculty of Sciences, University of Algiers 1 Benyoucef Benkhedda",
-    "address": "2 Rue Didouche Mourad, Algiers, Algeria",
+    "institution": {
+      "en": "Faculty of Sciences, University of Algiers 1 Benyoucef Benkhedda",
+      "fr": "Faculté des Sciences, Université d’Alger 1 Benyoucef Benkhedda",
+      "ar": "كلية العلوم، جامعة الجزائر 1 بن يوسف بن خدة"
+    },
+    "address": "2 Rue Didouche Mourad, Fac Centrale, Algiers 16000, Algeria",
     "email": "quantaclubdz@gmail.com",
     "socials": [
       {
@@ -310,7 +326,7 @@
       "bio": null,
       "links": [],
       "image": "/images/board/farah.webp",
-      "url": "https://quantaclubdz.com/team/farah"
+      "url": "https://www.quantaclubdz.com/team/farah"
     },
     {
       "id": "akram",
@@ -330,7 +346,7 @@
       "bio": null,
       "links": [],
       "image": "/images/board/akram.webp",
-      "url": "https://quantaclubdz.com/team/akram"
+      "url": "https://www.quantaclubdz.com/team/akram"
     },
     {
       "id": "amira",
@@ -350,7 +366,7 @@
       "bio": null,
       "links": [],
       "image": "/images/board/amira.webp",
-      "url": "https://quantaclubdz.com/team/amira"
+      "url": "https://www.quantaclubdz.com/team/amira"
     },
     {
       "id": "kaouther",
@@ -370,7 +386,7 @@
       "bio": null,
       "links": [],
       "image": "/images/board/kaouther.webp",
-      "url": "https://quantaclubdz.com/team/kaouther"
+      "url": "https://www.quantaclubdz.com/team/kaouther"
     },
     {
       "id": "safa",
@@ -390,7 +406,7 @@
       "bio": null,
       "links": [],
       "image": "/images/board/safa.webp",
-      "url": "https://quantaclubdz.com/team/safa"
+      "url": "https://www.quantaclubdz.com/team/safa"
     },
     {
       "id": "lyna",
@@ -410,7 +426,7 @@
       "bio": null,
       "links": [],
       "image": "/images/board/lyna.webp",
-      "url": "https://quantaclubdz.com/team/lyna"
+      "url": "https://www.quantaclubdz.com/team/lyna"
     },
     {
       "id": "samy",
@@ -430,7 +446,7 @@
       "bio": null,
       "links": [],
       "image": "/images/board/samy.webp",
-      "url": "https://quantaclubdz.com/team/samy"
+      "url": "https://www.quantaclubdz.com/team/samy"
     },
     {
       "id": "imene",
@@ -450,7 +466,7 @@
       "bio": null,
       "links": [],
       "image": "/images/board/imene.webp",
-      "url": "https://quantaclubdz.com/team/imene"
+      "url": "https://www.quantaclubdz.com/team/imene"
     }
   ],
   "projects": [
@@ -459,7 +475,7 @@
       "name": "SANAD",
       "year": "2026",
       "liveUrl": "https://sanad-dz.live",
-      "url": "https://quantaclubdz.com/lab/sanad",
+      "url": "https://www.quantaclubdz.com/lab/sanad",
       "kicker": {
         "en": "Wildfire relief map",
         "fr": "Carte d’aide face aux incendies",
@@ -602,7 +618,7 @@
       "name": "NABTA",
       "year": "2026",
       "liveUrl": "https://nabta-979b2.web.app",
-      "url": "https://quantaclubdz.com/lab/nabta",
+      "url": "https://www.quantaclubdz.com/lab/nabta",
       "kicker": {
         "en": "Keeping young trees alive",
         "fr": "Garder les jeunes arbres en vie",
@@ -745,7 +761,7 @@
       "name": "FC Map",
       "year": "2025–2026",
       "liveUrl": "https://play.google.com/store/apps/details?id=com.fc.map",
-      "url": "https://quantaclubdz.com/lab/fc-map",
+      "url": "https://www.quantaclubdz.com/lab/fc-map",
       "kicker": {
         "en": "Campus navigation app",
         "fr": "Application de navigation du campus",
@@ -876,7 +892,7 @@
       "name": "QUANTERS",
       "year": "2026–2027",
       "liveUrl": "https://quanters.web.app",
-      "url": "https://quantaclubdz.com/lab/quanters",
+      "url": "https://www.quantaclubdz.com/lab/quanters",
       "kicker": {
         "en": "The members’ platform",
         "fr": "La plateforme des membres",
@@ -1018,7 +1034,7 @@
       "name": "Quanta Arcade",
       "year": "2026",
       "liveUrl": "",
-      "url": "https://quantaclubdz.com/lab/quanta-arcade",
+      "url": "https://www.quantaclubdz.com/lab/quanta-arcade",
       "kicker": {
         "en": "Motion arcade for any webcam",
         "fr": "Arcade de mouvement pour n’importe quelle webcam",
@@ -1160,7 +1176,7 @@
   ],
   "qscience": {
     "published": false,
-    "url": "https://quantaclubdz.com/qscience",
+    "url": "https://www.quantaclubdz.com/qscience",
     "issues": []
   },
   "partners": [
@@ -1376,7 +1392,7 @@
           "ar": "نقاش تفاعلي في البيولوجيا الخلوية والوقاية"
         }
       ],
-      "url": "https://quantaclubdz.com/activities/quanta-talks-02-cancer"
+      "url": "https://www.quantaclubdz.com/activities/quanta-talks-02-cancer"
     },
     {
       "id": "relex-workshop-2026",
@@ -1411,7 +1427,7 @@
           "ar": "الشراكات، التفاوض وتطوير الفرص"
         }
       ],
-      "url": "https://quantaclubdz.com/activities/relex-workshop-2026"
+      "url": "https://www.quantaclubdz.com/activities/relex-workshop-2026"
     },
     {
       "id": "2026-11-2026-2027-executive-board-ratification-8",
@@ -1429,7 +1445,7 @@
         "fr": "Faculté des Sciences",
         "ar": "كلية العلوم"
       },
-      "url": "https://quantaclubdz.com/activities/2026-11-2026-2027-executive-board-ratification-8"
+      "url": "https://www.quantaclubdz.com/activities/2026-11-2026-2027-executive-board-ratification-8"
     },
     {
       "id": "welcome-day-2026",
@@ -1464,7 +1480,7 @@
           "ar": "تفعيل نظام المرشد الرفيق ومنصة QUANTERS"
         }
       ],
-      "url": "https://quantaclubdz.com/activities/welcome-day-2026"
+      "url": "https://www.quantaclubdz.com/activities/welcome-day-2026"
     },
     {
       "id": "2026-11-new-members-onboarding-session-02-quante",
@@ -1482,7 +1498,7 @@
         "fr": "Google Meet",
         "ar": "عن بُعد"
       },
-      "url": "https://quantaclubdz.com/activities/2026-11-new-members-onboarding-session-02-quante"
+      "url": "https://www.quantaclubdz.com/activities/2026-11-new-members-onboarding-session-02-quante"
     },
     {
       "id": "2026-11-new-members-onboarding-session-01-depart",
@@ -1500,7 +1516,7 @@
         "fr": "Google Meet (64 participants)",
         "ar": "عبر Google Meet (64 مشاركاً)"
       },
-      "url": "https://quantaclubdz.com/activities/2026-11-new-members-onboarding-session-01-depart"
+      "url": "https://www.quantaclubdz.com/activities/2026-11-new-members-onboarding-session-01-depart"
     },
     {
       "id": "2026-11-november-1st-commemoration-student-mobil",
@@ -1518,7 +1534,7 @@
         "fr": "Université d’Alger 1",
         "ar": "جامعة الجزائر 1"
       },
-      "url": "https://quantaclubdz.com/activities/2026-11-november-1st-commemoration-student-mobil"
+      "url": "https://www.quantaclubdz.com/activities/2026-11-november-1st-commemoration-student-mobil"
     },
     {
       "id": "2026-10-members-of-the-month-october-khelil-djom",
@@ -1536,7 +1552,7 @@
         "fr": "Canaux Quanta",
         "ar": "منصات كوانتا"
       },
-      "url": "https://quantaclubdz.com/activities/2026-10-members-of-the-month-october-khelil-djom"
+      "url": "https://www.quantaclubdz.com/activities/2026-10-members-of-the-month-october-khelil-djom"
     },
     {
       "id": "open-day-2026",
@@ -1571,7 +1587,7 @@
           "ar": "توجيه مباشر للتسجيل في الفرق التخصصية"
         }
       ],
-      "url": "https://quantaclubdz.com/activities/open-day-2026"
+      "url": "https://www.quantaclubdz.com/activities/open-day-2026"
     },
     {
       "id": "CRAAG",
@@ -1606,7 +1622,7 @@
           "ar": "رصد حي وتوزيع نظارات الكسوف لمئات الزوار"
         }
       ],
-      "url": "https://quantaclubdz.com/activities/CRAAG"
+      "url": "https://www.quantaclubdz.com/activities/CRAAG"
     },
     {
       "id": "2026-07-advanced-crochet-amigurumi-pattern-desig",
@@ -1624,7 +1640,7 @@
         "fr": "Faculté des Sciences",
         "ar": "كلية العلوم"
       },
-      "url": "https://quantaclubdz.com/activities/2026-07-advanced-crochet-amigurumi-pattern-desig"
+      "url": "https://www.quantaclubdz.com/activities/2026-07-advanced-crochet-amigurumi-pattern-desig"
     },
     {
       "id": "2026-07-quanta-summer-camp-3-12-functional-proto",
@@ -1642,7 +1658,7 @@
         "fr": "Faculté des Sciences",
         "ar": "كلية العلوم"
       },
-      "url": "https://quantaclubdz.com/activities/2026-07-quanta-summer-camp-3-12-functional-proto"
+      "url": "https://www.quantaclubdz.com/activities/2026-07-quanta-summer-camp-3-12-functional-proto"
     },
     {
       "id": "QSSC3",
@@ -1677,7 +1693,7 @@
           "ar": "أزيد من 60 ساعة من الورشات والمخابر التطبيقية"
         }
       ],
-      "url": "https://quantaclubdz.com/activities/QSSC3"
+      "url": "https://www.quantaclubdz.com/activities/QSSC3"
     },
     {
       "id": "2026-06-spdfs-journee-scientifique-resolution-12",
@@ -1695,7 +1711,7 @@
         "fr": "Maison de l’IA (DAI)",
         "ar": "دار الذكاء الاصطناعي"
       },
-      "url": "https://quantaclubdz.com/activities/2026-06-spdfs-journee-scientifique-resolution-12"
+      "url": "https://www.quantaclubdz.com/activities/2026-06-spdfs-journee-scientifique-resolution-12"
     },
     {
       "id": "WTP",
@@ -1730,7 +1746,7 @@
           "ar": "هندسة الأوامر، تلخيص الأبحاث والبرمجة"
         }
       ],
-      "url": "https://quantaclubdz.com/activities/WTP"
+      "url": "https://www.quantaclubdz.com/activities/WTP"
     },
     {
       "id": "2026-05-material-sciences-sm-specialization-orie",
@@ -1748,7 +1764,7 @@
         "fr": "DAI & En ligne",
         "ar": "دار الذكاء الاصطناعي وعن بُعد"
       },
-      "url": "https://quantaclubdz.com/activities/2026-05-material-sciences-sm-specialization-orie"
+      "url": "https://www.quantaclubdz.com/activities/2026-05-material-sciences-sm-specialization-orie"
     },
     {
       "id": "2026-05-data-biology-symposium-genomics-ai-with-",
@@ -1766,7 +1782,7 @@
         "fr": "Amphi Ibn Baatouch",
         "ar": "مدرج ابن بعطوش"
       },
-      "url": "https://quantaclubdz.com/activities/2026-05-data-biology-symposium-genomics-ai-with-"
+      "url": "https://www.quantaclubdz.com/activities/2026-05-data-biology-symposium-genomics-ai-with-"
     },
     {
       "id": "2026-05-handicrafts-creative-crochet-wellness-wo",
@@ -1784,7 +1800,7 @@
         "fr": "Bibliothèque Faculté",
         "ar": "مكتبة كلية العلوم"
       },
-      "url": "https://quantaclubdz.com/activities/2026-05-handicrafts-creative-crochet-wellness-wo"
+      "url": "https://www.quantaclubdz.com/activities/2026-05-handicrafts-creative-crochet-wellness-wo"
     },
     {
       "id": "RTS",
@@ -1819,7 +1835,7 @@
           "ar": "شراكة مع مركز CRAAG وجمعية ARA"
         }
       ],
-      "url": "https://quantaclubdz.com/activities/RTS"
+      "url": "https://www.quantaclubdz.com/activities/RTS"
     },
     {
       "id": "2026-04-pfe-thesis-preparation-workshop-latex-zo",
@@ -1837,7 +1853,7 @@
         "fr": "Bibliothèque Faculté",
         "ar": "مكتبة كلية العلوم"
       },
-      "url": "https://quantaclubdz.com/activities/2026-04-pfe-thesis-preparation-workshop-latex-zo"
+      "url": "https://www.quantaclubdz.com/activities/2026-04-pfe-thesis-preparation-workshop-latex-zo"
     },
     {
       "id": "2026-04-academic-orientation-stand-discover-with",
@@ -1855,7 +1871,7 @@
         "fr": "Lycée National de Maths · Kouba",
         "ar": "الثانوية الوطنية للرياضيات · القبة"
       },
-      "url": "https://quantaclubdz.com/activities/2026-04-academic-orientation-stand-discover-with"
+      "url": "https://www.quantaclubdz.com/activities/2026-04-academic-orientation-stand-discover-with"
     },
     {
       "id": "2026-04-national-science-day-interactive-exhibit",
@@ -1873,7 +1889,7 @@
         "fr": "Esplanade Faculté",
         "ar": "ساحة كلية العلوم"
       },
-      "url": "https://quantaclubdz.com/activities/2026-04-national-science-day-interactive-exhibit"
+      "url": "https://www.quantaclubdz.com/activities/2026-04-national-science-day-interactive-exhibit"
     },
     {
       "id": "2026-04-relex-tour-at-usthb-quanta-talks-on-mars",
@@ -1891,7 +1907,7 @@
         "fr": "USTHB & Club",
         "ar": "جامعة USTHB ومقر النادي"
       },
-      "url": "https://quantaclubdz.com/activities/2026-04-relex-tour-at-usthb-quanta-talks-on-mars"
+      "url": "https://www.quantaclubdz.com/activities/2026-04-relex-tour-at-usthb-quanta-talks-on-mars"
     },
     {
       "id": "2026-04-huawei-ict-academy-honorary-recognition-",
@@ -1909,7 +1925,7 @@
         "fr": "Siège Huawei Algérie",
         "ar": "مقر شركة Huawei الجزائر"
       },
-      "url": "https://quantaclubdz.com/activities/2026-04-huawei-ict-academy-honorary-recognition-"
+      "url": "https://www.quantaclubdz.com/activities/2026-04-huawei-ict-academy-honorary-recognition-"
     },
     {
       "id": "2026-04-spring-rise-summit-day-2-agile-leadershi",
@@ -1927,7 +1943,7 @@
         "fr": "Faculté des Sciences",
         "ar": "كلية العلوم"
       },
-      "url": "https://quantaclubdz.com/activities/2026-04-spring-rise-summit-day-2-agile-leadershi"
+      "url": "https://www.quantaclubdz.com/activities/2026-04-spring-rise-summit-day-2-agile-leadershi"
     },
     {
       "id": "2026-03-spring-rise-summit-day-1-design-intro-cy",
@@ -1945,7 +1961,7 @@
         "fr": "Faculté des Sciences",
         "ar": "كلية العلوم"
       },
-      "url": "https://quantaclubdz.com/activities/2026-03-spring-rise-summit-day-1-design-intro-cy"
+      "url": "https://www.quantaclubdz.com/activities/2026-03-spring-rise-summit-day-1-design-intro-cy"
     },
     {
       "id": "2026-03-full-stack-web-development-workshop-html",
@@ -1963,7 +1979,7 @@
         "fr": "En ligne",
         "ar": "عن بُعد"
       },
-      "url": "https://quantaclubdz.com/activities/2026-03-full-stack-web-development-workshop-html"
+      "url": "https://www.quantaclubdz.com/activities/2026-03-full-stack-web-development-workshop-html"
     },
     {
       "id": "iftar",
@@ -1998,7 +2014,7 @@
           "ar": "مئات الطلبة والأساتذة حول مائدة واحدة"
         }
       ],
-      "url": "https://quantaclubdz.com/activities/iftar"
+      "url": "https://www.quantaclubdz.com/activities/iftar"
     },
     {
       "id": "2026-03-international-pi-day-celebration-day-exp",
@@ -2016,7 +2032,7 @@
         "fr": "Faculté des Sciences",
         "ar": "كلية العلوم"
       },
-      "url": "https://quantaclubdz.com/activities/2026-03-international-pi-day-celebration-day-exp"
+      "url": "https://www.quantaclubdz.com/activities/2026-03-international-pi-day-celebration-day-exp"
     },
     {
       "id": "2026-02-mental-arithmetic-rapid-mathematical-cal",
@@ -2034,7 +2050,7 @@
         "fr": "Bibliothèque Faculté",
         "ar": "مكتبة كلية العلوم"
       },
-      "url": "https://quantaclubdz.com/activities/2026-02-mental-arithmetic-rapid-mathematical-cal"
+      "url": "https://www.quantaclubdz.com/activities/2026-02-mental-arithmetic-rapid-mathematical-cal"
     },
     {
       "id": "2026-02-inter-club-swiss-system-chess-championsh",
@@ -2052,7 +2068,7 @@
         "fr": "Espace des clubs",
         "ar": "مقر الأندية — كلية العلوم"
       },
-      "url": "https://quantaclubdz.com/activities/2026-02-inter-club-swiss-system-chess-championsh"
+      "url": "https://www.quantaclubdz.com/activities/2026-02-inter-club-swiss-system-chess-championsh"
     },
     {
       "id": "2026-02-quanta-ctf-promotional-pre-challenge-awa",
@@ -2070,7 +2086,7 @@
         "fr": "Bloc des Lettres",
         "ar": "مجمع الحروف"
       },
-      "url": "https://quantaclubdz.com/activities/2026-02-quanta-ctf-promotional-pre-challenge-awa"
+      "url": "https://www.quantaclubdz.com/activities/2026-02-quanta-ctf-promotional-pre-challenge-awa"
     },
     {
       "id": "hackathon",
@@ -2105,7 +2121,7 @@
           "ar": "منصة تحكيم سحابية وتأطير تقني متواصل"
         }
       ],
-      "url": "https://quantaclubdz.com/activities/hackathon"
+      "url": "https://www.quantaclubdz.com/activities/hackathon"
     },
     {
       "id": "2026-02-semester-2-interactive-promotional-stand",
@@ -2123,7 +2139,7 @@
         "fr": "Hall Faculté · Alger 1",
         "ar": "بهو كلية العلوم"
       },
-      "url": "https://quantaclubdz.com/activities/2026-02-semester-2-interactive-promotional-stand"
+      "url": "https://www.quantaclubdz.com/activities/2026-02-semester-2-interactive-promotional-stand"
     },
     {
       "id": "2026-02-how-it-works-90-second-science-communica",
@@ -2141,7 +2157,7 @@
         "fr": "Amphi Ibn Baatouch",
         "ar": "مدرج ابن بعطوش"
       },
-      "url": "https://quantaclubdz.com/activities/2026-02-how-it-works-90-second-science-communica"
+      "url": "https://www.quantaclubdz.com/activities/2026-02-how-it-works-90-second-science-communica"
     },
     {
       "id": "2026-01-ruba-al-noufus-camp-semester-prep-rajab-",
@@ -2159,7 +2175,7 @@
         "fr": "En ligne",
         "ar": "عن بُعد"
       },
-      "url": "https://quantaclubdz.com/activities/2026-01-ruba-al-noufus-camp-semester-prep-rajab-"
+      "url": "https://www.quantaclubdz.com/activities/2026-01-ruba-al-noufus-camp-semester-prep-rajab-"
     },
     {
       "id": "2025-12-cybersecurity-workshop-how-to-stay-safe-",
@@ -2177,7 +2193,7 @@
         "fr": "Bibliothèque Faculté",
         "ar": "مكتبة كلية العلوم"
       },
-      "url": "https://quantaclubdz.com/activities/2025-12-cybersecurity-workshop-how-to-stay-safe-"
+      "url": "https://www.quantaclubdz.com/activities/2025-12-cybersecurity-workshop-how-to-stay-safe-"
     },
     {
       "id": "2025-12-hospital-blood-donation-campaign-100-uni",
@@ -2195,7 +2211,7 @@
         "fr": "Faculté des Sciences",
         "ar": "كلية العلوم · جامعة الجزائر 1"
       },
-      "url": "https://quantaclubdz.com/activities/2025-12-hospital-blood-donation-campaign-100-uni"
+      "url": "https://www.quantaclubdz.com/activities/2025-12-hospital-blood-donation-campaign-100-uni"
     },
     {
       "id": "astro",
@@ -2225,7 +2241,7 @@
           "ar": "تعاون أكاديمي بين جامعة الجزائر 1 وESI"
         }
       ],
-      "url": "https://quantaclubdz.com/activities/astro"
+      "url": "https://www.quantaclubdz.com/activities/astro"
     },
     {
       "id": "Wissam",
@@ -2255,7 +2271,7 @@
           "ar": "حضور رسمي متواصل منذ النسخة الأولى للنادي"
         }
       ],
-      "url": "https://quantaclubdz.com/activities/Wissam"
+      "url": "https://www.quantaclubdz.com/activities/Wissam"
     },
     {
       "id": "2025-12-educational-lecture-resilience-psycholog",
@@ -2273,7 +2289,7 @@
         "fr": "Bibliothèque Faculté",
         "ar": "مكتبة كلية العلوم"
       },
-      "url": "https://quantaclubdz.com/activities/2025-12-educational-lecture-resilience-psycholog"
+      "url": "https://www.quantaclubdz.com/activities/2025-12-educational-lecture-resilience-psycholog"
     },
     {
       "id": "2025-12-seed2-2-0-student-forum-with-ast-sanad-f",
@@ -2291,7 +2307,7 @@
         "fr": "Pôle Technologique Sidi Abdellah",
         "ar": "القطب التكنولوجي سيدي عبد الله"
       },
-      "url": "https://quantaclubdz.com/activities/2025-12-seed2-2-0-student-forum-with-ast-sanad-f"
+      "url": "https://www.quantaclubdz.com/activities/2025-12-seed2-2-0-student-forum-with-ast-sanad-f"
     },
     {
       "id": "2025-12-food-science-applied-haccp-quality-syste",
@@ -2309,7 +2325,7 @@
         "fr": "Bibliothèque Faculté",
         "ar": "مكتبة كلية العلوم"
       },
-      "url": "https://quantaclubdz.com/activities/2025-12-food-science-applied-haccp-quality-syste"
+      "url": "https://www.quantaclubdz.com/activities/2025-12-food-science-applied-haccp-quality-syste"
     },
     {
       "id": "2025-12-mecaday-participation-with-mecaholics-me",
@@ -2327,7 +2343,7 @@
         "fr": "ENSTA · Dergana",
         "ar": "المدرسة الوطنية العليا للتكنولوجيا ENSTA"
       },
-      "url": "https://quantaclubdz.com/activities/2025-12-mecaday-participation-with-mecaholics-me"
+      "url": "https://www.quantaclubdz.com/activities/2025-12-mecaday-participation-with-mecaholics-me"
     },
     {
       "id": "2025-11-archibenevole-collaboration-blue-novembe",
@@ -2345,7 +2361,7 @@
         "fr": "Département d’Architecture",
         "ar": "قسم الهندسة المعمارية"
       },
-      "url": "https://quantaclubdz.com/activities/2025-11-archibenevole-collaboration-blue-novembe"
+      "url": "https://www.quantaclubdz.com/activities/2025-11-archibenevole-collaboration-blue-novembe"
     },
     {
       "id": "2025-11-huawei-ict-academy-conferences-cloud-5g-",
@@ -2363,7 +2379,7 @@
         "fr": "Maison de l’IA (DAI)",
         "ar": "دار الذكاء الاصطناعي — كلية العلوم"
       },
-      "url": "https://quantaclubdz.com/activities/2025-11-huawei-ict-academy-conferences-cloud-5g-"
+      "url": "https://www.quantaclubdz.com/activities/2025-11-huawei-ict-academy-conferences-cloud-5g-"
     },
     {
       "id": "2025-11-sponsoring-workshop-advanced-negotiation",
@@ -2381,7 +2397,7 @@
         "fr": "Bibliothèque Faculté",
         "ar": "مكتبة كلية العلوم"
       },
-      "url": "https://quantaclubdz.com/activities/2025-11-sponsoring-workshop-advanced-negotiation"
+      "url": "https://www.quantaclubdz.com/activities/2025-11-sponsoring-workshop-advanced-negotiation"
     },
     {
       "id": "2025-11-pixelio-professional-graphic-design-cmyk",
@@ -2399,7 +2415,7 @@
         "fr": "Siège Pixelio Design & Print",
         "ar": "مقر شركة Pixelio"
       },
-      "url": "https://quantaclubdz.com/activities/2025-11-pixelio-professional-graphic-design-cmyk"
+      "url": "https://www.quantaclubdz.com/activities/2025-11-pixelio-professional-graphic-design-cmyk"
     },
     {
       "id": "2025-11-pink-october-blue-november-health-campai",
@@ -2417,7 +2433,7 @@
         "fr": "Amphi Ibn Baatouch & Bloc Lettres",
         "ar": "مدرج ابن بعطوش ومجمع الحروف"
       },
-      "url": "https://quantaclubdz.com/activities/2025-11-pink-october-blue-november-health-campai"
+      "url": "https://www.quantaclubdz.com/activities/2025-11-pink-october-blue-november-health-campai"
     },
     {
       "id": "2025-11-radioactivity-dosimetry-nuclear-safety-w",
@@ -2435,7 +2451,7 @@
         "fr": "Bibliothèque Universitaire",
         "ar": "مكتبة الجامعة"
       },
-      "url": "https://quantaclubdz.com/activities/2025-11-radioactivity-dosimetry-nuclear-safety-w"
+      "url": "https://www.quantaclubdz.com/activities/2025-11-radioactivity-dosimetry-nuclear-safety-w"
     },
     {
       "id": "2025-11-official-welcome-day-induction-team-inte",
@@ -2453,7 +2469,7 @@
         "fr": "Amphi Ben Badis · Alger 1",
         "ar": "مدرج بن باديس · كلية العلوم"
       },
-      "url": "https://quantaclubdz.com/activities/2025-11-official-welcome-day-induction-team-inte"
+      "url": "https://www.quantaclubdz.com/activities/2025-11-official-welcome-day-induction-team-inte"
     },
     {
       "id": "2025-11-student-marketing-workshop-strategy-bran",
@@ -2471,7 +2487,7 @@
         "fr": "Bibliothèque Faculté",
         "ar": "مكتبة كلية العلوم"
       },
-      "url": "https://quantaclubdz.com/activities/2025-11-student-marketing-workshop-strategy-bran"
+      "url": "https://www.quantaclubdz.com/activities/2025-11-student-marketing-workshop-strategy-bran"
     },
     {
       "id": "2025-11-constitutive-general-assembly-roadmap-go",
@@ -2489,7 +2505,7 @@
         "fr": "Faculté des Sciences",
         "ar": "كلية العلوم"
       },
-      "url": "https://quantaclubdz.com/activities/2025-11-constitutive-general-assembly-roadmap-go"
+      "url": "https://www.quantaclubdz.com/activities/2025-11-constitutive-general-assembly-roadmap-go"
     },
     {
       "id": "2025-10-techwoman-event-with-meca-club-guest-of-",
@@ -2507,7 +2523,7 @@
         "fr": "USTHB · Bab Ezzouar",
         "ar": "جامعة باب الزوار USTHB"
       },
-      "url": "https://quantaclubdz.com/activities/2025-10-techwoman-event-with-meca-club-guest-of-"
+      "url": "https://www.quantaclubdz.com/activities/2025-10-techwoman-event-with-meca-club-guest-of-"
     },
     {
       "id": "2025-10-sponsoring-workshop-fundamentals-part-1",
@@ -2525,7 +2541,7 @@
         "fr": "Bibliothèque Faculté",
         "ar": "مكتبة كلية العلوم"
       },
-      "url": "https://quantaclubdz.com/activities/2025-10-sponsoring-workshop-fundamentals-part-1"
+      "url": "https://www.quantaclubdz.com/activities/2025-10-sponsoring-workshop-fundamentals-part-1"
     },
     {
       "id": "2025-09-open-day-freshmen-guidance-stand",
@@ -2543,7 +2559,7 @@
         "fr": "Faculté des Sciences · Alger 1",
         "ar": "كلية العلوم · جامعة الجزائر 1"
       },
-      "url": "https://quantaclubdz.com/activities/2025-09-open-day-freshmen-guidance-stand"
+      "url": "https://www.quantaclubdz.com/activities/2025-09-open-day-freshmen-guidance-stand"
     },
     {
       "id": "2025-09-fusion-2-0-real-algerians-3rd-place-best",
@@ -2561,7 +2577,7 @@
         "fr": "Faculté de Médecine · Ziania",
         "ar": "كلية الطب · الزيانية"
       },
-      "url": "https://quantaclubdz.com/activities/2025-09-fusion-2-0-real-algerians-3rd-place-best"
+      "url": "https://www.quantaclubdz.com/activities/2025-09-fusion-2-0-real-algerians-3rd-place-best"
     },
     {
       "id": "2025-09-quanta-talks-university-life-2",
@@ -2579,7 +2595,7 @@
         "fr": "En ligne",
         "ar": "عن بُعد"
       },
-      "url": "https://quantaclubdz.com/activities/2025-09-quanta-talks-university-life-2"
+      "url": "https://www.quantaclubdz.com/activities/2025-09-quanta-talks-university-life-2"
     },
     {
       "id": "2025-09-on-the-threshold-of-university-ruba-al-n",
@@ -2597,7 +2613,7 @@
         "fr": "En ligne (Telegram)",
         "ar": "عن بُعد (تلغرام)"
       },
-      "url": "https://quantaclubdz.com/activities/2025-09-on-the-threshold-of-university-ruba-al-n"
+      "url": "https://www.quantaclubdz.com/activities/2025-09-on-the-threshold-of-university-ruba-al-n"
     },
     {
       "id": "2025-09-quanta-talks-addiction-concepts-challeng",
@@ -2615,7 +2631,7 @@
         "fr": "En ligne",
         "ar": "عن بُعد"
       },
-      "url": "https://quantaclubdz.com/activities/2025-09-quanta-talks-addiction-concepts-challeng"
+      "url": "https://www.quantaclubdz.com/activities/2025-09-quanta-talks-addiction-concepts-challeng"
     },
     {
       "id": "2025-04-open-junior-mental-calculation-algerian-",
@@ -2633,7 +2649,7 @@
         "fr": "Université d’Alger 1",
         "ar": "جامعة الجزائر 1"
       },
-      "url": "https://quantaclubdz.com/activities/2025-04-open-junior-mental-calculation-algerian-"
+      "url": "https://www.quantaclubdz.com/activities/2025-04-open-junior-mental-calculation-algerian-"
     },
     {
       "id": "2025-03-quanta-talk-mental-health-stress-coping",
@@ -2651,7 +2667,7 @@
         "fr": "En ligne",
         "ar": "عن بُعد"
       },
-      "url": "https://quantaclubdz.com/activities/2025-03-quanta-talk-mental-health-stress-coping"
+      "url": "https://www.quantaclubdz.com/activities/2025-03-quanta-talk-mental-health-stress-coping"
     },
     {
       "id": "2025-03-cse-around-algeria-mastering-tableau-for",
@@ -2669,7 +2685,7 @@
         "fr": "Bibliothèque Centrale",
         "ar": "المكتبة المركزية"
       },
-      "url": "https://quantaclubdz.com/activities/2025-03-cse-around-algeria-mastering-tableau-for"
+      "url": "https://www.quantaclubdz.com/activities/2025-03-cse-around-algeria-mastering-tableau-for"
     },
     {
       "id": "2025-03-community-iftar-1st-anniversary-sahra-sc",
@@ -2687,7 +2703,7 @@
         "fr": "Faculté des Sciences",
         "ar": "كلية العلوم"
       },
-      "url": "https://quantaclubdz.com/activities/2025-03-community-iftar-1st-anniversary-sahra-sc"
+      "url": "https://www.quantaclubdz.com/activities/2025-03-community-iftar-1st-anniversary-sahra-sc"
     },
     {
       "id": "2025-03-astro-sahra-ten-nights-of-inter-club-ast",
@@ -2705,7 +2721,7 @@
         "fr": "En ligne (10 soirées)",
         "ar": "عن بُعد (17–27 مارس)"
       },
-      "url": "https://quantaclubdz.com/activities/2025-03-astro-sahra-ten-nights-of-inter-club-ast"
+      "url": "https://www.quantaclubdz.com/activities/2025-03-astro-sahra-ten-nights-of-inter-club-ast"
     },
     {
       "id": "2025-03-pi-day-interdisciplinary-applications-sh",
@@ -2723,7 +2739,7 @@
         "fr": "Faculté des Sciences",
         "ar": "كلية العلوم"
       },
-      "url": "https://quantaclubdz.com/activities/2025-03-pi-day-interdisciplinary-applications-sh"
+      "url": "https://www.quantaclubdz.com/activities/2025-03-pi-day-interdisciplinary-applications-sh"
     },
     {
       "id": "2025-02-race-to-space-3-astrophysics-ai-planetar",
@@ -2741,7 +2757,7 @@
         "fr": "Ibn Baatouch & DAI",
         "ar": "مدرج ابن بعطوش ودار الذكاء"
       },
-      "url": "https://quantaclubdz.com/activities/2025-02-race-to-space-3-astrophysics-ai-planetar"
+      "url": "https://www.quantaclubdz.com/activities/2025-02-race-to-space-3-astrophysics-ai-planetar"
     },
     {
       "id": "2025-02-galactic-rally-interactive-astronomy-cor",
@@ -2759,7 +2775,7 @@
         "fr": "Université Saad Dahlab · Blida 1",
         "ar": "جامعة سعد دحلب · البليدة 1"
       },
-      "url": "https://quantaclubdz.com/activities/2025-02-galactic-rally-interactive-astronomy-cor"
+      "url": "https://www.quantaclubdz.com/activities/2025-02-galactic-rally-interactive-astronomy-cor"
     },
     {
       "id": "2025-02-quanta-talks-university-life-perspective",
@@ -2777,7 +2793,7 @@
         "fr": "Centre Culturel Américain",
         "ar": "المركز الثقافي الأمريكي"
       },
-      "url": "https://quantaclubdz.com/activities/2025-02-quanta-talks-university-life-perspective"
+      "url": "https://www.quantaclubdz.com/activities/2025-02-quanta-talks-university-life-perspective"
     },
     {
       "id": "2025-02-money-talks-algiers-3-astrolab-day-3-ast",
@@ -2795,7 +2811,7 @@
         "fr": "Alger 3 & American Corner Hydra",
         "ar": "جامعة الجزائر 3 والبيت الأمريكي بحيدرة"
       },
-      "url": "https://quantaclubdz.com/activities/2025-02-money-talks-algiers-3-astrolab-day-3-ast"
+      "url": "https://www.quantaclubdz.com/activities/2025-02-money-talks-algiers-3-astrolab-day-3-ast"
     },
     {
       "id": "2025-02-qnexus25-topological-quantum-computing-q",
@@ -2813,7 +2829,7 @@
         "fr": "Maison de l’IA (DAI)",
         "ar": "دار الذكاء الاصطناعي"
       },
-      "url": "https://quantaclubdz.com/activities/2025-02-qnexus25-topological-quantum-computing-q"
+      "url": "https://www.quantaclubdz.com/activities/2025-02-qnexus25-topological-quantum-computing-q"
     },
     {
       "id": "2025-02-2nd-majalis-symposium-reading-circles-in",
@@ -2831,7 +2847,7 @@
         "fr": "Auditorium DAI",
         "ar": "مدرج دار الذكاء الاصطناعي"
       },
-      "url": "https://quantaclubdz.com/activities/2025-02-2nd-majalis-symposium-reading-circles-in"
+      "url": "https://www.quantaclubdz.com/activities/2025-02-2nd-majalis-symposium-reading-circles-in"
     },
     {
       "id": "2025-02-express-js-backend-engineering-2-day-boo",
@@ -2849,7 +2865,7 @@
         "fr": "Bibliothèque Centrale",
         "ar": "المكتبة المركزية"
       },
-      "url": "https://quantaclubdz.com/activities/2025-02-express-js-backend-engineering-2-day-boo"
+      "url": "https://www.quantaclubdz.com/activities/2025-02-express-js-backend-engineering-2-day-boo"
     },
     {
       "id": "2025-01-the-mini-spell-in-bouz-super-mario-editi",
@@ -2867,7 +2883,7 @@
         "fr": "DAI & Alger 3",
         "ar": "دار الذكاء وجامعة الجزائر 3"
       },
-      "url": "https://quantaclubdz.com/activities/2025-01-the-mini-spell-in-bouz-super-mario-editi"
+      "url": "https://www.quantaclubdz.com/activities/2025-01-the-mini-spell-in-bouz-super-mario-editi"
     },
     {
       "id": "2025-01-innovision-inter-club-entrepreneurship-e",
@@ -2885,7 +2901,7 @@
         "fr": "Centre IN-Network · Hydra",
         "ar": "مركز IN-Network · حيدرة"
       },
-      "url": "https://quantaclubdz.com/activities/2025-01-innovision-inter-club-entrepreneurship-e"
+      "url": "https://www.quantaclubdz.com/activities/2025-01-innovision-inter-club-entrepreneurship-e"
     },
     {
       "id": "2025-01-board-leadership-governance-workshop-by-",
@@ -2903,7 +2919,7 @@
         "fr": "Bibliothèque Centrale",
         "ar": "المكتبة المركزية"
       },
-      "url": "https://quantaclubdz.com/activities/2025-01-board-leadership-governance-workshop-by-"
+      "url": "https://www.quantaclubdz.com/activities/2025-01-board-leadership-governance-workshop-by-"
     },
     {
       "id": "2025-01-quanta-talk-pop-science-public-scientifi",
@@ -2921,7 +2937,7 @@
         "fr": "Centre Culturel Américain",
         "ar": "المركز الثقافي الأمريكي"
       },
-      "url": "https://quantaclubdz.com/activities/2025-01-quanta-talk-pop-science-public-scientifi"
+      "url": "https://www.quantaclubdz.com/activities/2025-01-quanta-talk-pop-science-public-scientifi"
     },
     {
       "id": "2024-12-2024-2025-welcome-day-internal-charter-p",
@@ -2939,7 +2955,7 @@
         "fr": "Maison de l’IA (DAI)",
         "ar": "دار الذكاء الاصطناعي"
       },
-      "url": "https://quantaclubdz.com/activities/2024-12-2024-2025-welcome-day-internal-charter-p"
+      "url": "https://www.quantaclubdz.com/activities/2024-12-2024-2025-welcome-day-internal-charter-p"
     },
     {
       "id": "2024-12-khebbich-camp-5-day-exam-prep-movie-day-",
@@ -2957,7 +2973,7 @@
         "fr": "Bibliothèque Centrale & DAI",
         "ar": "المكتبة المركزية ودار الذكاء"
       },
-      "url": "https://quantaclubdz.com/activities/2024-12-khebbich-camp-5-day-exam-prep-movie-day-"
+      "url": "https://www.quantaclubdz.com/activities/2024-12-khebbich-camp-5-day-exam-prep-movie-day-"
     },
     {
       "id": "2024-12-kherdja-science-ecological-field-trip-in",
@@ -2975,7 +2991,7 @@
         "fr": "Lac Dhaya · Médéa",
         "ar": "بحيرة داية · المدية"
       },
-      "url": "https://quantaclubdz.com/activities/2024-12-kherdja-science-ecological-field-trip-in"
+      "url": "https://www.quantaclubdz.com/activities/2024-12-kherdja-science-ecological-field-trip-in"
     },
     {
       "id": "2024-12-world-arabic-language-scientific-day-cel",
@@ -2993,7 +3009,7 @@
         "fr": "Parvis de la Faculté & Bibliothèque",
         "ar": "ساحة كلية العلوم والمكتبة المركزية"
       },
-      "url": "https://quantaclubdz.com/activities/2024-12-world-arabic-language-scientific-day-cel"
+      "url": "https://www.quantaclubdz.com/activities/2024-12-world-arabic-language-scientific-day-cel"
     },
     {
       "id": "2024-12-wissam-al-alim-organization-support-algi",
@@ -3011,7 +3027,7 @@
         "fr": "Djamaâ El-Djazaïr & Univ. Laghouat",
         "ar": "جامع الجزائر الكبير وجامعة الأغواط"
       },
-      "url": "https://quantaclubdz.com/activities/2024-12-wissam-al-alim-organization-support-algi"
+      "url": "https://www.quantaclubdz.com/activities/2024-12-wissam-al-alim-organization-support-algi"
     },
     {
       "id": "2024-12-quanta-talks-impact-of-ai-in-our-daily-l",
@@ -3029,7 +3045,7 @@
         "fr": "Centre Culturel Américain",
         "ar": "المركز الثقافي الأمريكي"
       },
-      "url": "https://quantaclubdz.com/activities/2024-12-quanta-talks-impact-of-ai-in-our-daily-l"
+      "url": "https://www.quantaclubdz.com/activities/2024-12-quanta-talks-impact-of-ai-in-our-daily-l"
     },
     {
       "id": "2024-11-sahra-science-november-history-present-r",
@@ -3047,7 +3063,7 @@
         "fr": "Faculté des Sciences",
         "ar": "كلية العلوم"
       },
-      "url": "https://quantaclubdz.com/activities/2024-11-sahra-science-november-history-present-r"
+      "url": "https://www.quantaclubdz.com/activities/2024-11-sahra-science-november-history-present-r"
     },
     {
       "id": "2024-11-workshop-how-to-choose-what-to-read-by-a",
@@ -3065,7 +3081,7 @@
         "fr": "Bibliothèque Centrale",
         "ar": "المكتبة المركزية"
       },
-      "url": "https://quantaclubdz.com/activities/2024-11-workshop-how-to-choose-what-to-read-by-a"
+      "url": "https://www.quantaclubdz.com/activities/2024-11-workshop-how-to-choose-what-to-read-by-a"
     },
     {
       "id": "2024-11-egm-week-university-tour-science-entrepr",
@@ -3083,7 +3099,7 @@
         "fr": "Faculté des Sciences",
         "ar": "كلية العلوم"
       },
-      "url": "https://quantaclubdz.com/activities/2024-11-egm-week-university-tour-science-entrepr"
+      "url": "https://www.quantaclubdz.com/activities/2024-11-egm-week-university-tour-science-entrepr"
     },
     {
       "id": "2024-11-young-leader-russian-school-student-lead",
@@ -3101,7 +3117,7 @@
         "fr": "Maison de l’IA (DAI)",
         "ar": "دار الذكاء الاصطناعي"
       },
-      "url": "https://quantaclubdz.com/activities/2024-11-young-leader-russian-school-student-lead"
+      "url": "https://www.quantaclubdz.com/activities/2024-11-young-leader-russian-school-student-lead"
     },
     {
       "id": "2024-11-algiers-expo-sciences-4th-edition-intera",
@@ -3119,7 +3135,7 @@
         "fr": "Salle Mokhtar Aribi · Alger",
         "ar": "قاعة مختار عريبي · العاصمة"
       },
-      "url": "https://quantaclubdz.com/activities/2024-11-algiers-expo-sciences-4th-edition-intera"
+      "url": "https://www.quantaclubdz.com/activities/2024-11-algiers-expo-sciences-4th-edition-intera"
     },
     {
       "id": "2024-11-quanta-talk-prostate-cancer-early-screen",
@@ -3137,7 +3153,7 @@
         "fr": "En ligne",
         "ar": "عن بُعد"
       },
-      "url": "https://quantaclubdz.com/activities/2024-11-quanta-talk-prostate-cancer-early-screen"
+      "url": "https://www.quantaclubdz.com/activities/2024-11-quanta-talk-prostate-cancer-early-screen"
     },
     {
       "id": "2024-11-inter-club-pink-october-blue-november-ca",
@@ -3155,7 +3171,7 @@
         "fr": "Université d’Alger 1",
         "ar": "جامعة الجزائر 1"
       },
-      "url": "https://quantaclubdz.com/activities/2024-11-inter-club-pink-october-blue-november-ca"
+      "url": "https://www.quantaclubdz.com/activities/2024-11-inter-club-pink-october-blue-november-ca"
     },
     {
       "id": "2024-11-sahra-science-oncology-panel-with-specia",
@@ -3173,7 +3189,7 @@
         "fr": "Faculté des Sciences",
         "ar": "كلية العلوم"
       },
-      "url": "https://quantaclubdz.com/activities/2024-11-sahra-science-oncology-panel-with-specia"
+      "url": "https://www.quantaclubdz.com/activities/2024-11-sahra-science-oncology-panel-with-specia"
     },
     {
       "id": "2024-10-journee-d-art-et-de-solidarite-aiesec-al",
@@ -3191,7 +3207,7 @@
         "fr": "In-tuition · Saïd Hamdine",
         "ar": "مقر إن-تيويشن · سعيد حمدين"
       },
-      "url": "https://quantaclubdz.com/activities/2024-10-journee-d-art-et-de-solidarite-aiesec-al"
+      "url": "https://www.quantaclubdz.com/activities/2024-10-journee-d-art-et-de-solidarite-aiesec-al"
     },
     {
       "id": "2024-10-egm-pink-october-hope-heals-media-collab",
@@ -3209,7 +3225,7 @@
         "fr": "Université d’Alger 3",
         "ar": "جامعة الجزائر 3"
       },
-      "url": "https://quantaclubdz.com/activities/2024-10-egm-pink-october-hope-heals-media-collab"
+      "url": "https://www.quantaclubdz.com/activities/2024-10-egm-pink-october-hope-heals-media-collab"
     },
     {
       "id": "2024-10-quanta-talks-breast-cancer-awareness-wit",
@@ -3227,7 +3243,7 @@
         "fr": "En ligne",
         "ar": "عن بُعد"
       },
-      "url": "https://quantaclubdz.com/activities/2024-10-quanta-talks-breast-cancer-awareness-wit"
+      "url": "https://www.quantaclubdz.com/activities/2024-10-quanta-talks-breast-cancer-awareness-wit"
     },
     {
       "id": "2024-09-quanta-talks-uni-life-orientation",
@@ -3245,7 +3261,7 @@
         "fr": "En ligne",
         "ar": "عن بُعد"
       },
-      "url": "https://quantaclubdz.com/activities/2024-09-quanta-talks-uni-life-orientation"
+      "url": "https://www.quantaclubdz.com/activities/2024-09-quanta-talks-uni-life-orientation"
     },
     {
       "id": "2024-09-quanta-talks-bio-terrorism-biosafety",
@@ -3263,7 +3279,7 @@
         "fr": "En ligne",
         "ar": "عن بُعد"
       },
-      "url": "https://quantaclubdz.com/activities/2024-09-quanta-talks-bio-terrorism-biosafety"
+      "url": "https://www.quantaclubdz.com/activities/2024-09-quanta-talks-bio-terrorism-biosafety"
     },
     {
       "id": "2024-09-tekkid-event-participation-united-algeri",
@@ -3281,7 +3297,7 @@
         "fr": "ISS · Bordj El Kiffan",
         "ar": "المعهد العالي للعلوم · برج الكيفان"
       },
-      "url": "https://quantaclubdz.com/activities/2024-09-tekkid-event-participation-united-algeri"
+      "url": "https://www.quantaclubdz.com/activities/2024-09-tekkid-event-participation-united-algeri"
     },
     {
       "id": "2024-09-arab-astrophotographer-2nd-edition-colla",
@@ -3299,7 +3315,7 @@
         "fr": "Union Arabe d’Astronomie",
         "ar": "الاتحاد العربي لعلم الفلك ومؤسسة تليد"
       },
-      "url": "https://quantaclubdz.com/activities/2024-09-arab-astrophotographer-2nd-edition-colla"
+      "url": "https://www.quantaclubdz.com/activities/2024-09-arab-astrophotographer-2nd-edition-colla"
     },
     {
       "id": "2024-08-quanta-talks-mental-health",
@@ -3317,7 +3333,7 @@
         "fr": "En ligne",
         "ar": "عن بُعد"
       },
-      "url": "https://quantaclubdz.com/activities/2024-08-quanta-talks-mental-health"
+      "url": "https://www.quantaclubdz.com/activities/2024-08-quanta-talks-mental-health"
     },
     {
       "id": "2024-08-quanta-talks-why-does-time-fly",
@@ -3335,7 +3351,7 @@
         "fr": "En ligne",
         "ar": "عن بُعد"
       },
-      "url": "https://quantaclubdz.com/activities/2024-08-quanta-talks-why-does-time-fly"
+      "url": "https://www.quantaclubdz.com/activities/2024-08-quanta-talks-why-does-time-fly"
     },
     {
       "id": "2024-08-quanta-talks-the-evolution-of-the-univer",
@@ -3353,7 +3369,7 @@
         "fr": "En ligne",
         "ar": "عن بُعد"
       },
-      "url": "https://quantaclubdz.com/activities/2024-08-quanta-talks-the-evolution-of-the-univer"
+      "url": "https://www.quantaclubdz.com/activities/2024-08-quanta-talks-the-evolution-of-the-univer"
     },
     {
       "id": "2024-06-inaugural-6-day-quanta-science-summer-ca",
@@ -3371,7 +3387,7 @@
         "fr": "Faculté des Sciences (22–29 juin)",
         "ar": "كلية العلوم (22–29 جوان)"
       },
-      "url": "https://quantaclubdz.com/activities/2024-06-inaugural-6-day-quanta-science-summer-ca"
+      "url": "https://www.quantaclubdz.com/activities/2024-06-inaugural-6-day-quanta-science-summer-ca"
     },
     {
       "id": "2024-06-tipaza-equestrian-team-cohesion-outing",
@@ -3389,7 +3405,7 @@
         "fr": "Tipaza",
         "ar": "ولاية تيبازة"
       },
-      "url": "https://quantaclubdz.com/activities/2024-06-tipaza-equestrian-team-cohesion-outing"
+      "url": "https://www.quantaclubdz.com/activities/2024-06-tipaza-equestrian-team-cohesion-outing"
     },
     {
       "id": "2024-06-ouas-documentary-screening-commemorating",
@@ -3407,7 +3423,7 @@
         "fr": "Bibliothèque Centrale",
         "ar": "المكتبة المركزية"
       },
-      "url": "https://quantaclubdz.com/activities/2024-06-ouas-documentary-screening-commemorating"
+      "url": "https://www.quantaclubdz.com/activities/2024-06-ouas-documentary-screening-commemorating"
     },
     {
       "id": "2024-05-sahra-science-3rd-ed-attended-by-dean-m-",
@@ -3425,7 +3441,7 @@
         "fr": "Faculté des Sciences",
         "ar": "كلية العلوم"
       },
-      "url": "https://quantaclubdz.com/activities/2024-05-sahra-science-3rd-ed-attended-by-dean-m-"
+      "url": "https://www.quantaclubdz.com/activities/2024-05-sahra-science-3rd-ed-attended-by-dean-m-"
     },
     {
       "id": "2024-05-best-university-club-award-national-cere",
@@ -3443,7 +3459,7 @@
         "fr": "Alger 1 & Pôle Sidi Abdellah",
         "ar": "جامعة الجزائر 1 وسيدي عبد الله"
       },
-      "url": "https://quantaclubdz.com/activities/2024-05-best-university-club-award-national-cere"
+      "url": "https://www.quantaclubdz.com/activities/2024-05-best-university-club-award-national-cere"
     },
     {
       "id": "2024-05-spacecraft-national-aerospace-event-asal",
@@ -3461,7 +3477,7 @@
         "fr": "Faculté de Médecine Ziania",
         "ar": "كلية الطب الزيانية"
       },
-      "url": "https://quantaclubdz.com/activities/2024-05-spacecraft-national-aerospace-event-asal"
+      "url": "https://www.quantaclubdz.com/activities/2024-05-spacecraft-national-aerospace-event-asal"
     },
     {
       "id": "2024-04-the-mini-spell-in-bouz-marvel-edition-wi",
@@ -3479,7 +3495,7 @@
         "fr": "Bibliothèque Centrale",
         "ar": "المكتبة المركزية"
       },
-      "url": "https://quantaclubdz.com/activities/2024-04-the-mini-spell-in-bouz-marvel-edition-wi"
+      "url": "https://www.quantaclubdz.com/activities/2024-04-the-mini-spell-in-bouz-marvel-edition-wi"
     },
     {
       "id": "2024-04-sahra-science-the-mathematical-lens",
@@ -3497,7 +3513,7 @@
         "fr": "Faculté des Sciences",
         "ar": "كلية العلوم"
       },
-      "url": "https://quantaclubdz.com/activities/2024-04-sahra-science-the-mathematical-lens"
+      "url": "https://www.quantaclubdz.com/activities/2024-04-sahra-science-the-mathematical-lens"
     },
     {
       "id": "2024-04-scientific-typesetting-with-latex-by-ime",
@@ -3515,7 +3531,7 @@
         "fr": "Faculté des Sciences",
         "ar": "كلية العلوم"
       },
-      "url": "https://quantaclubdz.com/activities/2024-04-scientific-typesetting-with-latex-by-ime"
+      "url": "https://www.quantaclubdz.com/activities/2024-04-scientific-typesetting-with-latex-by-ime"
     },
     {
       "id": "2024-04-youm-el-ilm-science-day-commemoration-an",
@@ -3533,7 +3549,7 @@
         "fr": "Université d’Alger 1",
         "ar": "جامعة الجزائر 1"
       },
-      "url": "https://quantaclubdz.com/activities/2024-04-youm-el-ilm-science-day-commemoration-an"
+      "url": "https://www.quantaclubdz.com/activities/2024-04-youm-el-ilm-science-day-commemoration-an"
     },
     {
       "id": "2024-03-1st-annual-inter-club-faculty-community-",
@@ -3551,7 +3567,7 @@
         "fr": "Faculté des Sciences",
         "ar": "كلية العلوم"
       },
-      "url": "https://quantaclubdz.com/activities/2024-03-1st-annual-inter-club-faculty-community-"
+      "url": "https://www.quantaclubdz.com/activities/2024-03-1st-annual-inter-club-faculty-community-"
     },
     {
       "id": "2024-03-programming-paradigms-conference-by-prof",
@@ -3569,7 +3585,7 @@
         "fr": "Bibliothèque Centrale · Alger 1",
         "ar": "المكتبة المركزية"
       },
-      "url": "https://quantaclubdz.com/activities/2024-03-programming-paradigms-conference-by-prof"
+      "url": "https://www.quantaclubdz.com/activities/2024-03-programming-paradigms-conference-by-prof"
     },
     {
       "id": "2024-03-inaugural-pi-day-workshops-math-games",
@@ -3587,7 +3603,7 @@
         "fr": "Université d’Alger 1",
         "ar": "جامعة الجزائر 1"
       },
-      "url": "https://quantaclubdz.com/activities/2024-03-inaugural-pi-day-workshops-math-games"
+      "url": "https://www.quantaclubdz.com/activities/2024-03-inaugural-pi-day-workshops-math-games"
     },
     {
       "id": "2024-03-scientific-storytelling-voiceover-studio",
@@ -3605,7 +3621,7 @@
         "fr": "Bibliothèque Centrale",
         "ar": "المكتبة المركزية (الطابق 1)"
       },
-      "url": "https://quantaclubdz.com/activities/2024-03-scientific-storytelling-voiceover-studio"
+      "url": "https://www.quantaclubdz.com/activities/2024-03-scientific-storytelling-voiceover-studio"
     },
     {
       "id": "2024-03-a-la-bonne-heure-live-tv-interview-on-qu",
@@ -3623,7 +3639,7 @@
         "fr": "Canal Algérie TV",
         "ar": "قناة الجزائرية"
       },
-      "url": "https://quantaclubdz.com/activities/2024-03-a-la-bonne-heure-live-tv-interview-on-qu"
+      "url": "https://www.quantaclubdz.com/activities/2024-03-a-la-bonne-heure-live-tv-interview-on-qu"
     },
     {
       "id": "2024-02-astro-ai-week-artificial-intelligence-ap",
@@ -3641,7 +3657,7 @@
         "fr": "Maison de l’IA (29 fév – 7 mars)",
         "ar": "دار الذكاء الاصطناعي (29 فيفري – 7 مارس)"
       },
-      "url": "https://quantaclubdz.com/activities/2024-02-astro-ai-week-artificial-intelligence-ap"
+      "url": "https://www.quantaclubdz.com/activities/2024-02-astro-ai-week-artificial-intelligence-ap"
     },
     {
       "id": "2024-02-introduction-to-web-development-html-css",
@@ -3659,7 +3675,7 @@
         "fr": "Bibliothèque Centrale · Alger 1",
         "ar": "المكتبة المركزية"
       },
-      "url": "https://quantaclubdz.com/activities/2024-02-introduction-to-web-development-html-css"
+      "url": "https://www.quantaclubdz.com/activities/2024-02-introduction-to-web-development-html-css"
     },
     {
       "id": "2024-02-okrs-strategic-planning-key-results-meth",
@@ -3677,7 +3693,7 @@
         "fr": "Faculté des Sciences",
         "ar": "كلية العلوم"
       },
-      "url": "https://quantaclubdz.com/activities/2024-02-okrs-strategic-planning-key-results-meth"
+      "url": "https://www.quantaclubdz.com/activities/2024-02-okrs-strategic-planning-key-results-meth"
     },
     {
       "id": "2024-02-team-building-field-outing-at-jardin-d-e",
@@ -3695,7 +3711,7 @@
         "fr": "Jardin d’Essai du Hamma",
         "ar": "حديقة التجارب بالحامة"
       },
-      "url": "https://quantaclubdz.com/activities/2024-02-team-building-field-outing-at-jardin-d-e"
+      "url": "https://www.quantaclubdz.com/activities/2024-02-team-building-field-outing-at-jardin-d-e"
     },
     {
       "id": "2024-01-growth-marketing-workshop-for-scientific",
@@ -3713,7 +3729,7 @@
         "fr": "NeuronCowork · Alger",
         "ar": "فضاء NeuronCowork"
       },
-      "url": "https://quantaclubdz.com/activities/2024-01-growth-marketing-workshop-for-scientific"
+      "url": "https://www.quantaclubdz.com/activities/2024-01-growth-marketing-workshop-for-scientific"
     },
     {
       "id": "2023-12-space-cinema-scientific-debate-movie-day",
@@ -3731,7 +3747,7 @@
         "fr": "Maison de l’IA (DAI)",
         "ar": "دار الذكاء الاصطناعي"
       },
-      "url": "https://quantaclubdz.com/activities/2023-12-space-cinema-scientific-debate-movie-day"
+      "url": "https://www.quantaclubdz.com/activities/2023-12-space-cinema-scientific-debate-movie-day"
     },
     {
       "id": "2023-12-wissam-al-alim-organization-assistance",
@@ -3749,7 +3765,7 @@
         "fr": "Salle Atlas · Bab El Oued",
         "ar": "قاعة الأطلس · باب الواد"
       },
-      "url": "https://quantaclubdz.com/activities/2023-12-wissam-al-alim-organization-assistance"
+      "url": "https://www.quantaclubdz.com/activities/2023-12-wissam-al-alim-organization-assistance"
     },
     {
       "id": "2023-12-race-to-space-2-bonjour-d-algerie-tv-bro",
@@ -3767,7 +3783,7 @@
         "fr": "Amphi Ben Baatouch + Canal Algérie",
         "ar": "قاعة بن بعطوش وقناة الجزائرية"
       },
-      "url": "https://quantaclubdz.com/activities/2023-12-race-to-space-2-bonjour-d-algerie-tv-bro"
+      "url": "https://www.quantaclubdz.com/activities/2023-12-race-to-space-2-bonjour-d-algerie-tv-bro"
     },
     {
       "id": "2023-11-international-day-of-solidarity-with-the",
@@ -3785,7 +3801,7 @@
         "fr": "Maison de l’IA (DAI)",
         "ar": "دار الذكاء الاصطناعي"
       },
-      "url": "https://quantaclubdz.com/activities/2023-11-international-day-of-solidarity-with-the"
+      "url": "https://www.quantaclubdz.com/activities/2023-11-international-day-of-solidarity-with-the"
     },
     {
       "id": "2023-11-introduction-to-python-programming-works",
@@ -3803,7 +3819,7 @@
         "fr": "Bibliothèque Centrale · Alger 1",
         "ar": "المكتبة المركزية"
       },
-      "url": "https://quantaclubdz.com/activities/2023-11-introduction-to-python-programming-works"
+      "url": "https://www.quantaclubdz.com/activities/2023-11-introduction-to-python-programming-works"
     },
     {
       "id": "2023-11-welcome-day-2023-open-campus-exchange",
@@ -3821,7 +3837,7 @@
         "fr": "Maison de l’IA (DAI)",
         "ar": "دار الذكاء الاصطناعي"
       },
-      "url": "https://quantaclubdz.com/activities/2023-11-welcome-day-2023-open-campus-exchange"
+      "url": "https://www.quantaclubdz.com/activities/2023-11-welcome-day-2023-open-campus-exchange"
     },
     {
       "id": "2023-10-space-astronomy-week-at-usthb-physica-cl",
@@ -3839,7 +3855,7 @@
         "fr": "USTHB · Bab Ezzouar",
         "ar": "جامعة USTHB · باب الزوار"
       },
-      "url": "https://quantaclubdz.com/activities/2023-10-space-astronomy-week-at-usthb-physica-cl"
+      "url": "https://www.quantaclubdz.com/activities/2023-10-space-astronomy-week-at-usthb-physica-cl"
     },
     {
       "id": "2023-10-academic-year-opening-presentations-stud",
@@ -3857,7 +3873,7 @@
         "fr": "Université d’Alger 1",
         "ar": "جامعة الجزائر 1"
       },
-      "url": "https://quantaclubdz.com/activities/2023-10-academic-year-opening-presentations-stud"
+      "url": "https://www.quantaclubdz.com/activities/2023-10-academic-year-opening-presentations-stud"
     },
     {
       "id": "2023-10-pink-october-breast-cancer-awareness-cam",
@@ -3875,7 +3891,7 @@
         "fr": "Centre médical universitaire",
         "ar": "جامعة الجزائر 1 والمركز الطبي"
       },
-      "url": "https://quantaclubdz.com/activities/2023-10-pink-october-breast-cancer-awareness-cam"
+      "url": "https://www.quantaclubdz.com/activities/2023-10-pink-october-breast-cancer-awareness-cam"
     },
     {
       "id": "2023-08-visiophysics-national-olympiad-algerian-",
@@ -3893,7 +3909,7 @@
         "fr": "En ligne (13–18 août)",
         "ar": "عن بُعد (13–18 أوت)"
       },
-      "url": "https://quantaclubdz.com/activities/2023-08-visiophysics-national-olympiad-algerian-"
+      "url": "https://www.quantaclubdz.com/activities/2023-08-visiophysics-national-olympiad-algerian-"
     }
   ]
 }

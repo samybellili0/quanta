@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Check, ChevronDown, Globe, Mail, Menu, Plus, X } from 'lucide-react';
 import { useLang, LANGS, LANG_NAMES, LANG_SHORT, LANG_CODES } from '../i18n.jsx';
+import { parseLocalizedPath } from '../data/seo.js';
 import { CLUB_INFO } from '../data/club.js';
 import { PROJECTS } from '../data/projects.js';
 import { EASE_OUT_EXPO, Magnetic, SPRING_SNAPPY } from './MotionPrimitives.jsx';
@@ -83,6 +84,8 @@ export function StatusPill({ quiet = false }) {
  */
 export function LangSeg({ placement = 'bottom' }) {
   const { lang, setLang, t } = useLang();
+  const { pathname, search } = useLocation();
+  const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const wrapRef = useRef(null);
   const triggerRef = useRef(null);
@@ -162,6 +165,11 @@ export function LangSeg({ placement = 'bottom' }) {
                       onClick={() => {
                         setLang(l);
                         setOpen(false);
+                        const { pathLang, basePath } = parseLocalizedPath(pathname);
+                        if (pathLang) {
+                          const target = l === 'en' ? basePath : (basePath === '/' ? `/${l}` : `/${l}${basePath}`);
+                          navigate(`${target}${search}`, { replace: true });
+                        }
                       }}
                     >
                       <span className="langmenu__left">

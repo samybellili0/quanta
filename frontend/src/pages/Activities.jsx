@@ -4,7 +4,8 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, LayoutGrid, List, Search, SlidersHorizontal, X } from 'lucide-react';
 import { useLang } from '../i18n.jsx';
 import { ACTIVITIES } from '../data/activities.js';
-import { SERIES } from '../data/club.js';
+import { DEPARTMENTS, EXECUTIVE_BOARD, SCIENTIFIC_TEAMS, SERIES } from '../data/club.js';
+import { PROJECTS } from '../data/projects.js';
 import { DirArrow, Frame } from '../components/ui.jsx';
 import {
   EASE_OUT_EXPO,
@@ -18,7 +19,21 @@ import { NotFound } from './Other.jsx';
 const TYPES = ['flagship', 'talks', 'workshop', 'competition', 'conference', 'community'];
 const SEASON_IDS = [...new Set(ACTIVITIES.map((a) => a.season))].sort().reverse();
 const SERIES_NAME = Object.fromEntries(SERIES.map((s) => [s.id, s.name]));
-const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u064b-\u065f]/g, '');
+const norm = (s) =>
+  String(s || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f\u064b-\u065f]/g, '')
+    .replace(/[أإآ]/g, 'ا')
+    .replace(/ى/g, 'ي')
+    .replace(/ة/g, 'ه');
+
+const textBlob = (obj) => {
+  if (!obj) return '';
+  if (typeof obj === 'string') return obj;
+  if (Array.isArray(obj)) return obj.map(textBlob).join(' ');
+  return Object.values(obj).map(textBlob).join(' ');
+};
 
 function Chip({ on, onClick, children }) {
   return (
@@ -31,12 +46,17 @@ function Chip({ on, onClick, children }) {
 export function ActivitiesPage() {
   const { t, pick, fmtDate } = useLang();
   const [params, setParams] = useSearchParams();
-  const [q, setQ] = useState('');
+  const qParam = params.get('q') || '';
+  const [q, setQ] = useState(qParam);
   const [view, setView] = useState('gallery');
   const type = params.get('type') || '';
   const season = params.get('season') || '';
   const series = params.get('series') || '';
   const [showFilters, setShowFilters] = useState(Boolean(type || season || series));
+
+  useEffect(() => {
+    setQ(qParam);
+  }, [qParam]);
 
   const set = (k, v) => {
     const p = new URLSearchParams(params);
@@ -44,13 +64,53 @@ export function ActivitiesPage() {
     setParams(p, { replace: true });
   };
 
+  const onSearchChange = (val) => {
+    setQ(val);
+    set('q', val.trim() ? val : '');
+  };
+
   const list = useMemo(() => {
     const nq = norm(q.trim());
     return ACTIVITIES.filter((a) => (!type || a.type === type)
       && (!season || a.season === season)
       && (!series || a.series === series)
-      && (!nq || norm(Object.values(a.title).join(' ') + Object.values(a.place || {}).join(' ')).includes(nq)));
+      && (!nq || norm(
+        textBlob([a.title, a.place, a.summary, a.highlights, a.type, a.season, SERIES_NAME[a.series]]),
+      ).includes(nq)));
   }, [q, type, season, series]);
+
+  const crossMatches = useMemo(() => {
+    const nq = norm(q.trim());
+    if (nq.length < 2) return [];
+    const hits = [];
+    for (const p of PROJECTS) {
+      if (norm(textBlob([p.name, p.nameAr, p.kicker, p.tagline, p.goal, p.stack])).includes(nq)) {
+        hits.push({ to: `/lab/${p.slug}`, title: p.name, sub: pick(p.kicker) });
+      }
+    }
+    for (const m of EXECUTIVE_BOARD) {
+      if (norm(textBlob([m.name, m.role, m.department, m.field])).includes(nq)) {
+        hits.push({ to: `/team/${m.id}`, title: m.name, sub: pick(m.role) });
+      }
+    }
+    for (const d of DEPARTMENTS) {
+      if (norm(textBlob([d.title, d.lead, d.role, d.code])).includes(nq)) {
+        hits.push({ to: '/team', title: pick(d.title), sub: `${d.code} · ${d.lead}` });
+      }
+    }
+    for (const st of SCIENTIFIC_TEAMS) {
+      if (norm(textBlob(st)).includes(nq)) {
+        hits.push({ to: '/team', title: pick(st), sub: t('team.teams') });
+      }
+    }
+    if (norm('qscience magazine مجلة revue articles science research').includes(nq)) {
+      hits.push({ to: '/qscience', title: 'Qscience', sub: t('q.kicker') });
+    }
+    if (norm('join apply انضمام الترشح university algiers faculty sciences جامعة الجزائر كلية العلوم').includes(nq)) {
+      hits.push({ to: '/join', title: t('join.title'), sub: t('home.closeKicker') });
+    }
+    return hits.slice(0, 6);
+  }, [q, pick, t]);
 
   const filtered = Boolean(q || type || season || series);
 
@@ -82,7 +142,7 @@ export function ActivitiesPage() {
             <label className="search">
               <Search size={16} strokeWidth={1.7} aria-hidden="true" />
               <span className="sr">{t('acts.search')}</span>
-              <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('acts.search')} />
+              <input type="search" value={q} onChange={(e) => onSearchChange(e.target.value)} placeholder={t('acts.search')} />
             </label>
 
             <div className="filters__tools">
@@ -173,7 +233,24 @@ export function ActivitiesPage() {
       </div>
 
       <div className="wrap acts">
-        {list.length === 0 && (
+        {crossMatches.length > 0 && (
+          <section className="acts-cross" aria-label={t('acts.alsoFound')}>
+            <h2 className="acts-cross__head">{t('acts.alsoFound')}</h2>
+            <div className="acts-cross__list">
+              {crossMatches.map((m, idx) => (
+                <Link key={`${m.to}-${idx}`} to={m.to} className="acts-cross__item">
+                  <span>
+                    <span className="acts-cross__title">{m.title}</span>
+                    <span className="acts-cross__sub">{m.sub}</span>
+                  </span>
+                  <DirArrow size={15} />
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {list.length === 0 && crossMatches.length === 0 && (
           <div className="empty">
             <p>{t('acts.empty')}</p>
             <button type="button" className="btn btn--glass" onClick={() => { setQ(''); setParams({}, { replace: true }); }}>
