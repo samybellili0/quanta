@@ -24,7 +24,7 @@
       ]
     },
     {
-      "source": "/downloads/Qscience_.*\\.pdf",
+      "source": "/downloads/Qscience_01_Preview.pdf",
       "headers": [
         { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
       ]

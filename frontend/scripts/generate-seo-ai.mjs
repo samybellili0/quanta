@@ -710,7 +710,7 @@ function syncVercelMagazineHeaders(magazinePublished) {
   const targetVal = magazinePublished
     ? 'index, follow, max-snippet:-1, max-image-preview:large'
     : 'noindex, nofollow';
-  const entry = (vercel.headers || []).find((h) => h.source === '/downloads/Qscience_.*\\\\.pdf');
+  const entry = (vercel.headers || []).find((h) => h.source === '/downloads/Qscience_01_Preview.pdf');
   const headerObj = entry?.headers?.find((h) => h.key === 'X-Robots-Tag');
   if (headerObj && headerObj.value !== targetVal) {
     headerObj.value = targetVal;
