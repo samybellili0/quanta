@@ -132,12 +132,9 @@ export function LangSeg({ placement = 'bottom' }) {
         aria-label={`${t('nav.lang')}: ${LANG_NAMES[lang]}`}
         onClick={() => setOpen((v) => !v)}
       >
-        <span className="langbtn__orb" aria-hidden="true">
-          <Globe size={13} strokeWidth={1.85} />
-        </span>
+        <Globe size={14} strokeWidth={1.75} className="langbtn__icon" aria-hidden="true" />
         <span className="langbtn__code" lang={lang}>{LANG_SHORT[lang]}</span>
-        <span className="langbtn__sep" aria-hidden="true" />
-        <ChevronDown size={13} strokeWidth={2} className="langbtn__chev" aria-hidden="true" />
+        <ChevronDown size={13} strokeWidth={1.9} className="langbtn__chev" aria-hidden="true" />
       </button>
 
       <AnimatePresence>
