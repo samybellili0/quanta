@@ -50,7 +50,7 @@ function getCoreRoutes(data) {
   ];
 }
 
-function generateRobotsTxt() {
+function generateRobotsTxt(data) {
   const bots = [
     'Googlebot',
     'Googlebot-Image',
@@ -76,6 +76,10 @@ function generateRobotsTxt() {
     'Amazonbot',
   ];
 
+  const unreleasedRules = data.magazinePublished
+    ? []
+    : ['Disallow: /downloads/Qscience_', 'Disallow: /magazine/issue-01/v2-p'];
+
   const allowBlock = [
     'Allow: /',
     'Allow: /fr',
@@ -93,6 +97,7 @@ function generateRobotsTxt() {
     'Allow: /sitemap.xml',
     'Disallow: /api/',
     'Disallow: /downloads/*.exe',
+    ...unreleasedRules,
   ].join('\n');
 
   const lines = [
@@ -698,11 +703,27 @@ function renderHtmlForRoute(templateHtml, routePath, data) {
   return html;
 }
 
+function syncVercelMagazineHeaders(magazinePublished) {
+  const vercelPath = path.join(ROOT, 'vercel.json');
+  if (!fs.existsSync(vercelPath)) return;
+  const vercel = JSON.parse(fs.readFileSync(vercelPath, 'utf8'));
+  const targetVal = magazinePublished
+    ? 'index, follow, max-snippet:-1, max-image-preview:large'
+    : 'noindex, nofollow';
+  const entry = (vercel.headers || []).find((h) => h.source === '/downloads/Qscience_.*\\\\.pdf');
+  const headerObj = entry?.headers?.find((h) => h.key === 'X-Robots-Tag');
+  if (headerObj && headerObj.value !== targetVal) {
+    headerObj.value = targetVal;
+    fs.writeFileSync(vercelPath, `${JSON.stringify(vercel, null, 2)}\n`, 'utf8');
+  }
+}
+
 function main() {
   const data = buildFullSummaryData();
   const todayIso = new Date().toISOString().slice(0, 10);
 
-  writePublicAndDist('robots.txt', generateRobotsTxt());
+  syncVercelMagazineHeaders(data.magazinePublished);
+  writePublicAndDist('robots.txt', generateRobotsTxt(data));
   writePublicAndDist('sitemap.xml', generateSitemapXml(data, todayIso));
   writePublicAndDist('llms.txt', generateLlmsTxt(data));
   writePublicAndDist('llms-full.txt', generateLlmsFullTxt(data));

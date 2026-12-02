@@ -24,6 +24,12 @@
       ]
     },
     {
+      "source": "/downloads/Qscience_.*\\.pdf",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
       "source": "/(llms\\.txt|llms-full\\.txt|robots\\.txt)",
       "headers": [
         { "key": "Content-Type", "value": "text/plain; charset=utf-8" },

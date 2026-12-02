@@ -206,8 +206,8 @@ function CompactQscienceSoon() {
               </div>
             </div>
 
-            <div className="qcompact__visual" aria-hidden="true">
-              <Link to="/qscience" className="qfolio-link" tabIndex={-1}>
+            <div className="qcompact__visual">
+              <Link to="/qscience" className="qfolio-link" aria-label={t('q.comingBtnHome')}>
                 <QscienceSoonFolio />
               </Link>
             </div>

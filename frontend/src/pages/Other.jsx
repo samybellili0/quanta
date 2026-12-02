@@ -387,7 +387,19 @@ export function ProjectPage() {
    ========================================================================== */
 function QscienceComingSoon() {
   const { t } = useLang();
+  const shouldReduce = useReducedMotion();
   const pillars = t('q.soonPillars');
+  const issue = MAGAZINE_ISSUES[0];
+  const [inspectSide, setInspectSide] = useState(null);
+
+  useEffect(() => {
+    if (!inspectSide) return undefined;
+    const onKey = (e) => { if (e.key === 'Escape') setInspectSide(null); };
+    addEventListener('keydown', onKey);
+    return () => removeEventListener('keydown', onKey);
+  }, [inspectSide]);
+
+  const inspectSrc = inspectSide === 'back' ? issue.backCoverImage : issue.coverImage;
 
   return (
     <div className="qs qs--soon">
@@ -405,18 +417,23 @@ function QscienceComingSoon() {
             <h1 className="h1 qs__title"><bdi dir="ltr"><RevealWords text="Qscience" immediate /></bdi></h1>
             <p className="qs__lead">{t('q.comingPageText')}</p>
             <div className="qs__soonActions">
-              <Link to="/lab" className="btn btn--glow btn--big">
+              <button
+                type="button"
+                className="btn btn--glow"
+                onClick={() => setInspectSide('front')}
+              >
+                <Maximize2 size={15} strokeWidth={1.8} aria-hidden="true" />
+                <span>{t('q.zoomCover')}</span>
+              </button>
+              <Link to="/lab" className="btn btn--glass">
                 <span>{t('q.comingCtaLab')}</span>
-                <DirArrow size={17} />
-              </Link>
-              <Link to="/activities" className="btn btn--glass btn--big">
-                <span>{t('q.comingCtaActs')}</span>
+                <DirArrow size={15} />
               </Link>
             </div>
           </div>
 
-          <div className="qs__soonMock" aria-hidden="true">
-            <QscienceSoonFolio size="lg" />
+          <div className="qs__soonMock">
+            <QscienceSoonFolio size="lg" interactive onInspect={(s) => setInspectSide(s)} />
           </div>
         </div>
       </section>
@@ -437,6 +454,44 @@ function QscienceComingSoon() {
           </div>
         </section>
       )}
+
+      <AnimatePresence>
+        {inspectSide && (
+          <motion.div
+            className="zoom zoom--cover"
+            role="dialog"
+            aria-modal="true"
+            aria-label={t('q.zoomCover')}
+            initial={shouldReduce ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2, ease: EASE_OUT_EXPO }}
+            onClick={() => setInspectSide(null)}
+          >
+            <img src={inspectSrc} alt={`Qscience ${issue.number}`} onClick={(e) => e.stopPropagation()} />
+            <div className="zoom__coverBar" onClick={(e) => e.stopPropagation()}>
+              <button
+                type="button"
+                className={`zoom__tab ${inspectSide === 'front' ? 'is-on' : ''}`}
+                onClick={() => setInspectSide('front')}
+              >
+                {t('q.flipFront')}
+              </button>
+              <button
+                type="button"
+                className={`zoom__tab ${inspectSide === 'back' ? 'is-on' : ''}`}
+                onClick={() => setInspectSide('back')}
+              >
+                {t('q.flipBack')}
+              </button>
+            </div>
+            <button type="button" className="zoom__close" autoFocus onClick={() => setInspectSide(null)}>
+              <X size={16} strokeWidth={1.75} aria-hidden="true" />
+              <span>{t('nav.close')}</span>
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

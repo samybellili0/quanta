@@ -29,6 +29,10 @@ dist-ssr
 # Heavy binaries and currently-hidden magazine assets (keep locally, omit from public GitHub repo)
 frontend/public/downloads/
 frontend/public/arcade/
-frontend/public/magazine/
+frontend/public/magazine/*
+!frontend/public/magazine/issue-01/
+frontend/public/magazine/issue-01/*
+!frontend/public/magazine/issue-01/cover-v2.webp
+!frontend/public/magazine/issue-01/back-cover-v2.webp
 frontend/public/hero-lab/readex.woff2
 frontend/public/hero-lab/bricolage.woff2

@@ -1,54 +1,171 @@
+import { useRef, useState } from 'react';
+import { useReducedMotion } from 'framer-motion';
+import { Lock, Maximize2, RotateCw } from 'lucide-react';
+import { MAGAZINE_ISSUES } from '../data/magazine.js';
 import { useLang } from '../i18n.jsx';
 
-const BARCODE_BARS = [2, 1, 3, 1, 2, 1, 1, 3, 2, 1, 2, 1, 3, 1, 1, 2];
-
 /**
- * Architectural 3D bound-journal preview teaser used whenever Qscience is coming soon.
- * Renders stacked print pages, left binding groove, orbital blueprint geometry,
- * and glowing in-press badge without exposing confidential issue pages.
+ * Interactive closed 3D bound-magazine mockup revealing the updated Issue 01
+ * front and back covers while keeping internal pages sealed until publication.
  */
-export function QscienceSoonFolio({ size = 'md' }) {
+export function QscienceSoonFolio({
+  size = 'md',
+  interactive = false,
+  onInspect = null,
+}) {
   const { t } = useLang();
+  const shouldReduce = useReducedMotion();
+  const issue = MAGAZINE_ISSUES[0];
+  const stageRef = useRef(null);
+  const [side, setSide] = useState('front');
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0, lx: 50, ly: 32, active: false });
+
+  const isBack = side === 'back';
+
+  const onPointerMove = (e) => {
+    if (shouldReduce || e.pointerType === 'touch' || !stageRef.current) return;
+    const rect = stageRef.current.getBoundingClientRect();
+    const px = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+    const py = Math.min(1, Math.max(0, (e.clientY - rect.top) / rect.height));
+    setTilt({
+      rx: Number(((0.5 - py) * 11).toFixed(2)),
+      ry: Number(((px - 0.5) * 15).toFixed(2)),
+      lx: Number((px * 100).toFixed(1)),
+      ly: Number((py * 100).toFixed(1)),
+      active: true,
+    });
+  };
+
+  const resetTilt = () => {
+    setTilt({ rx: 0, ry: 0, lx: 50, ly: 32, active: false });
+  };
+
+  const toggleSide = () => {
+    setSide((prev) => (prev === 'front' ? 'back' : 'front'));
+  };
+
+  const bookStyle = {
+    '--rx': `${tilt.rx}deg`,
+    '--ry': `${tilt.ry}deg`,
+    '--lx': `${tilt.lx}%`,
+    '--ly': `${tilt.ly}%`,
+  };
 
   return (
-    <div className={`qfolio ${size === 'lg' ? 'qfolio--lg' : ''}`} aria-hidden="true">
-      <div className="qfolio__pages" />
-      <div className="qfolio__cover" dir="ltr">
-        <span className="qfolio__spine" />
-        <span className="qfolio__sheen" />
+    <div className={`qfolio-wrap ${size === 'lg' ? 'qfolio-wrap--lg' : ''}`}>
+      <div
+        ref={stageRef}
+        className={`qfolio ${size === 'lg' ? 'qfolio--lg' : ''} ${isBack ? 'is-back' : ''} ${tilt.active ? 'is-tilting' : ''}`}
+        dir="ltr"
+        style={bookStyle}
+        onPointerMove={onPointerMove}
+        onPointerLeave={resetTilt}
+      >
+        <div className="qfolio__aura" aria-hidden="true" />
+        <div className="qfolio__pedestal" aria-hidden="true" />
 
-        <div className="qfolio__head">
-          <span>ISSUE 01</span>
-          <span>ALGIERS 1 · EST. 2022</span>
-        </div>
+        {interactive ? (
+          <button
+            type="button"
+            className="qfolio__book-btn"
+            onClick={toggleSide}
+            aria-label={`${t('q.flipFront')} / ${t('q.flipBack')}`}
+            aria-pressed={isBack}
+          >
+            <BookVolume issue={issue} />
+          </button>
+        ) : (
+          <BookVolume issue={issue} />
+        )}
+      </div>
 
-        <div className="qfolio__center">
-          <div className="qfolio__reticle">
-            <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="60" cy="60" r="52" stroke="rgba(127,220,234,0.18)" strokeWidth="1" strokeDasharray="3 5" />
-              <ellipse cx="60" cy="60" rx="44" ry="18" transform="rotate(-26 60 60)" stroke="rgba(127,220,234,0.34)" strokeWidth="1.1" />
-              <ellipse cx="60" cy="60" rx="44" ry="18" transform="rotate(32 60 60)" stroke="rgba(244,247,250,0.18)" strokeWidth="1" />
-              <circle cx="60" cy="60" r="14" stroke="rgba(34,184,207,0.55)" strokeWidth="1.2" />
-            </svg>
-            <img src="/logo/quanta-atom-white.svg" alt="" width="30" height="30" />
+      {interactive ? (
+        <div className="qfolio__studio">
+          <div className="qfolio__dock" role="group" aria-label={t('q.title')}>
+            <div className="qfolio__seg">
+              <button
+                type="button"
+                className={!isBack ? 'is-on' : ''}
+                onClick={() => setSide('front')}
+              >
+                {t('q.flipFront')}
+              </button>
+              <button
+                type="button"
+                className={isBack ? 'is-on' : ''}
+                onClick={() => setSide('back')}
+              >
+                <RotateCw size={12} strokeWidth={1.8} aria-hidden="true" />
+                <span>{t('q.flipBack')}</span>
+              </button>
+            </div>
+
+            {onInspect && (
+              <button
+                type="button"
+                className="qfolio__zoomBtn"
+                onClick={() => onInspect(side)}
+                aria-label={t('q.zoomCover')}
+                title={t('q.zoomCover')}
+              >
+                <Maximize2 size={14} strokeWidth={1.8} aria-hidden="true" />
+              </button>
+            )}
           </div>
 
-          <span className="qfolio__brand">QSCIENCE</span>
-          <span className="qfolio__disciplines">PHYSICS · CODE · BIO · CHEM · MATH</span>
-
-          <div className="qfolio__status" dir="auto">
-            <span className="qfolio__dot" />
-            <span>{t('q.comingBadge')}</span>
+          <div className="qfolio__sealLine">
+            <span className="qfolio__sealPill">
+              <Lock size={11} strokeWidth={2} aria-hidden="true" />
+              <span>{t('q.coverTag')} · {t('q.sealedBadge')}</span>
+            </span>
           </div>
+          <p className="qfolio__hint">{t('q.tiltHint')}</p>
+        </div>
+      ) : (
+        <div className="qfolio__miniTag">
+          <Lock size={11} strokeWidth={2} aria-hidden="true" />
+          <span>{t('q.coverTag')}</span>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function BookVolume({ issue }) {
+  return (
+    <div className="qfolio__tilt">
+      <div className="qfolio__rotator">
+        <div className="qfolio__spineWall" aria-hidden="true">
+          <span>QSCIENCE · N° 01</span>
         </div>
 
-        <div className="qfolio__foot">
-          <span className="qfolio__meta">QUANTA SCIENTIFIC CLUB</span>
-          <span className="qfolio__bars">
-            {BARCODE_BARS.map((w, i) => (
-              <i key={i} style={{ width: `${w}px` }} />
-            ))}
-          </span>
+        <div className="qfolio__foreEdge" aria-hidden="true" />
+        <div className="qfolio__topEdge" aria-hidden="true" />
+        <div className="qfolio__bottomEdge" aria-hidden="true" />
+
+        <div className="qfolio__face qfolio__face--front">
+          <img
+            src={issue.coverImage}
+            alt={`Qscience Issue ${issue.number} cover`}
+            width="1240"
+            height="1754"
+            decoding="async"
+          />
+          <span className="qfolio__crease" aria-hidden="true" />
+          <span className="qfolio__sheen" aria-hidden="true" />
+        </div>
+
+        <div className="qfolio__face qfolio__face--back">
+          <img
+            src={issue.backCoverImage || issue.coverImage}
+            alt={`Qscience Issue ${issue.number} back cover`}
+            width="1240"
+            height="1754"
+            loading="lazy"
+            decoding="async"
+          />
+          <span className="qfolio__crease qfolio__crease--back" aria-hidden="true" />
+          <span className="qfolio__sheen" aria-hidden="true" />
         </div>
       </div>
     </div>
