@@ -16,7 +16,7 @@ import {
 import { useLang } from '../i18n.jsx';
 import { PROJECTS } from '../data/projects.js';
 import { getMobileThumbSrc, getSrcSet } from '../data/mediaVariants.js';
-import { MAGAZINE_ISSUES, MAGAZINE_PUBLISHED } from '../data/magazine.js';
+import { MAGAZINE_ISSUES, MAGAZINE_PUBLISHED, QSCIENCE_ISSUE02_FORM_URL } from '../data/magazine.js';
 import {
   CLUB_CHARTER_RULES,
   CLUB_INFO,
@@ -599,6 +599,10 @@ function QscienceFullPage() {
                   <Download size={16} strokeWidth={1.8} aria-hidden="true" />
                   <span>{t('q.download')}</span>
                 </a>
+                <a href={QSCIENCE_ISSUE02_FORM_URL} className="btn btn--glass btn--big" target="_blank" rel="noopener noreferrer">
+                  <span>{t('q.write')}</span>
+                  <ArrowUpRight className="ext-arrow" size={16} strokeWidth={1.8} aria-hidden="true" />
+                </a>
               </div>
             </div>
             <div className="qs__cover">
@@ -783,11 +787,17 @@ function QscienceFullPage() {
                 <h2 className="h3">{t('q.write')}</h2>
               </div>
               <p>{t('q.writeText')}</p>
-              <Magnetic>
-                <a className="btn btn--glow" href={`mailto:${CLUB_INFO.email}?subject=Qscience%2002`}>
+              <div className="qs__write-actions">
+                <Magnetic>
+                  <a className="btn btn--glow" href={QSCIENCE_ISSUE02_FORM_URL} target="_blank" rel="noopener noreferrer">
+                    <span>{t('q.writeCta')}</span>
+                    <ArrowUpRight className="ext-arrow" size={16} strokeWidth={1.8} aria-hidden="true" />
+                  </a>
+                </Magnetic>
+                <a className="qs__write-mail" href={`mailto:${CLUB_INFO.email}?subject=Qscience%2002`}>
                   <bdi dir="ltr">{CLUB_INFO.email}</bdi>
                 </a>
-              </Magnetic>
+              </div>
             </SpotlightCard>
             <p className="qs__thanks"><strong>{t('q.thanks')}.</strong> {pick(issue.thanks)}</p>
             <p className="qs__issn">{t('q.issn')}</p>

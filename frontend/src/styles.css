@@ -3468,6 +3468,9 @@ html[dir='rtl'] .acts-cross__head { font-family: var(--f-body); letter-spacing: 
 .qs__write-head { display: flex; align-items: center; gap: 0.85rem; }
 .qs__write-head img { width: 64px; height: 60px; object-fit: contain; }
 .qs__write p { font-size: var(--t-sm); color: var(--ink-2); line-height: 1.6; }
+.qs__write-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.1rem; }
+.qs__write-mail { font-size: var(--t-xs); color: var(--ink-3); text-decoration: underline; text-underline-offset: 3px; transition: color var(--m-in) var(--ease); }
+.qs__write-mail:hover { color: var(--cyan-2); }
 .qs__thanks, .qs__issn { font-size: var(--t-xs); color: var(--ink-3); line-height: 1.6; margin-bottom: 0.7rem; }
 
 @media (max-width: 880px) {

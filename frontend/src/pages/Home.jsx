@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Layers, Pause, Play, X } from 'lucide-react';
+import { ArrowUpRight, ChevronLeft, ChevronRight, Layers, Pause, Play, X } from 'lucide-react';
 import { useLang } from '../i18n.jsx';
 import { SpatialHero } from '../components/SpatialHero.jsx';
 import { LaptopLabShowcase } from '../components/LaptopLabShowcase.jsx';
@@ -20,7 +20,7 @@ import {
 } from '../components/MotionPrimitives.jsx';
 import { FEATURED_SERIES_COUNTS } from '../data/homeSummary.js';
 import { getMobileThumbSrc, getSrcSet } from '../data/mediaVariants.js';
-import { MAGAZINE_ISSUES, MAGAZINE_PUBLISHED } from '../data/magazine.js';
+import { MAGAZINE_ISSUES, MAGAZINE_PUBLISHED, QSCIENCE_ISSUE02_FORM_URL } from '../data/magazine.js';
 import { CLUB_STATS, EXECUTIVE_BOARD, SERIES } from '../data/club.js';
 import { Partners } from './Partners.jsx';
 
@@ -306,6 +306,10 @@ function CompactQscienceFull() {
                 </Link>
                 <a href={issue.pdfUrl} className="btn btn--glass btn--small" target="_blank" rel="noopener noreferrer">
                   <span>{t('q.read')}</span>
+                </a>
+                <a href={QSCIENCE_ISSUE02_FORM_URL} className="btn btn--glass btn--small" target="_blank" rel="noopener noreferrer">
+                  <span>{t('q.write')}</span>
+                  <ArrowUpRight className="ext-arrow" size={13} strokeWidth={1.8} aria-hidden="true" />
                 </a>
                 <button
                   type="button"

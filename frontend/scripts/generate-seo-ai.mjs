@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ACTIVITIES } from '../src/data/activities.js';
+import { QSCIENCE_ISSUE02_FORM_URL } from '../src/data/magazine.js';
 import {
   buildFullSummaryData,
   buildHreflangs,
@@ -235,6 +236,7 @@ function generateIssueMarkdown(issue) {
     `- **Publication Date:** ${issue.date.en} (${issue.date.ar})`,
     '- **Publisher:** Quanta Scientific Club, Faculty of Sciences, University of Algiers 1 Benyoucef Benkhedda',
     issue.pdfUrl ? `- **Full PDF:** ${SITE_URL}${issue.pdfUrl}` : '',
+    `- **Write for Issue 02 (Submission Form):** ${QSCIENCE_ISSUE02_FORM_URL}`,
     `- **Canonical Web Page:** ${SITE_URL}/qscience`,
     '',
     '## About the Magazine',
@@ -596,7 +598,7 @@ function buildStaticRootHtml(routePath, data, lang = 'en') {
       body = `<h1>Qscience — ${escHtml(lang === 'ar' ? 'مجلة علمية طلابية (قريباً)' : lang === 'fr' ? 'Magazine scientifique étudiant (bientôt)' : 'Student Science Magazine (Coming Soon)')}</h1><p>${escHtml(lang === 'ar' ? 'مجلة Qscience الطلابية بكلية العلوم، جامعة الجزائر 1 بن يوسف بن خدة — قيد التحضير النهائي.' : lang === 'fr' ? 'Qscience, magazine scientifique étudiant de la Faculté des Sciences, Université d’Alger 1 — bientôt disponible.' : 'Qscience, Quanta’s multilingual student science magazine at Faculty of Sciences, University of Algiers 1 — coming soon.')}</p>`;
     } else {
       const i = data.magazineIssues[0];
-      body = `<h1>Qscience ${escHtml(i.number)} — ${escHtml(pickL(i.theme))}</h1><p>${escHtml(pickL(i.headline))}</p><p>${escHtml(pickL(i.about))}</p><p><a href="${escHtml(i.pdfUrl)}">PDF</a> · <a href="/qscience/${escHtml(i.id)}.md">Markdown Index</a></p><ul>${i.articles
+      body = `<h1>Qscience ${escHtml(i.number)} — ${escHtml(pickL(i.theme))}</h1><p>${escHtml(pickL(i.headline))}</p><p>${escHtml(pickL(i.about))}</p><p><a href="${escHtml(i.pdfUrl)}">PDF</a> · <a href="${escHtml(QSCIENCE_ISSUE02_FORM_URL)}">Write for Issue 02</a> · <a href="/qscience/${escHtml(i.id)}.md">Markdown Index</a></p><ul>${i.articles
         .map((a) => `<li>p. ${escHtml(a.page)} — ${escHtml(pickL(a.title))} (${escHtml(a.author)})</li>`)
         .join('')}</ul>`;
     }

@@ -9,6 +9,7 @@
  * Flip to `true` when ready to open the full 88-page showcase, spreads, and PDF to visitors.
  */
 export const MAGAZINE_PUBLISHED = true;
+export const QSCIENCE_ISSUE02_FORM_URL = 'https://forms.gle/9RnSqy5CPWJxraQ77';
 
 export const MAGAZINE_ISSUES = [
   {
