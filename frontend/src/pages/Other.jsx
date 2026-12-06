@@ -529,6 +529,22 @@ function QscienceFullPage() {
     ? issue.articles
     : issue.articles.filter((a) => a.section === sectionFilter);
 
+  useEffect(() => {
+    const nextIdx = (spread + 1) % totalSpreads;
+    const prevIdx = (spread - 1 + totalSpreads) % totalSpreads;
+    [nextIdx, prevIdx].forEach((idx) => {
+      const target = issue.previewSpreads[idx];
+      if (!target) return;
+      const img = new Image();
+      const ss = getSrcSet(target.src);
+      if (ss) {
+        img.sizes = '(max-width: 720px) 92vw, 1080px';
+        img.srcset = ss;
+      }
+      img.src = target.src;
+    });
+  }, [spread, totalSpreads, issue]);
+
   const openSpreadZoom = (item) => {
     zoomTriggerRef.current = document.activeElement;
     setInspectCoverSide(null);
@@ -653,22 +669,19 @@ function QscienceFullPage() {
           <figure>
             <SpotlightCard className="qs__spread-box">
               <button type="button" className="qs__spread-btn" onClick={() => openSpreadZoom(sp)} aria-label={t('q.zoomSpread')}>
-                <AnimatePresence mode="wait">
-                  <motion.img
-                    key={sp.src}
-                    src={sp.src}
-                    srcSet={getSrcSet(sp.src)}
-                    sizes="(max-width: 720px) 92vw, 1080px"
-                    alt={pick(sp.label)}
-                    width="1800"
-                    height="1273"
-                    decoding="async"
-                    initial={shouldReduce ? false : { opacity: 0.25, scale: 1.01 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0.2 }}
-                    transition={{ duration: 0.24, ease: EASE_OUT_EXPO }}
-                  />
-                </AnimatePresence>
+                <motion.img
+                  key={sp.src}
+                  src={sp.src}
+                  srcSet={getSrcSet(sp.src)}
+                  sizes="(max-width: 720px) 92vw, 1080px"
+                  alt={pick(sp.label)}
+                  width="1800"
+                  height="1273"
+                  decoding="async"
+                  initial={shouldReduce ? false : { opacity: 0.35 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 0.14, ease: EASE_OUT_EXPO }}
+                />
               </button>
             </SpotlightCard>
             <figcaption className="qs__spread-cap">{pick(sp.label)}</figcaption>

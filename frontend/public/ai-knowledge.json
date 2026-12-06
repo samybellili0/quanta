@@ -1588,11 +1588,19 @@
           },
           {
             "role": {
-              "en": "Linguistic review",
-              "fr": "Relecture linguistique",
+              "en": "Proofreading",
+              "fr": "Correction",
               "ar": "التدقيق اللغوي"
             },
             "name": "Wissal Kermout"
+          },
+          {
+            "role": {
+              "en": "Linguistic review",
+              "fr": "Relecture linguistique",
+              "ar": "المراجعة اللغوية"
+            },
+            "name": "Bessma Sarri"
           },
           {
             "role": {
