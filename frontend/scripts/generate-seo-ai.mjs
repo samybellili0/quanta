@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { ACTIVITIES } from '../src/data/activities.js';
 import {
   buildFullSummaryData,
   buildHreflangs,
@@ -517,9 +518,9 @@ function buildStaticRootHtml(routePath, data, lang = 'en') {
     .join(' · ');
 
   const langNav = [
-    ['en', 'English', basePath],
-    ['fr', 'Français', basePath === '/' ? '/fr' : `/fr${basePath}`],
-    ['ar', 'العربية', basePath === '/' ? '/ar' : `/ar${basePath}`],
+    ['en', lang === 'ar' ? 'EN' : 'English', basePath],
+    ['fr', lang === 'ar' ? 'FR' : 'Français', basePath === '/' ? '/fr' : `/fr${basePath}`],
+    ['ar', lang === 'ar' ? 'العربية' : 'AR', basePath === '/' ? '/ar' : `/ar${basePath}`],
   ]
     .map(([l, label, href]) => `<a href="${href}" lang="${l}">${escHtml(label)}</a>`)
     .join(' · ');
@@ -619,15 +620,29 @@ function buildStaticRootHtml(routePath, data, lang = 'en') {
       <p>${escHtml(lang === 'ar' ? 'مفتوح لطلبة كلية العلوم بجامعة الجزائر 1 بن يوسف بن خدة عبر ستة أقسام وست فرق علمية.' : lang === 'fr' ? 'Ouvert aux étudiants de la Faculté des Sciences, Université d’Alger 1 à travers 6 départements et 6 équipes scientifiques.' : 'Open to students at the Faculty of Sciences, University of Algiers 1 Benyoucef Benkhedda across six departments and six scientific divisions.')} (${escHtml(data.club.email)})</p>`;
   }
 
-  return `<div class="seo-boot"><header><nav aria-label="Main">${nav}</nav><nav aria-label="Languages">${langNav}</nav></header><main>${body}</main><footer><p>© 2022–2026 Quanta Scientific Club · Club Scientifique Quanta · نادي كوانتا العلمي · Faculty of Sciences, University of Algiers 1 Benyoucef Benkhedda (كلية العلوم، جامعة الجزائر 1) · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">sitemap.xml</a></p></footer></div>`;
+  const bootFooter = lang === 'ar'
+    ? '© 2022–2026 نادي كوانتا العلمي · كلية العلوم، جامعة الجزائر 1 بن يوسف بن خدة'
+    : lang === 'fr'
+      ? '© 2022–2026 Club Scientifique Quanta · Faculté des Sciences, Université d’Alger 1 Benyoucef Benkhedda'
+      : '© 2022–2026 Quanta Scientific Club · Faculty of Sciences, University of Algiers 1 Benyoucef Benkhedda';
+
+  return `<div class="seo-boot"><header><nav aria-label="Main">${nav}</nav><nav aria-label="Languages">${langNav}</nav></header><main>${body}</main><footer><p>${escHtml(bootFooter)} · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">sitemap.xml</a></p></footer></div>`;
 }
 
 function renderHtmlForRoute(templateHtml, routePath, data) {
-  const { pathLang } = parseLocalizedPath(routePath);
+  const { pathLang, basePath } = parseLocalizedPath(routePath);
   const lang = pathLang || 'en';
   const dir = lang === 'ar' ? 'rtl' : 'ltr';
-  const meta = getRouteMeta(routePath, lang);
+  const meta = getRouteMeta(routePath, lang, data.activities);
   let html = templateHtml;
+
+  if (basePath === '/') {
+    html = html.replace(
+      '<meta property="og:type"',
+      () =>
+        `<link rel="preload" as="image" imagesrcset="/opt/images/sidifredj-720w.webp 720w, /opt/images/sidifredj-1080w.webp 1080w, /images/sidifredj.webp 1440w" imagesizes="100vw" href="/images/sidifredj.webp" type="image/webp" fetchpriority="high" />\n\n    <meta property="og:type"`,
+    );
+  }
 
   html = html.replace(
     /<html\s+lang="[^"]*"\s+dir="[^"]*">/,
@@ -719,7 +734,7 @@ function syncVercelMagazineHeaders(magazinePublished) {
 }
 
 function main() {
-  const data = buildFullSummaryData();
+  const data = buildFullSummaryData(ACTIVITIES);
   const todayIso = new Date().toISOString().slice(0, 10);
 
   syncVercelMagazineHeaders(data.magazinePublished);

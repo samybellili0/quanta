@@ -9,7 +9,7 @@ import {
   SEASONS,
 } from './club.js';
 import { PROJECTS } from './projects.js';
-import { ACTIVITIES } from './activities.js';
+import { ACTIVITIES_TOTAL } from './homeSummary.js';
 import { MAGAZINE_ISSUES, MAGAZINE_PUBLISHED } from './magazine.js';
 
 export const SITE_URL = 'https://www.quantaclubdz.com';
@@ -168,7 +168,7 @@ function breadcrumbs(items, prefix = '') {
   };
 }
 
-export function getRouteMeta(rawPathname = '/', explicitLang) {
+export function getRouteMeta(rawPathname = '/', explicitLang, activitiesList = []) {
   const { pathLang, basePath: pathname } = parseLocalizedPath(rawPathname);
   const lang = explicitLang || pathLang || 'en';
   const prefix = pathLang ? `/${pathLang}` : (lang === 'en' ? '' : '');
@@ -228,6 +228,7 @@ export function getRouteMeta(rawPathname = '/', explicitLang) {
   }
 
   if (pathname === '/activities') {
+    const actCount = activitiesList.length || ACTIVITIES_TOTAL;
     const title = lang === 'ar'
       ? 'الأنشطة والأرشيف | نادي كوانتا — جامعة الجزائر 1'
       : lang === 'fr'
@@ -235,10 +236,10 @@ export function getRouteMeta(rawPathname = '/', explicitLang) {
         : 'Activities & Search Archive | Quanta — Algiers 1';
     const desc = clipDesc(
       lang === 'ar'
-        ? `أرشيف ${ACTIVITIES.length} نشاطاً علمياً بكلية العلوم جامعة الجزائر 1: مؤتمرات، ورشات، مخيمات صيفية، وسباق نحو الفضاء.`
+        ? `أرشيف ${actCount} نشاطاً علمياً بكلية العلوم جامعة الجزائر 1: مؤتمرات، ورشات، مخيمات صيفية، وسباق نحو الفضاء.`
         : lang === 'fr'
-          ? `Catalogue complet et moteur de recherche des ${ACTIVITIES.length} activités scientifiques du club Quanta à la Faculté des Sciences d’Alger 1.`
-          : `Search all ${ACTIVITIES.length} activities, Quanta Lab apps, departments, and executive board members at Faculty of Sciences, University of Algiers 1.`,
+          ? `Catalogue complet et moteur de recherche des ${actCount} activités scientifiques du club Quanta à la Faculté des Sciences d’Alger 1.`
+          : `Search all ${actCount} activities, Quanta Lab apps, departments, and executive board members at Faculty of Sciences, University of Algiers 1.`,
     );
     const label = lang === 'ar' ? 'الأنشطة' : lang === 'fr' ? 'Activités' : 'Activities';
     return {
@@ -273,7 +274,7 @@ export function getRouteMeta(rawPathname = '/', explicitLang) {
 
   if (pathname.startsWith('/activities/')) {
     const id = pathname.slice('/activities/'.length);
-    const act = ACTIVITIES.find((a) => a.id === id);
+    const act = activitiesList.find((a) => a.id === id);
     if (act) {
       const actTitle = pickVal(act.title, lang);
       const actSummary = pickVal(act.summary, lang) || `${pickVal(act.place, lang)} · ${act.date}`;
@@ -697,7 +698,7 @@ export function getRouteMeta(rawPathname = '/', explicitLang) {
   };
 }
 
-export function buildFullSummaryData() {
+export function buildFullSummaryData(activitiesList = []) {
   return {
     club: CLUB_INFO,
     stats: CLUB_STATS,
@@ -708,7 +709,7 @@ export function buildFullSummaryData() {
     partners: PARTNERS,
     commitments: COMMITMENTS,
     projects: PROJECTS,
-    activities: ACTIVITIES,
+    activities: activitiesList,
     magazinePublished: MAGAZINE_PUBLISHED,
     magazineIssues: MAGAZINE_PUBLISHED ? MAGAZINE_ISSUES : [],
   };

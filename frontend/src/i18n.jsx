@@ -22,6 +22,10 @@ const T = {
       skip: 'Skip to content',
       lang: 'Language',
       top: 'Back to top',
+      pause: 'Pause auto scroll',
+      resume: 'Resume auto scroll',
+      scrollLeft: 'Scroll left',
+      scrollRight: 'Scroll right',
     },
     hero: {
       datelineSeason: 'Season 05 · 2026–27',
@@ -43,7 +47,7 @@ const T = {
         'Quanta was born on Science Day — 16 April 2022 — around one campus table.',
         'Scroll down to open our 3D laptop and try 5 apps built by students!',
         'Next huge sky date: the Total Solar Eclipse visible from Algeria on 2 August 2027.',
-        'Qscience Issue 01 packs 88 pages written by 16 students and Algerian researchers.',
+        'Qscience Issue 01 packs 88 pages written by 17 students and Algerian researchers.',
       ],
     },
     manifesto: {
@@ -122,7 +126,8 @@ const T = {
       title: 'Qscience',
       kicker: 'Student science magazine',
       issue: 'Issue {n}',
-      read: 'Preview PDF',
+      read: 'Read PDF',
+      download: 'Download PDF',
       open: 'Explore Issue 01',
       pages: 'pages',
       disciplines: 'fields',
@@ -151,11 +156,13 @@ const T = {
       comingCtaActs: 'Browse activities',
       comingFact: 'Qscience Issue 01 cover is unveiled — full 88-page edition coming soon.',
       coverTag: 'Issue 01 · 88 pp.',
+      availableBadge: 'Available now',
       sealedBadge: 'Sealed until release',
       flipFront: 'Front cover',
       flipBack: 'Back cover',
       zoomCover: 'Zoom cover',
       tiltHint: 'Move cursor to tilt · tap flip for back cover',
+      tapHint: 'Tap flip for back cover · zoom to inspect',
       soonKicker: 'Inside the upcoming edition',
       soonPillars: [
         ['01', 'Student Science Writing', 'Accessible long-form explanations across physics, computing, biology, chemistry, and math.'],
@@ -215,6 +222,7 @@ const T = {
       viewIndex: 'Index',
       filtersToggle: 'Filters',
       types: { flagship: 'Flagship', talks: 'Talks', workshop: 'Workshops', competition: 'Competitions', conference: 'Conferences', community: 'Community' },
+      countOne: '1 activity',
       count: '{n} activities',
       empty: 'No activities match these filters.',
       clear: 'Reset filters',
@@ -252,6 +260,10 @@ const T = {
       skip: 'Aller au contenu',
       lang: 'Langue',
       top: 'Haut',
+      pause: 'Mettre en pause le défilement',
+      resume: 'Reprendre le défilement',
+      scrollLeft: 'Faire défiler à gauche',
+      scrollRight: 'Faire défiler à droite',
     },
     hero: {
       datelineSeason: 'Saison 05 · 2026–27',
@@ -273,7 +285,7 @@ const T = {
         'Quanta est né le jour de la Science, le 16 avril 2022, autour d’une seule table.',
         'Faites défiler pour ouvrir notre laptop 3D et découvrir 5 projets étudiants !',
         'Prochain grand rendez-vous : l’éclipse solaire totale du 2 août 2027 en Algérie.',
-        'Qscience N° 01 réunit 88 pages écrites par 16 étudiants et chercheurs algériens.',
+        'Qscience N° 01 réunit 88 pages écrites par 17 étudiants et chercheurs algériens.',
       ],
     },
     manifesto: {
@@ -352,7 +364,8 @@ const T = {
       title: 'Qscience',
       kicker: 'Magazine scientifique étudiant',
       issue: 'Numéro {n}',
-      read: 'Aperçu PDF',
+      read: 'Lire le PDF',
+      download: 'Télécharger PDF',
       open: 'Explorer le N° 01',
       pages: 'pages',
       disciplines: 'disciplines',
@@ -381,11 +394,13 @@ const T = {
       comingCtaActs: 'Voir les activités',
       comingFact: 'La couverture de Qscience N° 01 est dévoilée — édition complète (88 pages) bientôt disponible.',
       coverTag: 'N° 01 · 88 p.',
+      availableBadge: 'Disponible',
       sealedBadge: 'Scellée avant sortie',
       flipFront: 'Couverture',
       flipBack: 'Dos (Verso)',
       zoomCover: 'Agrandir',
       tiltHint: 'Survolez pour incliner · retournez pour voir le dos',
+      tapHint: 'Retournez pour voir le dos · agrandir pour inspecter',
       soonKicker: 'Au programme du prochain numéro',
       soonPillars: [
         ['01', 'Vulgarisation Étudiante', 'Articles de fond clairs en physique, informatique, biologie, chimie et mathématiques.'],
@@ -482,6 +497,10 @@ const T = {
       skip: 'انتقل إلى المحتوى',
       lang: 'اللغة',
       top: 'الأعلى',
+      pause: 'إيقاف التمرير التلقائي',
+      resume: 'استئناف التمرير التلقائي',
+      scrollLeft: 'التمرير يساراً',
+      scrollRight: 'التمرير يميناً',
     },
     hero: {
       datelineSeason: 'الموسم \u206605\u2069 · \u20662026–27\u2069',
@@ -503,7 +522,7 @@ const T = {
         'وُلد نادي كوانتا يوم العلم 16 أفريل 2022 حول طاولة واحدة في كلية العلوم.',
         'مرّر للأسفل لفتح الحاسوب ثلاثي الأبعاد وتجربة 5 مشاريع طلابية!',
         'موعدنا الفلكي الكبير القادم: كسوف الشمس الكلّي في الجزائر يوم 2 أوت 2027.',
-        'مجلة Qscience العدد 01 تضمّ 88 صفحة بأقلام 16 طالباً وباحثاً جزائرياً.',
+        'مجلة Qscience العدد 01 تضمّ 88 صفحة بأقلام 17 طالباً وباحثاً جزائرياً.',
       ],
     },
     manifesto: {
@@ -562,7 +581,7 @@ const T = {
       scan: 'امسح للتحميل',
       portableBadge: 'نسخة محمولة لويندوز',
       dlTitle: 'التحميل لويندوز',
-      dlWin: 'تحميل النسخة المحمولة (.exe)',
+      dlWin: 'تحميل النسخة المحمولة (\u2066.exe\u2069)',
       dlFile: 'الملف',
       dlVersion: 'الإصدار',
       dlSize: 'الحجم',
@@ -582,7 +601,8 @@ const T = {
       title: 'Qscience',
       kicker: 'مجلة علمية طلابية',
       issue: 'العدد {n}',
-      read: 'تصفّح PDF',
+      read: 'قراءة PDF',
+      download: 'تحميل PDF',
       open: 'استكشف العدد 01',
       pages: 'صفحة',
       disciplines: 'مجالات',
@@ -611,11 +631,13 @@ const T = {
       comingCtaActs: 'تصفّح الأنشطة',
       comingFact: 'غلاف مجلة Qscience العدد 01 متاح الآن — الإصدار الكامل (88 صفحة) قريباً.',
       coverTag: 'العدد \u206601\u2069 · \u206688\u2069 صفحة',
+      availableBadge: 'متاح الآن',
       sealedBadge: 'مغلق حتى الإطلاق',
       flipFront: 'الغلاف الأمامي',
       flipBack: 'الغلاف الخلفي',
       zoomCover: 'تكبير الغلاف',
       tiltHint: 'حرّك المؤشر للإمالة · اضغط القلب لمعاينة الغلاف الخلفي',
+      tapHint: 'اضغط القلب لمعاينة الغلاف الخلفي · أو التكبير للمعاينة',
       soonKicker: 'ملامح الإصدار القادم',
       soonPillars: [
         ['01', 'مقالات علمية طلابية', 'تبسيط علمي رصين في الفيزياء، الإعلام الآلي، البيولوجيا، الكيمياء والرياضيات.'],
@@ -662,9 +684,9 @@ const T = {
     },
     acts: {
       title: 'النشاطات',
-      lead: '\u2066+150\u2069 نشاطاً منذ تأسيس النادي في يوم العلم 2022.',
+      lead: '\u2066+150\u2069 نشاطاً منذ يوم العلم \u20662022\u2069.',
       totalMag: '\u2066+150\u2069 نشاطاً منذ 2022',
-      search: 'ابحث في النشاطات، المشاريع، الفريق، المواضيع…',
+      search: 'ابحث في النشاطات والمشاريع…',
       alsoFound: 'أيضاً في كوانتا',
       all: 'الكل',
       allYears: 'كل المواسم',
@@ -675,6 +697,7 @@ const T = {
       viewIndex: 'فهرس',
       filtersToggle: 'تصفية',
       types: { flagship: 'تظاهرات كبرى', talks: 'حوارات', workshop: 'ورشات', competition: 'مسابقات', conference: 'ملتقيات', community: 'حياة النادي' },
+      countOne: 'نشاط واحد',
       count: '{n} نشاطاً',
       empty: 'لا توجد نشاطات تطابق هذه الفلاتر.',
       clear: 'إعادة ضبط',
@@ -758,7 +781,13 @@ export function LangProvider({ children }) {
     return lang === 'en' ? `${mon} ${d}, ${y}` : `${d} ${mon} ${y}`;
   }, [lang]);
 
-  const value = useMemo(() => ({ lang, dir, isRTL: dir === 'rtl', setLang, t, pick, fmtDate }), [lang, dir, setLang, t, pick, fmtDate]);
+  const { pathLang, basePath } = useMemo(() => parseLocalizedPath(pathname), [pathname]);
+  const lp = useCallback((to) => {
+    if (!to || typeof to !== 'string' || !to.startsWith('/') || to.startsWith('//') || !pathLang) return to;
+    return to === '/' ? `/${pathLang}` : `/${pathLang}${to}`;
+  }, [pathLang]);
+
+  const value = useMemo(() => ({ lang, dir, isRTL: dir === 'rtl', setLang, t, pick, fmtDate, lp, basePath, pathLang }), [lang, dir, setLang, t, pick, fmtDate, lp, basePath, pathLang]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 

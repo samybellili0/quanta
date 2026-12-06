@@ -12,7 +12,7 @@
 
 - [Activities & Unified Search](https://www.quantaclubdz.com/activities): Searchable trilingual catalogue of 131 scientific activities (2023–2026) plus matching Quanta Lab projects, teams, and departments.
 - [Quanta Lab](https://www.quantaclubdz.com/lab): Five digital tools engineered by club members for civic relief, campus navigation, ecology, club operations, and motion-controlled STEM.
-- [Qscience Magazine](https://www.quantaclubdz.com/qscience): Quanta’s multilingual student science magazine at University of Algiers 1 (Status: Coming soon — curated student research, interdisciplinary dossiers, and Algerian researcher interviews).
+- [Qscience Magazine](https://www.quantaclubdz.com/qscience): Free multilingual student science magazine (Issue 01: The Sky Above Us — PDF at https://www.quantaclubdz.com/downloads/Qscience_01_Preview.pdf and Markdown at https://www.quantaclubdz.com/qscience/issue-01.md).
 - [Executive Board & Departments](https://www.quantaclubdz.com/team): Leadership roster, 6 operating departments, and 6 specialized science teams.
 - [Join Quanta](https://www.quantaclubdz.com/join): Live recruitment status, 4-step onboarding path, commitments, and charter.
 
@@ -29,3 +29,4 @@
 - [Full Knowledge Base (EN / FR / AR Markdown)](https://www.quantaclubdz.com/llms-full.txt): Complete trilingual export of all seasons, activities, software tools, team profiles, partners, and published magazine articles.
 - [Structured Knowledge Graph (JSON)](https://www.quantaclubdz.com/ai-knowledge.json): Programmatic JSON feed of Quanta entities and catalogues.
 - [XML Sitemap](https://www.quantaclubdz.com/sitemap.xml): Canonical trilingual sitemap of all public URLs.
+- [Qscience 01 Markdown & PDF](https://www.quantaclubdz.com/qscience/issue-01.md): Full article index and [PDF](https://www.quantaclubdz.com/downloads/Qscience_01_Preview.pdf) for Qscience Issue 01.

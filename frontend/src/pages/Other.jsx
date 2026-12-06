@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { useLang } from '../i18n.jsx';
 import { PROJECTS } from '../data/projects.js';
+import { getMobileThumbSrc, getSrcSet } from '../data/mediaVariants.js';
 import { MAGAZINE_ISSUES, MAGAZINE_PUBLISHED } from '../data/magazine.js';
 import {
   CLUB_CHARTER_RULES,
@@ -39,7 +40,7 @@ import {
    QUANTA LAB INDEX
    ========================================================================== */
 export function LabPage() {
-  const { t, pick } = useLang();
+  const { t, pick, lp } = useLang();
   return (
     <>
       <section className="phead">
@@ -57,7 +58,7 @@ export function LabPage() {
         {PROJECTS.map((p, i) => (
           <FadeLift key={p.slug} delay={(i % 2) * 0.06}>
             <SpotlightCard accent={p.accent} className="lcard-wrap">
-              <Link to={`/lab/${p.slug}`} className="lcard" style={{ '--accent': p.accent }}>
+              <Link to={lp(`/lab/${p.slug}`)} className="lcard" style={{ '--accent': p.accent }}>
                 <Frame src={p.cover} alt={p.name} ratio="16 / 9" />
                 <div className="lcard__body">
                   <div className="lcard__top">
@@ -160,16 +161,22 @@ function DownloadBox({ p }) {
    ========================================================================== */
 export function ProjectPage() {
   const { slug } = useParams();
-  const { t, pick, isRTL } = useLang();
+  const { t, pick, isRTL, lp } = useLang();
   const [zoom, setZoom] = useState(null);
   const shouldReduce = useReducedMotion();
   const idx = PROJECTS.findIndex((p) => p.slug === slug);
 
   useEffect(() => {
     if (!zoom) return undefined;
+    const prevFocus = document.activeElement;
+    document.body.style.overflow = 'hidden';
     const onKey = (e) => { if (e.key === 'Escape') setZoom(null); };
     addEventListener('keydown', onKey);
-    return () => removeEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = '';
+      removeEventListener('keydown', onKey);
+      if (prevFocus instanceof HTMLElement) prevFocus.focus();
+    };
   }, [zoom]);
 
   if (idx < 0) return <NotFound />;
@@ -185,7 +192,7 @@ export function ProjectPage() {
       <header className="proj__hero">
         <div className="proj__glow" aria-hidden="true" />
         <div className="wrap">
-          <Link to="/lab" className="back">
+          <Link to={lp('/lab')} className="back">
             <BackIcon size={15} strokeWidth={1.7} aria-hidden="true" />
             <span>{t('lab.all')}</span>
           </Link>
@@ -213,7 +220,7 @@ export function ProjectPage() {
               <Magnetic>
                 <a className="btn btn--glow btn--big" href={p.liveUrl} target="_blank" rel="noopener noreferrer">
                   <span>{t('lab.visit', { name: p.name })}</span>
-                  <ArrowUpRight size={17} strokeWidth={1.8} aria-hidden="true" />
+                  <ArrowUpRight size={17} strokeWidth={1.8} className="ext-arrow" aria-hidden="true" />
                 </a>
               </Magnetic>
             )}
@@ -347,7 +354,7 @@ export function ProjectPage() {
         </div>
       </section>
 
-      <Link to={`/lab/${next.slug}`} className="nextproj" style={{ '--accent': next.accent }}>
+      <Link to={lp(`/lab/${next.slug}`)} className="nextproj" style={{ '--accent': next.accent }}>
         <div className="wrap nextproj__inner">
           <div>
             <span className="nextproj__label">{t('lab.next')}</span>
@@ -364,13 +371,14 @@ export function ProjectPage() {
             className="zoom"
             role="dialog"
             aria-modal="true"
+            aria-label={p.name}
             initial={shouldReduce ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2, ease: EASE_OUT_EXPO }}
             onClick={() => setZoom(null)}
           >
-            <img src={zoom} alt="" onClick={(e) => e.stopPropagation()} />
+            <img src={zoom} alt={p.name} onClick={(e) => e.stopPropagation()} />
             <button type="button" className="zoom__close" autoFocus onClick={() => setZoom(null)}>
               <X size={16} strokeWidth={1.75} aria-hidden="true" />
               <span>{t('nav.close')}</span>
@@ -386,7 +394,7 @@ export function ProjectPage() {
    QSCIENCE MAGAZINE PAGE (SLEEK DARK FLAGSHIP EDITION)
    ========================================================================== */
 function QscienceComingSoon() {
-  const { t } = useLang();
+  const { t, lp } = useLang();
   const shouldReduce = useReducedMotion();
   const pillars = t('q.soonPillars');
   const issue = MAGAZINE_ISSUES[0];
@@ -394,9 +402,15 @@ function QscienceComingSoon() {
 
   useEffect(() => {
     if (!inspectSide) return undefined;
+    const prevFocus = document.activeElement;
+    document.body.style.overflow = 'hidden';
     const onKey = (e) => { if (e.key === 'Escape') setInspectSide(null); };
     addEventListener('keydown', onKey);
-    return () => removeEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = '';
+      removeEventListener('keydown', onKey);
+      if (prevFocus instanceof HTMLElement) prevFocus.focus();
+    };
   }, [inspectSide]);
 
   const inspectSrc = inspectSide === 'back' ? issue.backCoverImage : issue.coverImage;
@@ -425,7 +439,7 @@ function QscienceComingSoon() {
                 <Maximize2 size={15} strokeWidth={1.8} aria-hidden="true" />
                 <span>{t('q.zoomCover')}</span>
               </button>
-              <Link to="/lab" className="btn btn--glass">
+              <Link to={lp('/lab')} className="btn btn--glass">
                 <span>{t('q.comingCtaLab')}</span>
                 <DirArrow size={15} />
               </Link>
@@ -501,7 +515,9 @@ function QscienceFullPage() {
   const issue = MAGAZINE_ISSUES[0];
   const [spread, setSpread] = useState(0);
   const [sectionFilter, setSectionFilter] = useState('all');
-  const [zoom, setZoom] = useState(null);
+  const [zoomItem, setZoomItem] = useState(null);
+  const [inspectCoverSide, setInspectCoverSide] = useState(null);
+  const zoomTriggerRef = useRef(null);
   const shouldReduce = useReducedMotion();
 
   const totalSpreads = issue.previewSpreads.length;
@@ -513,12 +529,35 @@ function QscienceFullPage() {
     ? issue.articles
     : issue.articles.filter((a) => a.section === sectionFilter);
 
+  const openSpreadZoom = (item) => {
+    zoomTriggerRef.current = document.activeElement;
+    setInspectCoverSide(null);
+    setZoomItem(item);
+  };
+
+  const openCoverZoom = (side) => {
+    zoomTriggerRef.current = document.activeElement;
+    setZoomItem(null);
+    setInspectCoverSide(side);
+  };
+
+  const closeModal = () => {
+    setZoomItem(null);
+    setInspectCoverSide(null);
+    requestAnimationFrame(() => zoomTriggerRef.current?.focus?.());
+  };
+
   useEffect(() => {
-    if (!zoom) return undefined;
-    const onKey = (e) => { if (e.key === 'Escape') setZoom(null); };
-    addEventListener('keydown', onKey);
-    return () => removeEventListener('keydown', onKey);
-  }, [zoom]);
+    if (!zoomItem && !inspectCoverSide) return undefined;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e) => { if (e.key === 'Escape') closeModal(); };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [zoomItem, inspectCoverSide]);
 
   return (
     <div className="qs">
@@ -530,18 +569,29 @@ function QscienceFullPage() {
               <p className="kicker">
                 {t('q.kicker')} · {t('q.issue', { n: issue.number })}
               </p>
-              <h1 className="h1 qs__title" dir="ltr"><RevealWords text="Qscience" immediate /></h1>
+              <h1 className="h1 qs__title"><bdi dir="ltr"><RevealWords text="Qscience" immediate /></bdi></h1>
               <p className="qs__theme">{pick(issue.theme)} · {pick(issue.date)}</p>
               <p className="qs__lead">{pick(issue.headline)}</p>
-              <Magnetic>
-                <a href={issue.pdfUrl} className="btn btn--glow btn--big" target="_blank" rel="noopener noreferrer">
-                  <span>{t('q.read')}</span>
-                  <ArrowUpRight size={17} strokeWidth={1.8} aria-hidden="true" />
+              <div className="qs__heroActions">
+                <Magnetic>
+                  <a href={issue.pdfUrl} className="btn btn--glow btn--big" target="_blank" rel="noopener noreferrer">
+                    <span>{t('q.read')}</span>
+                    <ArrowUpRight className="ext-arrow" size={17} strokeWidth={1.8} aria-hidden="true" />
+                  </a>
+                </Magnetic>
+                <a href={issue.pdfUrl} download="Qscience_Issue_01_Quanta.pdf" className="btn btn--glass btn--big">
+                  <Download size={16} strokeWidth={1.8} aria-hidden="true" />
+                  <span>{t('q.download')}</span>
                 </a>
-              </Magnetic>
+              </div>
             </div>
             <div className="qs__cover">
-              <img src={issue.coverImage} alt={`Qscience ${issue.number}`} width="390" height="552" />
+              <QscienceSoonFolio
+                size="lg"
+                interactive
+                sealed={false}
+                onInspect={openCoverZoom}
+              />
             </div>
           </div>
 
@@ -593,7 +643,7 @@ function QscienceFullPage() {
                 type="button"
                 className="qs__icon-btn"
                 aria-label={t('q.zoomSpread')}
-                onClick={() => setZoom(sp.src)}
+                onClick={() => openSpreadZoom(sp)}
               >
                 <Maximize2 size={16} strokeWidth={1.7} aria-hidden="true" />
               </button>
@@ -602,12 +652,17 @@ function QscienceFullPage() {
 
           <figure>
             <SpotlightCard className="qs__spread-box">
-              <button type="button" className="qs__spread-btn" onClick={() => setZoom(sp.src)} aria-label={t('q.zoomSpread')}>
+              <button type="button" className="qs__spread-btn" onClick={() => openSpreadZoom(sp)} aria-label={t('q.zoomSpread')}>
                 <AnimatePresence mode="wait">
                   <motion.img
                     key={sp.src}
                     src={sp.src}
+                    srcSet={getSrcSet(sp.src)}
+                    sizes="(max-width: 720px) 92vw, 1080px"
                     alt={pick(sp.label)}
+                    width="1800"
+                    height="1273"
+                    decoding="async"
                     initial={shouldReduce ? false : { opacity: 0.25, scale: 1.01 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0.2 }}
@@ -626,11 +681,11 @@ function QscienceFullPage() {
                 type="button"
                 role="tab"
                 aria-selected={i === spread}
+                aria-label={pick(s.label)}
                 className={i === spread ? 'is-on' : ''}
                 onClick={() => setSpread(i)}
               >
-                <img src={s.src} alt="" loading="lazy" />
-                <span className="sr">{pick(s.label)}</span>
+                <img src={getMobileThumbSrc(s.src)} alt="" width="480" height="339" loading="lazy" decoding="async" />
               </button>
             ))}
           </div>
@@ -728,19 +783,62 @@ function QscienceFullPage() {
       </section>
 
       <AnimatePresence>
-        {zoom && (
+        {zoomItem && (
           <motion.div
             className="zoom"
             role="dialog"
             aria-modal="true"
+            aria-label={pick(zoomItem.label)}
             initial={shouldReduce ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2, ease: EASE_OUT_EXPO }}
-            onClick={() => setZoom(null)}
+            onClick={closeModal}
           >
-            <img src={zoom} alt="" onClick={(e) => e.stopPropagation()} />
-            <button type="button" className="zoom__close" autoFocus onClick={() => setZoom(null)}>
+            <img src={zoomItem.src} alt={pick(zoomItem.label)} onClick={(e) => e.stopPropagation()} />
+            <button type="button" className="zoom__close" autoFocus onClick={closeModal}>
+              <X size={16} strokeWidth={1.75} aria-hidden="true" />
+              <span>{t('nav.close')}</span>
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {inspectCoverSide && (
+          <motion.div
+            className="zoom zoom--cover"
+            role="dialog"
+            aria-modal="true"
+            aria-label={t('q.zoomCover')}
+            initial={shouldReduce ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2, ease: EASE_OUT_EXPO }}
+            onClick={closeModal}
+          >
+            <img
+              src={inspectCoverSide === 'back' ? issue.backCoverImage : issue.coverImage}
+              alt={`Qscience Issue ${issue.number} ${inspectCoverSide === 'back' ? t('q.flipBack') : t('q.flipFront')}`}
+              onClick={(e) => e.stopPropagation()}
+            />
+            <div className="zoom__bar" onClick={(e) => e.stopPropagation()}>
+              <button
+                type="button"
+                className={`zoom__tab ${inspectCoverSide === 'front' ? 'is-on' : ''}`}
+                onClick={() => setInspectCoverSide('front')}
+              >
+                {t('q.flipFront')}
+              </button>
+              <button
+                type="button"
+                className={`zoom__tab ${inspectCoverSide === 'back' ? 'is-on' : ''}`}
+                onClick={() => setInspectCoverSide('back')}
+              >
+                {t('q.flipBack')}
+              </button>
+            </div>
+            <button type="button" className="zoom__close" autoFocus onClick={closeModal}>
               <X size={16} strokeWidth={1.75} aria-hidden="true" />
               <span>{t('nav.close')}</span>
             </button>
@@ -761,10 +859,10 @@ export function QsciencePage() {
 const initials = (n) => n.split(' ').map((w) => w[0]).slice(0, 2).join('');
 
 function PersonCard({ m }) {
-  const { pick } = useLang();
+  const { pick, lp } = useLang();
   return (
     <SpotlightCard className="pcard-wrap">
-      <Link to={`/team/${m.id}`} className="pcard">
+      <Link to={lp(`/team/${m.id}`)} className="pcard">
         <Frame src={m.image} alt={m.name} ratio="4 / 5" label={initials(m.name)} />
         <div className="pcard__info">
           <span className="pcard__name" lang="fr">{m.name}</span>
@@ -850,7 +948,7 @@ export function TeamPage() {
 
 export function MemberPage() {
   const { id } = useParams();
-  const { t, pick, isRTL } = useLang();
+  const { t, pick, isRTL, lp } = useLang();
   const m = EXECUTIVE_BOARD.find((x) => x.id === id);
   if (!m) return <NotFound />;
 
@@ -860,7 +958,7 @@ export function MemberPage() {
   return (
     <>
       <section className="wrap member">
-        <Link to="/team" className="back">
+        <Link to={lp('/team')} className="back">
           <BackIcon size={15} strokeWidth={1.7} aria-hidden="true" />
           <span>{t('team.back')}</span>
         </Link>
@@ -913,7 +1011,7 @@ export function JoinPage() {
             <Magnetic>
               <a className="btn btn--glow btn--big" href={CLUB_INFO.portalUrl} target="_blank" rel="noopener noreferrer">
                 <span>{t('join.portal')}</span>
-                <ArrowUpRight size={17} strokeWidth={1.8} aria-hidden="true" />
+                <ArrowUpRight size={17} strokeWidth={1.8} className="ext-arrow" aria-hidden="true" />
               </a>
             </Magnetic>
             <Magnetic>
@@ -988,13 +1086,13 @@ export function JoinPage() {
    404
    ========================================================================== */
 export function NotFound() {
-  const { t } = useLang();
+  const { t, lp } = useLang();
   return (
     <section className="nf">
       <h1 className="h2">{t('nf.title')}</h1>
       <p>{t('nf.lead')}</p>
       <Magnetic>
-        <Link to="/" className="btn btn--glow">
+        <Link to={lp('/')} className="btn btn--glow">
           <span>{t('nf.back')}</span>
           <DirArrow size={15} />
         </Link>

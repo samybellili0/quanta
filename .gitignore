@@ -26,13 +26,9 @@ dist-ssr
 !backend/package.json
 !backend/package-lock.json
 
-# Heavy binaries and currently-hidden magazine assets (keep locally, omit from public GitHub repo)
-frontend/public/downloads/
+# Heavy binaries kept outside public GitHub repo (Qscience Issue 01 PDF & spreads are published)
+frontend/public/downloads/*
+!frontend/public/downloads/Qscience_01_Preview.pdf
 frontend/public/arcade/
-frontend/public/magazine/*
-!frontend/public/magazine/issue-01/
-frontend/public/magazine/issue-01/*
-!frontend/public/magazine/issue-01/cover-v2.webp
-!frontend/public/magazine/issue-01/back-cover-v2.webp
 frontend/public/hero-lab/readex.woff2
 frontend/public/hero-lab/bricolage.woff2

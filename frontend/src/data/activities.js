@@ -20,7 +20,7 @@ export const ACTIVITIES = [
     "title": {
       "en": "Quanta Talks #02 — Cancer: Science Behind the Fight",
       "fr": "Quanta Talks #02 — Cancer : la science derrière le combat",
-      "ar": "حوارات كوانتا #02 — السرطان: العلم وراء المواجهة (جيب زربيتك)"
+      "ar": "حوارات كوانتا \u2066#02\u2069 — السرطان: العلم وراء المواجهة (جيب زربيتك)"
     },
     "place": {
       "en": "Faculty Garden · 13:00",

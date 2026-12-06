@@ -11,9 +11,12 @@ export function useAutoRail({ speed = 0.55, shouldReduce = false, paused = false
   const pauseReasonsRef = useRef({ hover: false, touch: false, nudge: false, user: paused });
   const dragRef = useRef({ active: false, startX: 0, startLeft: 0, moved: false });
   const nudgeTimerRef = useRef(0);
+  const touchTimerRef = useRef(0);
+  const syncLoopRef = useRef(() => {});
 
   useEffect(() => {
     pauseReasonsRef.current.user = paused;
+    syncLoopRef.current();
   }, [paused]);
 
   useEffect(() => {
@@ -41,10 +44,25 @@ export function useAutoRail({ speed = 0.55, shouldReduce = false, paused = false
 
     measureSetWidth();
     initCenter();
-    el.addEventListener('scroll', normalizeLoop, { passive: true });
+
+    let scrollSettleTimer = 0;
+    const onNativeScroll = () => {
+      if (pauseReasonsRef.current.touch || dragRef.current.active) {
+        window.clearTimeout(scrollSettleTimer);
+        scrollSettleTimer = window.setTimeout(() => {
+          if (!pauseReasonsRef.current.touch && !dragRef.current.active) {
+            normalizeLoop();
+          }
+        }, 120);
+        return;
+      }
+      normalizeLoop();
+    };
+    el.addEventListener('scroll', onNativeScroll, { passive: true });
 
     let rafId = 0;
     let subpx = 0;
+    let lastTs = 0;
     let inView = false;
     let pageVisible = typeof document === 'undefined' || document.visibilityState !== 'hidden';
 
@@ -53,6 +71,7 @@ export function useAutoRail({ speed = 0.55, shouldReduce = false, paused = false
         cancelAnimationFrame(rafId);
         rafId = 0;
       }
+      lastTs = 0;
     };
 
     const isPaused = () => {
@@ -60,30 +79,32 @@ export function useAutoRail({ speed = 0.55, shouldReduce = false, paused = false
       return p.hover || p.touch || p.nudge || p.user || dragRef.current.active;
     };
 
-    const tick = () => {
-      if (!inView || !pageVisible || shouldReduce) {
+    const tick = (ts) => {
+      if (!inView || !pageVisible || shouldReduce || isPaused()) {
         rafId = 0;
+        lastTs = 0;
         return;
       }
-      if (!isPaused()) {
-        subpx += speed;
-        if (Math.abs(subpx) >= 1) {
-          const step = subpx > 0 ? Math.floor(subpx) : Math.ceil(subpx);
-          el.scrollLeft += step;
-          subpx -= step;
-          normalizeLoop();
-        }
+      const dt = lastTs ? Math.min(48, Math.max(8, ts - lastTs)) : 16.67;
+      lastTs = ts;
+      subpx += speed * (dt / 16.67);
+      if (Math.abs(subpx) >= 1) {
+        const step = subpx > 0 ? Math.floor(subpx) : Math.ceil(subpx);
+        el.scrollLeft += step;
+        subpx -= step;
+        normalizeLoop();
       }
       rafId = requestAnimationFrame(tick);
     };
 
     const syncLoop = () => {
-      if (inView && pageVisible && !shouldReduce) {
+      if (inView && pageVisible && !shouldReduce && !isPaused()) {
         if (!rafId) rafId = requestAnimationFrame(tick);
       } else {
         stopLoop();
       }
     };
+    syncLoopRef.current = syncLoop;
 
     const ro = typeof ResizeObserver !== 'undefined'
       ? new ResizeObserver(() => {
@@ -121,41 +142,57 @@ export function useAutoRail({ speed = 0.55, shouldReduce = false, paused = false
 
     return () => {
       stopLoop();
+      syncLoopRef.current = () => {};
+      window.clearTimeout(scrollSettleTimer);
       window.clearTimeout(nudgeTimerRef.current);
-      el.removeEventListener('scroll', normalizeLoop);
+      window.clearTimeout(touchTimerRef.current);
+      el.removeEventListener('scroll', onNativeScroll);
       document.removeEventListener('visibilitychange', onVisibilityChange);
       if (ro) ro.disconnect();
       if (io) io.disconnect();
     };
   }, [shouldReduce, speed]);
 
+  const setTouchHold = () => {
+    window.clearTimeout(touchTimerRef.current);
+    pauseReasonsRef.current.touch = true;
+    syncLoopRef.current();
+  };
+
+  const releaseTouchHold = () => {
+    window.clearTimeout(touchTimerRef.current);
+    touchTimerRef.current = window.setTimeout(() => {
+      pauseReasonsRef.current.touch = false;
+      syncLoopRef.current();
+    }, 1200);
+  };
+
   const nudge = (delta) => {
     const el = trackRef.current;
     if (!el) return;
     pauseReasonsRef.current.nudge = true;
+    syncLoopRef.current();
     window.clearTimeout(nudgeTimerRef.current);
     el.scrollBy({ left: delta, behavior: shouldReduce ? 'auto' : 'smooth' });
     nudgeTimerRef.current = window.setTimeout(() => {
       pauseReasonsRef.current.nudge = false;
+      syncLoopRef.current();
     }, 1100);
   };
 
   const handlers = {
-    onMouseEnter: () => { pauseReasonsRef.current.hover = true; },
+    onMouseEnter: () => {
+      pauseReasonsRef.current.hover = true;
+      syncLoopRef.current();
+    },
     onMouseLeave: () => {
       pauseReasonsRef.current.hover = false;
       dragRef.current.active = false;
+      syncLoopRef.current();
     },
-    onTouchStart: () => {
-      window.clearTimeout(nudgeTimerRef.current);
-      pauseReasonsRef.current.touch = true;
-    },
-    onTouchEnd: () => {
-      window.clearTimeout(nudgeTimerRef.current);
-      nudgeTimerRef.current = window.setTimeout(() => {
-        pauseReasonsRef.current.touch = false;
-      }, 1200);
-    },
+    onTouchStart: setTouchHold,
+    onTouchEnd: releaseTouchHold,
+    onTouchCancel: releaseTouchHold,
     onPointerDown: (e) => {
       if (e.pointerType !== 'mouse' || e.button !== 0 || !trackRef.current) return;
       dragRef.current = {
@@ -164,6 +201,7 @@ export function useAutoRail({ speed = 0.55, shouldReduce = false, paused = false
         startLeft: trackRef.current.scrollLeft,
         moved: false,
       };
+      syncLoopRef.current();
     },
     onPointerMove: (e) => {
       if (!dragRef.current.active || !trackRef.current) return;
@@ -171,8 +209,14 @@ export function useAutoRail({ speed = 0.55, shouldReduce = false, paused = false
       if (Math.abs(dx) > 5) dragRef.current.moved = true;
       trackRef.current.scrollLeft = dragRef.current.startLeft - dx;
     },
-    onPointerUp: () => { dragRef.current.active = false; },
-    onPointerCancel: () => { dragRef.current.active = false; },
+    onPointerUp: () => {
+      dragRef.current.active = false;
+      syncLoopRef.current();
+    },
+    onPointerCancel: () => {
+      dragRef.current.active = false;
+      syncLoopRef.current();
+    },
   };
 
   return { trackRef, dragRef, nudge, handlers };

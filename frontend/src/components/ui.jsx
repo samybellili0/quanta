@@ -6,6 +6,7 @@ import { useLang, LANGS, LANG_NAMES, LANG_SHORT, LANG_CODES } from '../i18n.jsx'
 import { parseLocalizedPath } from '../data/seo.js';
 import { CLUB_INFO } from '../data/club.js';
 import { PROJECTS } from '../data/projects.js';
+import { getSrcSet } from '../data/mediaVariants.js';
 import { EASE_OUT_EXPO, Magnetic, SPRING_SNAPPY } from './MotionPrimitives.jsx';
 
 export function DirArrow({ size = 16, className = '' }) {
@@ -14,7 +15,20 @@ export function DirArrow({ size = 16, className = '' }) {
   return <Icon size={size} strokeWidth={1.7} className={`dir-arrow ${className}`} aria-hidden="true" />;
 }
 
-export function Frame({ src, alt = '', ratio = '3 / 2', label, className = '', eager = false, fit = 'cover' }) {
+export function ExtArrow({ size = 14, strokeWidth = 1.8, className = '' }) {
+  return <ArrowUpRight size={size} strokeWidth={strokeWidth} className={`ext-arrow ${className}`} aria-hidden="true" />;
+}
+
+export function Frame({
+  src,
+  alt = '',
+  ratio = '3 / 2',
+  label,
+  className = '',
+  eager = false,
+  fit = 'cover',
+  sizes = '(max-width: 640px) 92vw, (max-width: 960px) 46vw, 420px',
+}) {
   const [broken, setBroken] = useState(false);
   const { t } = useLang();
   const empty = !src || broken;
@@ -29,6 +43,8 @@ export function Frame({ src, alt = '', ratio = '3 / 2', label, className = '', e
       ) : (
         <img
           src={src}
+          srcSet={getSrcSet(src)}
+          sizes={sizes}
           alt={alt}
           loading={eager ? 'eager' : 'lazy'}
           decoding="async"
@@ -141,46 +157,45 @@ export function LangSeg({ placement = 'bottom' }) {
         {open && (
           <motion.div
             className="langmenu__list"
-            role="listbox"
-            aria-label={t('nav.lang')}
             initial={shouldReduce ? false : { opacity: 0, y: placement === 'top' ? 8 : -8, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={shouldReduce ? { opacity: 0 } : { opacity: 0, y: placement === 'top' ? 5 : -5, scale: 0.97 }}
             transition={{ duration: 0.18, ease: EASE_OUT_EXPO }}
           >
             <div className="langmenu__head" aria-hidden="true">{t('nav.lang')}</div>
-            <ul className="langmenu__opts">
+            <div className="langmenu__opts" role="listbox" aria-label={t('nav.lang')}>
               {LANGS.map((l, i) => {
                 const on = lang === l;
                 return (
-                  <li key={l} role="option" aria-selected={on}>
-                    <button
-                      ref={(el) => { optionRefs.current[i] = el; }}
-                      type="button"
-                      lang={l}
-                      className={`langmenu__item ${on ? 'is-on' : ''}`}
-                      onClick={() => {
-                        setLang(l);
-                        setOpen(false);
-                        const { pathLang, basePath } = parseLocalizedPath(pathname);
-                        if (pathLang) {
-                          const target = l === 'en' ? basePath : (basePath === '/' ? `/${l}` : `/${l}${basePath}`);
-                          navigate(`${target}${search}`, { replace: true });
-                        }
-                      }}
-                    >
-                      <span className="langmenu__left">
-                        <span className="langmenu__tag" dir="ltr">{LANG_CODES[l]}</span>
-                        <span>{LANG_NAMES[l]}</span>
-                      </span>
-                      <span className={`langmenu__check ${on ? 'is-on' : ''}`} aria-hidden="true">
-                        {on && <Check size={12} strokeWidth={2.4} />}
-                      </span>
-                    </button>
-                  </li>
+                  <button
+                    key={l}
+                    ref={(el) => { optionRefs.current[i] = el; }}
+                    type="button"
+                    role="option"
+                    aria-selected={on}
+                    lang={l}
+                    className={`langmenu__item ${on ? 'is-on' : ''}`}
+                    onClick={() => {
+                      setLang(l);
+                      setOpen(false);
+                      const { basePath } = parseLocalizedPath(pathname);
+                      const target = l === 'en' ? basePath : (basePath === '/' ? `/${l}` : `/${l}${basePath}`);
+                      if (target !== pathname) {
+                        navigate(`${target}${search}`, { replace: true });
+                      }
+                    }}
+                  >
+                    <span className="langmenu__left">
+                      <span className="langmenu__tag" dir="ltr">{LANG_CODES[l]}</span>
+                      <span>{LANG_NAMES[l]}</span>
+                    </span>
+                    <span className={`langmenu__check ${on ? 'is-on' : ''}`} aria-hidden="true">
+                      {on && <Check size={12} strokeWidth={2.4} />}
+                    </span>
+                  </button>
                 );
               })}
-            </ul>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
@@ -200,10 +215,12 @@ export const NAV = [
  * (Figma / Linear / x.ai standard — zero floating pill clutter).
  */
 export function Header() {
-  const { t } = useLang();
+  const { t, lp, basePath } = useLang();
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
   const shouldReduce = useReducedMotion();
+  const burgerRef = useRef(null);
+  const sheetRef = useRef(null);
 
   useEffect(() => {
     setOpen(false);
@@ -211,11 +228,38 @@ export function Header() {
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
+    const bgEls = document.querySelectorAll('main, footer');
+    bgEls.forEach((el) => {
+      if (open) el.setAttribute('inert', '');
+      else el.removeAttribute('inert');
+    });
     if (!open) return undefined;
-    const onKey = (e) => { if (e.key === 'Escape') setOpen(false); };
+
+    const closeAndFocus = () => {
+      setOpen(false);
+      requestAnimationFrame(() => burgerRef.current?.focus());
+    };
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        closeAndFocus();
+      } else if (e.key === 'Tab' && sheetRef.current) {
+        const focusables = [burgerRef.current, ...sheetRef.current.querySelectorAll('a[href], button:not([disabled])')].filter(Boolean);
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
     addEventListener('keydown', onKey);
     return () => {
       document.body.style.overflow = '';
+      bgEls.forEach((el) => el.removeAttribute('inert'));
       removeEventListener('keydown', onKey);
     };
   }, [open]);
@@ -226,18 +270,18 @@ export function Header() {
         <a className="skip" href="#main">{t('nav.skip')}</a>
 
         <div className="wrap nav-bar">
-          <Link to="/" className="nav-brand" aria-label="Quanta">
+          <Link to={lp('/')} className="nav-brand" aria-label="Quanta">
             <img src="/logo/quanta-atom-white.svg" alt="" width="24" height="24" />
             <span dir="ltr">Quanta</span>
           </Link>
 
-          <nav className="nav-links" aria-label="Main">
+          <nav className="nav-links" aria-label={t('footer.explore')}>
             {NAV.map(([to, key]) => {
-              const active = pathname === to || pathname.startsWith(`${to}/`);
+              const active = basePath === to || basePath.startsWith(`${to}/`);
               return (
                 <NavLink
                   key={to}
-                  to={to}
+                  to={lp(to)}
                   className={`nav-link ${active ? 'is-active' : ''}`}
                 >
                   <span>{t(key)}</span>
@@ -255,10 +299,11 @@ export function Header() {
 
           <div className="nav-end">
             <LangSeg placement="bottom" />
-            <Link to="/join" className="btn btn--glow btn--small nav-join">
+            <Link to={lp('/join')} className="btn btn--glow btn--small nav-join">
               <span>{t('nav.join')}</span>
             </Link>
             <button
+              ref={burgerRef}
               type="button"
               className="nav-burger"
               aria-expanded={open}
@@ -275,19 +320,23 @@ export function Header() {
       <AnimatePresence>
         {open && (
           <motion.div
+            ref={sheetRef}
             id="mobile-sheet"
             className="sheet"
+            role="dialog"
+            aria-modal="true"
+            aria-label={t('nav.menu')}
             initial={shouldReduce ? false : { opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={shouldReduce ? { opacity: 0 } : { opacity: 0, y: -10 }}
             transition={{ duration: 0.22, ease: EASE_OUT_EXPO }}
           >
-            <nav className="wrap sheet__nav" aria-label="Mobile">
-              <NavLink to="/" end>{t('nav.home')}</NavLink>
+            <nav className="wrap sheet__nav" aria-label={t('nav.menu')}>
+              <NavLink to={lp('/')} end>{t('nav.home')}</NavLink>
               {NAV.map(([to, key]) => (
-                <NavLink key={to} to={to}>{t(key)}</NavLink>
+                <NavLink key={to} to={lp(to)}>{t(key)}</NavLink>
               ))}
-              <NavLink to="/join">{t('nav.join')}</NavLink>
+              <NavLink to={lp('/join')}>{t('nav.join')}</NavLink>
             </nav>
             <div className="wrap sheet__foot">
               <StatusPill />
@@ -300,7 +349,7 @@ export function Header() {
 }
 
 export function Footer() {
-  const { t } = useLang();
+  const { t, lp } = useLang();
   const shouldReduce = useReducedMotion();
 
   const scrollTop = () => {
@@ -319,7 +368,7 @@ export function Footer() {
 
           <div className="ftr__actions">
             <Magnetic>
-              <Link to="/join" className="btn btn--glow btn--big">
+              <Link to={lp('/join')} className="btn btn--glow btn--big">
                 <span>{t('hero.ctaJoin')}</span>
                 <DirArrow size={16} />
               </Link>
@@ -361,7 +410,7 @@ export function Footer() {
               <h2 className="ftr__label">{t('footer.explore')}</h2>
               <ul>
                 {[...NAV, ['/join', 'nav.join']].map(([to, key]) => (
-                  <li key={to}><Link to={to}>{t(key)}</Link></li>
+                  <li key={to}><Link to={lp(to)}>{t(key)}</Link></li>
                 ))}
               </ul>
             </nav>
@@ -371,7 +420,7 @@ export function Footer() {
               <ul>
                 {PROJECTS.map((p) => (
                   <li key={p.slug}>
-                    <Link to={`/lab/${p.slug}`} className="ftr__proj-link">
+                    <Link to={lp(`/lab/${p.slug}`)} className="ftr__proj-link">
                       <span className="ftr__dot" style={{ background: p.accent }} aria-hidden="true" />
                       <bdi dir="ltr">{p.name}</bdi>
                     </Link>

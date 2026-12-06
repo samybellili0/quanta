@@ -110,18 +110,18 @@ export function RevealWords({ text, className = '', immediate = false, delay = 0
   const show = immediate || inView;
 
   return (
-    <span ref={ref} className={`rwords ${className}`}>
+    <span ref={ref} className={`rwords ${className}`} aria-label={text}>
       {words.map((w, i) => (
-        <span key={i} className="rwords__wrap">
+        <span key={i} className="rwords__wrap" aria-hidden="true">
           <motion.span
             className="rwords__word"
-            initial={{ opacity: 0.001, y: '72%', filter: 'blur(6px)' }}
+            initial={{ opacity: 0.001, y: '56%' }}
             animate={show
-              ? { opacity: 1, y: '0%', filter: 'blur(0px)' }
-              : { opacity: 0.001, y: '72%', filter: 'blur(6px)' }}
+              ? { opacity: 1, y: '0%' }
+              : { opacity: 0.001, y: '56%' }}
             transition={{
-              duration: 0.68,
-              delay: delay + i * 0.048,
+              duration: 0.56,
+              delay: delay + i * 0.04,
               ease: EASE_OUT_EXPO,
             }}
           >
@@ -149,11 +149,11 @@ export function RevealLine({ children, delay = 0, className = '', immediate = fa
     <span ref={ref} className={`rline-mask ${className}`}>
       <motion.span
         className="rline-inner"
-        initial={{ y: '85%', opacity: 0.001, filter: 'blur(5px)' }}
+        initial={{ y: '70%', opacity: 0.001 }}
         animate={show
-          ? { y: '0%', opacity: 1, filter: 'blur(0px)' }
-          : { y: '85%', opacity: 0.001, filter: 'blur(5px)' }}
-        transition={{ duration: 0.66, delay, ease: EASE_OUT_EXPO }}
+          ? { y: '0%', opacity: 1 }
+          : { y: '70%', opacity: 0.001 }}
+        transition={{ duration: 0.56, delay, ease: EASE_OUT_EXPO }}
       >
         {children}
       </motion.span>
@@ -210,7 +210,7 @@ export function ScrollLitManifesto({ text, highlightIndices = [] }) {
   const containerRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ['start 78%', 'end 46%'],
+    offset: ['start 88%', 'end 66%'],
   });
 
   const words = String(text || '').split(' ').filter(Boolean);
@@ -249,7 +249,7 @@ export function ScrollLitManifesto({ text, highlightIndices = [] }) {
 export function CountUp({ value, prefix = '', suffix = '', format = true, animate = true }) {
   const shouldReduce = useReducedMotion();
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, amount: 0 });
+  const inView = useInView(ref, { once: true, amount: 0, margin: '80px 0px' });
   const skip = shouldReduce || !animate;
   const [n, setN] = useState(skip ? value : 0);
 
@@ -261,7 +261,7 @@ export function CountUp({ value, prefix = '', suffix = '', format = true, animat
     if (!inView) return undefined;
     let raf = 0;
     const t0 = performance.now();
-    const dur = 750;
+    const dur = 480;
     const step = (now) => {
       const k = Math.min(1, (now - t0) / dur);
       const eased = 1 - (1 - k) ** 4;

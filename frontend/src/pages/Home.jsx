@@ -18,7 +18,8 @@ import {
   SPRING_SNAPPY,
   ScrollLitManifesto,
 } from '../components/MotionPrimitives.jsx';
-import { ACTIVITIES } from '../data/activities.js';
+import { FEATURED_SERIES_COUNTS } from '../data/homeSummary.js';
+import { getMobileThumbSrc, getSrcSet } from '../data/mediaVariants.js';
 import { MAGAZINE_ISSUES, MAGAZINE_PUBLISHED } from '../data/magazine.js';
 import { CLUB_STATS, EXECUTIVE_BOARD, SERIES } from '../data/club.js';
 import { Partners } from './Partners.jsx';
@@ -82,18 +83,20 @@ function ManifestoSection() {
 
             <button type="button" className="quanto-bubble" onClick={cycleFact}>
               <span className="quanto-bubble__who">{t('hero.quantoName')}</span>
-              <AnimatePresence mode="wait">
-                <motion.span
-                  key={factIdx}
-                  className="quanto-bubble__txt"
-                  initial={shouldReduce ? false : { opacity: 0, y: 4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -4 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  {facts[factIdx]}
-                </motion.span>
-              </AnimatePresence>
+              <span aria-live="polite" style={{ display: 'contents' }}>
+                <AnimatePresence mode="wait">
+                  <motion.span
+                    key={factIdx}
+                    className="quanto-bubble__txt"
+                    initial={shouldReduce ? false : { opacity: 0, y: 4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    {facts[factIdx]}
+                  </motion.span>
+                </AnimatePresence>
+              </span>
               <span className="quanto-bubble__hint">{t('hero.quantoHint')}</span>
             </button>
           </div>
@@ -124,15 +127,15 @@ function ManifestoSection() {
    SIGNATURE MOMENTS — CLEAN UNOBSTRUCTED EDITORIAL PHOTO CARDS
    ========================================================================== */
 function SpatialMomentsBento() {
-  const { t, pick } = useLang();
+  const { t, pick, lp } = useLang();
 
   const items = useMemo(() => (
     FEATURED_SERIES_IDS.map((id) => {
       const s = SERIES.find((x) => x.id === id);
       if (!s) return null;
-      const acts = ACTIVITIES.filter((a) => a.series === id);
-      const img = s.image || acts.find((a) => a.image)?.image || '';
-      return { ...s, n: acts.length, img };
+      const summary = FEATURED_SERIES_COUNTS[id];
+      const img = s.image || summary?.image || '';
+      return { ...s, n: summary?.count || 0, img };
     }).filter(Boolean)
   ), []);
 
@@ -145,7 +148,7 @@ function SpatialMomentsBento() {
             <h2 id="moments-h" className="h2"><RevealWords text={t('home.momentsTitle')} /></h2>
             <p className="lead">{t('home.momentsLead')}</p>
           </div>
-          <Link to="/activities" className="text-link">
+          <Link to={lp('/activities')} className="text-link">
             <span>{t('recent.all')}</span>
             <DirArrow size={15} />
           </Link>
@@ -157,8 +160,13 @@ function SpatialMomentsBento() {
             const wide = i < 2;
             return (
               <FadeLift key={s.id} delay={(i % 3) * 0.05} className={wide ? 'mcard-col--wide' : 'mcard-col'}>
-                <Link to={`/activities?series=${s.id}`} className="mcard">
-                  <Frame src={s.img} alt={s.name} ratio={wide ? '16 / 10' : '3 / 2'} />
+                <Link to={lp(`/activities?series=${s.id}`)} className="mcard">
+                  <Frame
+                    src={s.img}
+                    alt={s.name}
+                    ratio={wide ? '16 / 10' : '3 / 2'}
+                    sizes={wide ? '(max-width: 640px) 92vw, 46vw' : '(max-width: 640px) 92vw, 31vw'}
+                  />
                   <div className="mcard__body">
                     <div className="mcard__top">
                       <h3 className="mcard__title" dir="ltr">{s.name}</h3>
@@ -182,7 +190,7 @@ function SpatialMomentsBento() {
    COMPACT QSCIENCE ZONE — CLICKABLE & SCROLLABLE STACKED PAGES BEHIND COVER
    ========================================================================== */
 function CompactQscienceSoon() {
-  const { t } = useLang();
+  const { t, lp } = useLang();
   return (
     <section className="band band--compact" aria-labelledby="q-h">
       <div className="wrap">
@@ -199,7 +207,7 @@ function CompactQscienceSoon() {
               <h2 id="q-h" className="qcompact__title"><bdi dir="ltr">Qscience</bdi></h2>
               <p className="qcompact__lead">{t('q.comingHomeText')}</p>
               <div className="qcompact__actions">
-                <Link to="/qscience" className="btn btn--glass btn--small">
+                <Link to={lp('/qscience')} className="btn btn--glass btn--small">
                   <span>{t('q.comingBtnHome')}</span>
                   <DirArrow size={14} />
                 </Link>
@@ -207,7 +215,7 @@ function CompactQscienceSoon() {
             </div>
 
             <div className="qcompact__visual">
-              <Link to="/qscience" className="qfolio-link" aria-label={t('q.comingBtnHome')}>
+              <Link to={lp('/qscience')} className="qfolio-link" aria-label={t('q.comingBtnHome')}>
                 <QscienceSoonFolio />
               </Link>
             </div>
@@ -219,12 +227,13 @@ function CompactQscienceSoon() {
 }
 
 function CompactQscienceFull() {
-  const { t, pick } = useLang();
+  const { t, pick, lp } = useLang();
   const issue = MAGAZINE_ISSUES[0];
   const shouldReduce = useReducedMotion();
   const [expanded, setExpanded] = useState(false);
-  const [zoomSrc, setZoomSrc] = useState(null);
+  const [zoomItem, setZoomItem] = useState(null);
   const stripRef = useRef(null);
+  const zoomTriggerRef = useRef(null);
 
   const spreads = useMemo(() => [
     issue.previewSpreads[1],
@@ -234,25 +243,44 @@ function CompactQscienceFull() {
     issue.previewSpreads[7],
   ].filter(Boolean), [issue]);
 
-  useEffect(() => {
-    if (!zoomSrc) return undefined;
-    const onKey = (e) => { if (e.key === 'Escape') setZoomSrc(null); };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [zoomSrc]);
-
-  const onStripWheel = (e) => {
-    if (!expanded || !stripRef.current) return;
-    const el = stripRef.current;
-    if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && el.scrollWidth > el.clientWidth + 4) {
-      const atStart = el.scrollLeft <= 2 && e.deltaY < 0;
-      const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 2 && e.deltaY > 0;
-      if (!atStart && !atEnd) {
-        e.preventDefault();
-        el.scrollLeft += e.deltaY;
-      }
-    }
+  const openZoom = (sp) => {
+    zoomTriggerRef.current = document.activeElement;
+    setZoomItem(sp);
   };
+
+  const closeZoom = () => {
+    setZoomItem(null);
+    requestAnimationFrame(() => zoomTriggerRef.current?.focus?.());
+  };
+
+  useEffect(() => {
+    if (!zoomItem) return undefined;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e) => { if (e.key === 'Escape') closeZoom(); };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [zoomItem]);
+
+  useEffect(() => {
+    const el = stripRef.current;
+    if (!expanded || !el) return undefined;
+    const onStripWheel = (e) => {
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && el.scrollWidth > el.clientWidth + 4) {
+        const atStart = el.scrollLeft <= 2 && e.deltaY < 0;
+        const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 2 && e.deltaY > 0;
+        if (!atStart && !atEnd) {
+          e.preventDefault();
+          el.scrollLeft += e.deltaY;
+        }
+      }
+    };
+    el.addEventListener('wheel', onStripWheel, { passive: false });
+    return () => el.removeEventListener('wheel', onStripWheel);
+  }, [expanded]);
 
   return (
     <section className="band band--compact" aria-labelledby="q-h">
@@ -261,7 +289,7 @@ function CompactQscienceFull() {
           <div className="qcompact__layout">
             <div className="qcompact__copy">
               <p className="kicker">{t('home.paperKicker')}</p>
-              <h2 id="q-h" className="qcompact__title"><bdi dir="ltr">{t('home.paperTitle')}</bdi></h2>
+              <h2 id="q-h" className="qcompact__title">{t('home.paperTitle')}</h2>
               <p className="qcompact__meta">
                 <span>{pick(issue.theme)}</span>
                 <span aria-hidden="true">·</span>
@@ -272,7 +300,7 @@ function CompactQscienceFull() {
               <p className="qcompact__lead">{pick(issue.headline)}</p>
 
               <div className="qcompact__actions">
-                <Link to="/qscience" className="btn btn--glow btn--small">
+                <Link to={lp('/qscience')} className="btn btn--glow btn--small">
                   <span>{t('q.open')}</span>
                   <DirArrow size={14} />
                 </Link>
@@ -283,6 +311,7 @@ function CompactQscienceFull() {
                   type="button"
                   className="btn btn--glass btn--small"
                   onClick={() => setExpanded((v) => !v)}
+                  aria-expanded={expanded}
                 >
                   <Layers size={14} strokeWidth={1.7} aria-hidden="true" />
                   <span>{expanded ? t('home.paperClose') : t('home.paperFan')}</span>
@@ -305,21 +334,24 @@ function CompactQscienceFull() {
                       style={{ '--si': i + 1 }}
                       aria-hidden="true"
                     >
-                      <img src={sp.src} alt="" width="1800" height="1273" loading="lazy" />
+                      <img src={getMobileThumbSrc(sp.src)} alt="" width="480" height="339" loading="lazy" decoding="async" />
                     </span>
                   ))}
                   <span className="qstack__cover">
                     <img
                       src={issue.coverImage}
+                      srcSet={getSrcSet(issue.coverImage)}
+                      sizes="(max-width: 640px) 160px, 200px"
                       alt={`Qscience ${issue.number}`}
-                      width="1101"
-                      height="1557"
+                      width="1240"
+                      height="1754"
                       loading="lazy"
+                      decoding="async"
                     />
                   </span>
                 </button>
               ) : (
-                <div ref={stripRef} className="qstrip" dir="ltr" onWheel={onStripWheel}>
+                <div ref={stripRef} className="qstrip" dir="ltr">
                   <motion.button
                     type="button"
                     className="qstrip__item qstrip__item--cover"
@@ -328,8 +360,17 @@ function CompactQscienceFull() {
                     transition={SPRING_SMOOTH}
                     onClick={() => setExpanded(false)}
                     title={t('home.paperClose')}
+                    aria-label={t('home.paperClose')}
                   >
-                    <img src={issue.coverImage} alt={`Qscience ${issue.number}`} width="1101" height="1557" />
+                    <img
+                      src={issue.coverImage}
+                      srcSet={getSrcSet(issue.coverImage)}
+                      sizes="180px"
+                      alt={`Qscience ${issue.number}`}
+                      width="1240"
+                      height="1754"
+                      decoding="async"
+                    />
                   </motion.button>
 
                   {spreads.map((sp, i) => (
@@ -340,9 +381,19 @@ function CompactQscienceFull() {
                       initial={shouldReduce ? false : { opacity: 0, x: -28 * (i + 1) }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ ...SPRING_SMOOTH, delay: i * 0.04 }}
-                      onClick={() => setZoomSrc(sp.src)}
+                      onClick={() => openZoom(sp)}
+                      aria-label={pick(sp.label)}
                     >
-                      <img src={sp.src} alt={pick(sp.label)} width="1800" height="1273" loading="lazy" />
+                      <img
+                        src={sp.src}
+                        srcSet={getSrcSet(sp.src)}
+                        sizes="(max-width: 640px) 300px, 340px"
+                        alt={pick(sp.label)}
+                        width="1800"
+                        height="1273"
+                        loading="lazy"
+                        decoding="async"
+                      />
                     </motion.button>
                   ))}
                 </div>
@@ -353,19 +404,20 @@ function CompactQscienceFull() {
       </div>
 
       <AnimatePresence>
-        {zoomSrc && (
+        {zoomItem && (
           <motion.div
             className="zoom"
             role="dialog"
             aria-modal="true"
+            aria-label={pick(zoomItem.label)}
             initial={shouldReduce ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2, ease: EASE_OUT_EXPO }}
-            onClick={() => setZoomSrc(null)}
+            onClick={closeZoom}
           >
-            <img src={zoomSrc} alt="" onClick={(e) => e.stopPropagation()} />
-            <button type="button" className="zoom__close" autoFocus onClick={() => setZoomSrc(null)}>
+            <img src={zoomItem.src} alt={pick(zoomItem.label)} onClick={(e) => e.stopPropagation()} />
+            <button type="button" className="zoom__close" autoFocus onClick={closeZoom}>
               <X size={16} strokeWidth={1.75} aria-hidden="true" />
               <span>{t('nav.close')}</span>
             </button>
@@ -384,12 +436,12 @@ function CompactQscienceDeck() {
    LEADERSHIP — INFINITE AUTO-LOOPING + LEFT/RIGHT SCROLLABLE RAIL
    ========================================================================== */
 function BoardAutoCarousel() {
-  const { t, pick, dir } = useLang();
+  const { t, pick, dir, lp } = useLang();
   const shouldReduce = useReducedMotion();
   const [userPaused, setUserPaused] = useState(false);
 
   const loopedMembers = useMemo(
-    () => [...EXECUTIVE_BOARD, ...EXECUTIVE_BOARD, ...EXECUTIVE_BOARD],
+    () => [0, 1, 2].flatMap((copy) => EXECUTIVE_BOARD.map((m) => ({ m, copy }))),
     [],
   );
 
@@ -411,23 +463,23 @@ function BoardAutoCarousel() {
 
           <div className="board-ctrls">
             <div className="board-arrows" dir="ltr">
-              <button type="button" className="icon-sq" aria-label="Scroll left" onClick={() => nudge(-300)}>
+              <button type="button" className="icon-sq" aria-label={t('nav.scrollLeft')} onClick={() => nudge(-300)}>
                 <ChevronLeft size={16} strokeWidth={1.8} aria-hidden="true" />
               </button>
               <button
                 type="button"
                 className="icon-sq"
-                aria-label={userPaused ? 'Play auto scroll' : 'Pause auto scroll'}
+                aria-label={userPaused ? t('nav.resume') : t('nav.pause')}
                 onClick={() => setUserPaused((v) => !v)}
               >
                 {userPaused ? <Play size={14} strokeWidth={1.8} aria-hidden="true" /> : <Pause size={14} strokeWidth={1.8} aria-hidden="true" />}
               </button>
-              <button type="button" className="icon-sq" aria-label="Scroll right" onClick={() => nudge(300)}>
+              <button type="button" className="icon-sq" aria-label={t('nav.scrollRight')} onClick={() => nudge(300)}>
                 <ChevronRight size={16} strokeWidth={1.8} aria-hidden="true" />
               </button>
             </div>
 
-            <Link to="/team" className="text-link">
+            <Link to={lp('/team')} className="text-link">
               <span>{t('team.home')}</span>
               <DirArrow size={15} />
             </Link>
@@ -442,24 +494,28 @@ function BoardAutoCarousel() {
         {...handlers}
       >
         <ul className="board-track">
-          {loopedMembers.map((m, i) => (
-            <li key={`${m.id}-${i}`} className="board-slide" dir={dir}>
-              <Link
-                to={`/team/${m.id}`}
-                className="pcard"
-                draggable={false}
-                onClick={(e) => {
-                  if (dragRef.current.moved) e.preventDefault();
-                }}
-              >
-                <Frame src={m.image} alt={m.name} ratio="4 / 5" />
-                <div className="pcard__info">
-                  <span className="pcard__name" lang="fr">{m.name}</span>
-                  <span className="pcard__role">{pick(m.role)}</span>
-                </div>
-              </Link>
-            </li>
-          ))}
+          {loopedMembers.map(({ m, copy }, i) => {
+            const cloned = copy !== 0;
+            return (
+              <li key={`${copy}-${m.id}-${i}`} className="board-slide" dir={dir} aria-hidden={cloned || undefined}>
+                <Link
+                  to={lp(`/team/${m.id}`)}
+                  className="pcard"
+                  draggable={false}
+                  tabIndex={cloned ? -1 : undefined}
+                  onClick={(e) => {
+                    if (dragRef.current.moved) e.preventDefault();
+                  }}
+                >
+                  <Frame src={m.image} alt={cloned ? '' : m.name} ratio="4 / 5" sizes="(max-width: 640px) 185px, 240px" />
+                  <div className="pcard__info">
+                    <span className="pcard__name" lang="fr">{m.name}</span>
+                    <span className="pcard__role">{pick(m.role)}</span>
+                  </div>
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       </div>
 

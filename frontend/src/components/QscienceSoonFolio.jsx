@@ -1,7 +1,8 @@
 import { useRef, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
-import { Lock, Maximize2, RotateCw } from 'lucide-react';
+import { BookOpen, Lock, Maximize2, RotateCw } from 'lucide-react';
 import { MAGAZINE_ISSUES } from '../data/magazine.js';
+import { getSrcSet } from '../data/mediaVariants.js';
 import { useLang } from '../i18n.jsx';
 
 /**
@@ -11,6 +12,7 @@ import { useLang } from '../i18n.jsx';
 export function QscienceSoonFolio({
   size = 'md',
   interactive = false,
+  sealed = true,
   onInspect = null,
 }) {
   const { t } = useLang();
@@ -18,11 +20,14 @@ export function QscienceSoonFolio({
   const issue = MAGAZINE_ISSUES[0];
   const stageRef = useRef(null);
   const [side, setSide] = useState('front');
+  const [backMounted, setBackMounted] = useState(false);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0, lx: 50, ly: 32, active: false });
 
   const isBack = side === 'back';
+  const revealBack = () => setBackMounted(true);
 
   const onPointerMove = (e) => {
+    if (e.pointerType !== 'touch') revealBack();
     if (shouldReduce || e.pointerType === 'touch' || !stageRef.current) return;
     const rect = stageRef.current.getBoundingClientRect();
     const px = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
@@ -41,6 +46,7 @@ export function QscienceSoonFolio({
   };
 
   const toggleSide = () => {
+    revealBack();
     setSide((prev) => (prev === 'front' ? 'back' : 'front'));
   };
 
@@ -72,10 +78,10 @@ export function QscienceSoonFolio({
             aria-label={`${t('q.flipFront')} / ${t('q.flipBack')}`}
             aria-pressed={isBack}
           >
-            <BookVolume issue={issue} />
+            <BookVolume issue={issue} eager={interactive} showBack={backMounted || isBack} />
           </button>
         ) : (
-          <BookVolume issue={issue} />
+          <BookVolume issue={issue} eager={false} showBack={false} />
         )}
       </div>
 
@@ -93,7 +99,12 @@ export function QscienceSoonFolio({
               <button
                 type="button"
                 className={isBack ? 'is-on' : ''}
-                onClick={() => setSide('back')}
+                onPointerEnter={revealBack}
+                onFocus={revealBack}
+                onClick={() => {
+                  revealBack();
+                  setSide('back');
+                }}
               >
                 <RotateCw size={12} strokeWidth={1.8} aria-hidden="true" />
                 <span>{t('q.flipBack')}</span>
@@ -115,15 +126,24 @@ export function QscienceSoonFolio({
 
           <div className="qfolio__sealLine">
             <span className="qfolio__sealPill">
-              <Lock size={11} strokeWidth={2} aria-hidden="true" />
-              <span>{t('q.coverTag')} · {t('q.sealedBadge')}</span>
+              {sealed ? (
+                <Lock size={11} strokeWidth={2} aria-hidden="true" />
+              ) : (
+                <BookOpen size={11} strokeWidth={2} aria-hidden="true" />
+              )}
+              <span>{t('q.coverTag')} · {sealed ? t('q.sealedBadge') : t('q.availableBadge')}</span>
             </span>
           </div>
-          <p className="qfolio__hint">{t('q.tiltHint')}</p>
+          <p className="qfolio__hint qfolio__hint--hover">{t('q.tiltHint')}</p>
+          <p className="qfolio__hint qfolio__hint--touch">{t('q.tapHint')}</p>
         </div>
       ) : (
         <div className="qfolio__miniTag">
-          <Lock size={11} strokeWidth={2} aria-hidden="true" />
+          {sealed ? (
+            <Lock size={11} strokeWidth={2} aria-hidden="true" />
+          ) : (
+            <BookOpen size={11} strokeWidth={2} aria-hidden="true" />
+          )}
           <span>{t('q.coverTag')}</span>
         </div>
       )}
@@ -131,7 +151,7 @@ export function QscienceSoonFolio({
   );
 }
 
-function BookVolume({ issue }) {
+function BookVolume({ issue, eager = false, showBack = false }) {
   return (
     <div className="qfolio__tilt">
       <div className="qfolio__rotator">
@@ -146,9 +166,12 @@ function BookVolume({ issue }) {
         <div className="qfolio__face qfolio__face--front">
           <img
             src={issue.coverImage}
+            srcSet={getSrcSet(issue.coverImage)}
+            sizes="(max-width: 640px) 232px, 320px"
             alt={`Qscience Issue ${issue.number} cover`}
             width="1240"
             height="1754"
+            loading={eager ? 'eager' : 'lazy'}
             decoding="async"
           />
           <span className="qfolio__crease" aria-hidden="true" />
@@ -156,14 +179,18 @@ function BookVolume({ issue }) {
         </div>
 
         <div className="qfolio__face qfolio__face--back">
-          <img
-            src={issue.backCoverImage || issue.coverImage}
-            alt={`Qscience Issue ${issue.number} back cover`}
-            width="1240"
-            height="1754"
-            loading="lazy"
-            decoding="async"
-          />
+          {showBack && (
+            <img
+              src={issue.backCoverImage || issue.coverImage}
+              srcSet={getSrcSet(issue.backCoverImage || issue.coverImage)}
+              sizes="(max-width: 640px) 232px, 320px"
+              alt={`Qscience Issue ${issue.number} back cover`}
+              width="1240"
+              height="1754"
+              loading="lazy"
+              decoding="async"
+            />
+          )}
           <span className="qfolio__crease qfolio__crease--back" aria-hidden="true" />
           <span className="qfolio__sheen" aria-hidden="true" />
         </div>

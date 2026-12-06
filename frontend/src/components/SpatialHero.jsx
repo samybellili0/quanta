@@ -8,7 +8,8 @@ import {
   useTransform,
 } from 'framer-motion';
 import { useLang } from '../i18n.jsx';
-import { ACTIVITIES } from '../data/activities.js';
+import { HERO_CONTACT_SHEET } from '../data/homeSummary.js';
+import { getSrcSet } from '../data/mediaVariants.js';
 import { CLUB_INFO } from '../data/club.js';
 import { DirArrow } from './ui.jsx';
 
@@ -20,22 +21,6 @@ const EASE_OUT = [0.16, 1, 0.3, 1];
 // Thin decorative magazine barcode pattern (pure cream bars, zero ink bleed)
 const BARCODE_BARS = [
   2, 1, 3, 1, 1, 2, 1, 2, 3, 1, 2, 1, 1, 2, 1, 3, 1, 2,
-];
-
-// 12 verified milestone frames drawn from src/data/activities.js (08.2023 -> 04.2026)
-const CONTACT_SHEET_IDS = [
-  '2023-08-visiophysics-national-olympiad-algerian-',
-  '2023-12-race-to-space-2-bonjour-d-algerie-tv-bro',
-  '2024-02-astro-ai-week-artificial-intelligence-ap',
-  '2024-03-inaugural-pi-day-workshops-math-games',
-  '2024-05-spacecraft-national-aerospace-event-asal',
-  '2024-06-inaugural-6-day-quanta-science-summer-ca',
-  '2024-11-quanta-talk-prostate-cancer-early-screen',
-  '2024-12-2024-2025-welcome-day-internal-charter-p',
-  '2025-02-qnexus25-topological-quantum-computing-q',
-  '2025-03-cse-around-algeria-mastering-tableau-for',
-  '2025-11-pink-october-blue-november-health-campai',
-  '2026-04-national-science-day-interactive-exhibit',
 ];
 
 function computeDaysSinceFoundation() {
@@ -103,41 +88,27 @@ function useDaysSinceFoundation() {
   return days;
 }
 
-function SheetFrame({ frame, index, total, scrollYProgress, reduced, ready }) {
-  const start = 0.6 + (index / Math.max(1, total - 1)) * 0.24;
-  const end = Math.min(0.9, start + 0.06);
-  const colorOpacity = useTransform(scrollYProgress, [start, end], [0, 1]);
+function SheetFrame({ frame, index, total, scrollYProgress, reduced, ready, toHref }) {
+  const start = 0.45 + (index / Math.max(1, total - 1)) * 0.25;
+  const end = Math.min(0.86, start + 0.08);
+  const frameOpacity = useTransform(scrollYProgress, [start, end], [0.38, 1]);
 
   return (
     <figure className="hero-sheet__item">
-      <Link to={`/activities/${frame.id}`} className="hero-sheet__link" aria-label={frame.alt}>
+      <Link to={toHref} className="hero-sheet__link" aria-label={frame.alt}>
         <div className="hero-sheet__frame">
-          {ready && (reduced ? (
-            <img
+          {ready && (
+            <motion.img
               className="hero-sheet__img"
               src={frame.src}
+              srcSet={getSrcSet(frame.src)}
+              sizes="(max-width: 767px) 31vw, 16vw"
               alt={frame.alt}
               loading="lazy"
               decoding="async"
+              style={reduced ? undefined : { opacity: frameOpacity }}
             />
-          ) : (
-            <>
-              <img
-                className="hero-sheet__img hero-sheet__img--mono"
-                src={frame.src}
-                alt=""
-                aria-hidden="true"
-                decoding="async"
-              />
-              <motion.img
-                className="hero-sheet__img hero-sheet__img--color"
-                src={frame.src}
-                alt={frame.alt}
-                decoding="async"
-                style={{ opacity: colorOpacity }}
-              />
-            </>
-          ))}
+          )}
         </div>
         <figcaption className="hero-sheet__cap" dir="ltr">
           {frame.code}
@@ -165,24 +136,11 @@ function CoverBarcode() {
 }
 
 export function SpatialHero() {
-  const { t, lang, isRTL, pick } = useLang();
+  const { t, lang, isRTL, pick, lp } = useLang();
   const reduced = useReducedMotion();
   const runwayRef = useRef(null);
   const [coverCleared, setCoverCleared] = useState(false);
   const [sheetReady, setSheetReady] = useState(() => Boolean(reduced));
-
-  useEffect(() => {
-    if (reduced || sheetReady) return undefined;
-    let cancel;
-    if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
-      const id = window.requestIdleCallback(() => setSheetReady(true), { timeout: 1400 });
-      cancel = () => window.cancelIdleCallback(id);
-    } else {
-      const id = window.setTimeout(() => setSheetReady(true), 1200);
-      cancel = () => window.clearTimeout(id);
-    }
-    return cancel;
-  }, [reduced, sheetReady]);
 
   const { scrollYProgress } = useScroll({
     target: runwayRef,
@@ -208,7 +166,7 @@ export function SpatialHero() {
   const railOpacity = useTransform(scrollYProgress, [0.02, 0.08, 0.9, 1], [0, 1, 1, 0]);
 
   useMotionValueEvent(scrollYProgress, 'change', (v) => {
-    if (v > 0.02) setSheetReady(true);
+    if (v > 0.04) setSheetReady(true);
     const cleared = v >= 0.5;
     setCoverCleared((prev) => (prev === cleared ? prev : cleared));
   });
@@ -219,11 +177,8 @@ export function SpatialHero() {
     [daysSinceFoundation, lang],
   );
 
-  const frames = useMemo(() => {
-    const byId = new Map(ACTIVITIES.map((act) => [act.id, act]));
-    return CONTACT_SHEET_IDS.map((id, idx) => {
-      const act = byId.get(id);
-      if (!act?.image) return null;
+  const frames = useMemo(
+    () => HERO_CONTACT_SHEET.map((act, idx) => {
       const [yyyy = '', mm = ''] = (act.date || '').split('-');
       return {
         id: act.id,
@@ -231,14 +186,16 @@ export function SpatialHero() {
         code: `${String(idx + 1).padStart(2, '0')} · ${mm}.${yyyy}`,
         alt: pick(act.title),
       };
-    }).filter(Boolean);
-  }, [pick]);
+    }),
+    [pick],
+  );
 
   const scrollToLab = (e) => {
     e.preventDefault();
-    const target = document.getElementById('lab-showcase');
+    const target = document.getElementById('quanta-lab-laptop');
     if (target) {
-      target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+      const top = target.getBoundingClientRect().top + window.scrollY + 8;
+      window.scrollTo({ top, behavior: reduced ? 'auto' : 'smooth' });
     }
   };
 
@@ -257,7 +214,11 @@ export function SpatialHero() {
             transition={{ duration: 0.55, ease: EASE_OUT }}
           >
             <picture className="hero-cover__picture">
-              <source srcSet="/images/sidifredj.webp" type="image/webp" />
+              <source
+                srcSet={getSrcSet('/images/sidifredj.webp') || '/images/sidifredj.webp'}
+                sizes="100vw"
+                type="image/webp"
+              />
               <img
                 src="/images/sidifredj.jpg"
                 alt=""
@@ -372,7 +333,7 @@ export function SpatialHero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.34, delay: reduced ? 0 : 0.26, ease: EASE_OUT }}
           >
-            <a href="#lab-showcase" onClick={scrollToLab} className="hero-cover__cta">
+            <a href="#quanta-lab-laptop" onClick={scrollToLab} className="hero-cover__cta">
               <span>{t('hero.ctaMain')}</span>
               <DirArrow size={17} />
             </a>
@@ -393,7 +354,7 @@ export function SpatialHero() {
           </h2>
         </div>
 
-        <Link to="/activities" className="text-link hero-sheet__more">
+        <Link to={lp('/activities')} className="text-link hero-sheet__more">
           <span>{t('recent.all')}</span>
           <DirArrow size={15} />
         </Link>
@@ -409,6 +370,7 @@ export function SpatialHero() {
             scrollYProgress={scrollYProgress}
             reduced={reduced}
             ready={sheetReady}
+            toHref={lp(`/activities/${frame.id}`)}
           />
         ))}
       </div>
@@ -419,7 +381,7 @@ export function SpatialHero() {
     <section
       ref={runwayRef}
       className={`hero-cover-runway${reduced ? ' is-reduced' : ''}`}
-      aria-label="Quanta Issue 05"
+      aria-label={`Quanta · ${t('hero.datelineSeason')}`}
     >
       {reduced ? (
         <>

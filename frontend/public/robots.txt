@@ -21,8 +21,6 @@ Allow: /ai-knowledge.json
 Allow: /sitemap.xml
 Disallow: /api/
 Disallow: /downloads/*.exe
-Disallow: /downloads/Qscience_
-Disallow: /magazine/issue-01/v2-p
 
 User-agent: Googlebot-Image
 Allow: /
@@ -41,8 +39,6 @@ Allow: /ai-knowledge.json
 Allow: /sitemap.xml
 Disallow: /api/
 Disallow: /downloads/*.exe
-Disallow: /downloads/Qscience_
-Disallow: /magazine/issue-01/v2-p
 
 User-agent: Bingbot
 Allow: /
@@ -61,8 +57,6 @@ Allow: /ai-knowledge.json
 Allow: /sitemap.xml
 Disallow: /api/
 Disallow: /downloads/*.exe
-Disallow: /downloads/Qscience_
-Disallow: /magazine/issue-01/v2-p
 
 User-agent: DuckDuckBot
 Allow: /
@@ -81,8 +75,6 @@ Allow: /ai-knowledge.json
 Allow: /sitemap.xml
 Disallow: /api/
 Disallow: /downloads/*.exe
-Disallow: /downloads/Qscience_
-Disallow: /magazine/issue-01/v2-p
 
 User-agent: Applebot
 Allow: /
@@ -101,8 +93,6 @@ Allow: /ai-knowledge.json
 Allow: /sitemap.xml
 Disallow: /api/
 Disallow: /downloads/*.exe
-Disallow: /downloads/Qscience_
-Disallow: /magazine/issue-01/v2-p
 
 User-agent: YandexBot
 Allow: /
@@ -121,8 +111,6 @@ Allow: /ai-knowledge.json
 Allow: /sitemap.xml
 Disallow: /api/
 Disallow: /downloads/*.exe
-Disallow: /downloads/Qscience_
-Disallow: /magazine/issue-01/v2-p
 
 User-agent: OAI-SearchBot
 Allow: /
@@ -141,8 +129,6 @@ Allow: /ai-knowledge.json
 Allow: /sitemap.xml
 Disallow: /api/
 Disallow: /downloads/*.exe
-Disallow: /downloads/Qscience_
-Disallow: /magazine/issue-01/v2-p
 
 User-agent: ChatGPT-User
 Allow: /
@@ -161,8 +147,6 @@ Allow: /ai-knowledge.json
 Allow: /sitemap.xml
 Disallow: /api/
 Disallow: /downloads/*.exe
-Disallow: /downloads/Qscience_
-Disallow: /magazine/issue-01/v2-p
 
 User-agent: GPTBot
 Allow: /
@@ -181,8 +165,6 @@ Allow: /ai-knowledge.json
 Allow: /sitemap.xml
 Disallow: /api/
 Disallow: /downloads/*.exe
-Disallow: /downloads/Qscience_
-Disallow: /magazine/issue-01/v2-p
 
 User-agent: Google-Extended
 Allow: /
@@ -201,8 +183,6 @@ Allow: /ai-knowledge.json
 Allow: /sitemap.xml
 Disallow: /api/
 Disallow: /downloads/*.exe
-Disallow: /downloads/Qscience_
-Disallow: /magazine/issue-01/v2-p
 
 User-agent: GoogleOther
 Allow: /
@@ -221,8 +201,6 @@ Allow: /ai-knowledge.json
 Allow: /sitemap.xml
 Disallow: /api/
 Disallow: /downloads/*.exe
-Disallow: /downloads/Qscience_
-Disallow: /magazine/issue-01/v2-p
 
 User-agent: ClaudeBot
 Allow: /
@@ -241,8 +219,6 @@ Allow: /ai-knowledge.json
 Allow: /sitemap.xml
 Disallow: /api/
 Disallow: /downloads/*.exe
-Disallow: /downloads/Qscience_
-Disallow: /magazine/issue-01/v2-p
 
 User-agent: Claude-SearchBot
 Allow: /
@@ -261,8 +237,6 @@ Allow: /ai-knowledge.json
 Allow: /sitemap.xml
 Disallow: /api/
 Disallow: /downloads/*.exe
-Disallow: /downloads/Qscience_
-Disallow: /magazine/issue-01/v2-p
 
 User-agent: Claude-User
 Allow: /
@@ -281,8 +255,6 @@ Allow: /ai-knowledge.json
 Allow: /sitemap.xml
 Disallow: /api/
 Disallow: /downloads/*.exe
-Disallow: /downloads/Qscience_
-Disallow: /magazine/issue-01/v2-p
 
 User-agent: PerplexityBot
 Allow: /
@@ -301,8 +273,6 @@ Allow: /ai-knowledge.json
 Allow: /sitemap.xml
 Disallow: /api/
 Disallow: /downloads/*.exe
-Disallow: /downloads/Qscience_
-Disallow: /magazine/issue-01/v2-p
 
 User-agent: Perplexity-User
 Allow: /
@@ -321,8 +291,6 @@ Allow: /ai-knowledge.json
 Allow: /sitemap.xml
 Disallow: /api/
 Disallow: /downloads/*.exe
-Disallow: /downloads/Qscience_
-Disallow: /magazine/issue-01/v2-p
 
 User-agent: Applebot-Extended
 Allow: /
@@ -341,8 +309,6 @@ Allow: /ai-knowledge.json
 Allow: /sitemap.xml
 Disallow: /api/
 Disallow: /downloads/*.exe
-Disallow: /downloads/Qscience_
-Disallow: /magazine/issue-01/v2-p
 
 User-agent: meta-externalagent
 Allow: /
@@ -361,8 +327,6 @@ Allow: /ai-knowledge.json
 Allow: /sitemap.xml
 Disallow: /api/
 Disallow: /downloads/*.exe
-Disallow: /downloads/Qscience_
-Disallow: /magazine/issue-01/v2-p
 
 User-agent: CCBot
 Allow: /
@@ -381,8 +345,6 @@ Allow: /ai-knowledge.json
 Allow: /sitemap.xml
 Disallow: /api/
 Disallow: /downloads/*.exe
-Disallow: /downloads/Qscience_
-Disallow: /magazine/issue-01/v2-p
 
 User-agent: MistralAI-User
 Allow: /
@@ -401,8 +363,6 @@ Allow: /ai-knowledge.json
 Allow: /sitemap.xml
 Disallow: /api/
 Disallow: /downloads/*.exe
-Disallow: /downloads/Qscience_
-Disallow: /magazine/issue-01/v2-p
 
 User-agent: cohere-ai
 Allow: /
@@ -421,8 +381,6 @@ Allow: /ai-knowledge.json
 Allow: /sitemap.xml
 Disallow: /api/
 Disallow: /downloads/*.exe
-Disallow: /downloads/Qscience_
-Disallow: /magazine/issue-01/v2-p
 
 User-agent: Amazonbot
 Allow: /
@@ -441,8 +399,6 @@ Allow: /ai-knowledge.json
 Allow: /sitemap.xml
 Disallow: /api/
 Disallow: /downloads/*.exe
-Disallow: /downloads/Qscience_
-Disallow: /magazine/issue-01/v2-p
 
 User-agent: *
 Allow: /
@@ -461,8 +417,6 @@ Allow: /ai-knowledge.json
 Allow: /sitemap.xml
 Disallow: /api/
 Disallow: /downloads/*.exe
-Disallow: /downloads/Qscience_
-Disallow: /magazine/issue-01/v2-p
 
 Sitemap: https://www.quantaclubdz.com/sitemap.xml
 # LLMs Index: https://www.quantaclubdz.com/llms.txt

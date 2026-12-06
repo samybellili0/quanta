@@ -55,52 +55,63 @@ function Chrome() {
   }, [pathname]);
 
   useEffect(() => {
-    const meta = getRouteMeta(pathname, lang);
-    document.title = meta.title;
-    upsertMeta('name', 'description', meta.description);
-    upsertLink('canonical', meta.canonical);
+    let active = true;
+    const applyMeta = (activitiesList = []) => {
+      if (!active) return;
+      const meta = getRouteMeta(pathname, lang, activitiesList);
+      document.title = meta.title;
+      upsertMeta('name', 'description', meta.description);
+      upsertLink('canonical', meta.canonical);
 
-    const routeHreflangs = meta.hreflangs || {
-      en: `${SITE_URL}/`,
-      fr: `${SITE_URL}/fr`,
-      ar: `${SITE_URL}/ar`,
-      xDefault: `${SITE_URL}/`,
+      const routeHreflangs = meta.hreflangs || {
+        en: `${SITE_URL}/`,
+        fr: `${SITE_URL}/fr`,
+        ar: `${SITE_URL}/ar`,
+        xDefault: `${SITE_URL}/`,
+      };
+      upsertLink('alternate', routeHreflangs.en, { hreflang: 'en' });
+      upsertLink('alternate', routeHreflangs.fr, { hreflang: 'fr' });
+      upsertLink('alternate', routeHreflangs.ar, { hreflang: 'ar' });
+      upsertLink('alternate', routeHreflangs.xDefault, { hreflang: 'x-default' });
+
+      upsertMeta('property', 'og:type', meta.ogType);
+      upsertMeta('property', 'og:url', meta.canonical);
+      upsertMeta('property', 'og:locale', OG_LOCALES[lang] || 'en_US');
+      upsertMeta('property', 'og:title', meta.title);
+      upsertMeta('property', 'og:description', meta.description);
+      upsertMeta('property', 'og:image', meta.ogImage);
+      upsertMeta('property', 'og:image:alt', meta.ogImageAlt);
+
+      upsertMeta('name', 'twitter:title', meta.title);
+      upsertMeta('name', 'twitter:description', meta.description);
+      upsertMeta('name', 'twitter:image', meta.ogImage);
+      upsertMeta('name', 'twitter:image:alt', meta.ogImageAlt);
+
+      document.head.querySelectorAll('meta[data-quanta-scholar="1"]').forEach((n) => n.remove());
+      (meta.scholarMeta || []).forEach(({ name, content }) => {
+        const m = document.createElement('meta');
+        m.setAttribute('name', name);
+        m.setAttribute('content', content);
+        m.setAttribute('data-quanta-scholar', '1');
+        document.head.appendChild(m);
+      });
+
+      let ld = document.getElementById('quanta-ld-json');
+      if (!ld) {
+        ld = document.createElement('script');
+        ld.id = 'quanta-ld-json';
+        ld.type = 'application/ld+json';
+        document.head.appendChild(ld);
+      }
+      ld.textContent = JSON.stringify(meta.jsonLd);
     };
-    upsertLink('alternate', routeHreflangs.en, { hreflang: 'en' });
-    upsertLink('alternate', routeHreflangs.fr, { hreflang: 'fr' });
-    upsertLink('alternate', routeHreflangs.ar, { hreflang: 'ar' });
-    upsertLink('alternate', routeHreflangs.xDefault, { hreflang: 'x-default' });
 
-    upsertMeta('property', 'og:type', meta.ogType);
-    upsertMeta('property', 'og:url', meta.canonical);
-    upsertMeta('property', 'og:locale', OG_LOCALES[lang] || 'en_US');
-    upsertMeta('property', 'og:title', meta.title);
-    upsertMeta('property', 'og:description', meta.description);
-    upsertMeta('property', 'og:image', meta.ogImage);
-    upsertMeta('property', 'og:image:alt', meta.ogImageAlt);
-
-    upsertMeta('name', 'twitter:title', meta.title);
-    upsertMeta('name', 'twitter:description', meta.description);
-    upsertMeta('name', 'twitter:image', meta.ogImage);
-    upsertMeta('name', 'twitter:image:alt', meta.ogImageAlt);
-
-    document.head.querySelectorAll('meta[data-quanta-scholar="1"]').forEach((n) => n.remove());
-    (meta.scholarMeta || []).forEach(({ name, content }) => {
-      const m = document.createElement('meta');
-      m.setAttribute('name', name);
-      m.setAttribute('content', content);
-      m.setAttribute('data-quanta-scholar', '1');
-      document.head.appendChild(m);
-    });
-
-    let ld = document.getElementById('quanta-ld-json');
-    if (!ld) {
-      ld = document.createElement('script');
-      ld.id = 'quanta-ld-json';
-      ld.type = 'application/ld+json';
-      document.head.appendChild(ld);
+    applyMeta();
+    const isActDetail = /^(\/(fr|ar))?\/activities\/.+/.test(pathname);
+    if (isActDetail) {
+      import('./data/activities.js').then(({ ACTIVITIES }) => applyMeta(ACTIVITIES)).catch(() => {});
     }
-    ld.textContent = JSON.stringify(meta.jsonLd);
+    return () => { active = false; };
   }, [pathname, lang]);
 
   return null;

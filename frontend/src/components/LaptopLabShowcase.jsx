@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import {
   AnimatePresence,
   motion,
+  useInView,
   useMotionValueEvent,
   useReducedMotion,
   useScroll,
@@ -12,8 +13,9 @@ import {
 import { ArrowUpRight, ChevronLeft, ChevronRight, Hand } from 'lucide-react';
 import { useLang } from '../i18n.jsx';
 import { PROJECTS } from '../data/projects.js';
+import { getSrcSet } from '../data/mediaVariants.js';
 import { DirArrow } from './ui.jsx';
-import { EASE_OUT_EXPO, RevealWords, SPRING_SNAPPY } from './MotionPrimitives.jsx';
+import { EASE_OUT_EXPO, RevealWords } from './MotionPrimitives.jsx';
 
 const KB_ROWS = [
   [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1.5],
@@ -33,7 +35,7 @@ const KB_ROWS = [
  * - Screen shows 100% unobstructed project UI with direct swipe/drag hand, arrows & keyboard nav.
  */
 export function LaptopLabShowcase() {
-  const { t, pick, isRTL } = useLang();
+  const { t, pick, isRTL, lp } = useLang();
   const isRtl = isRTL;
   const shouldReduce = useReducedMotion();
   const runwayRef = useRef(null);
@@ -44,6 +46,7 @@ export function LaptopLabShowcase() {
   const [activeTab, setActiveTab] = useState(0);
   const [lidForcedOpen, setLidForcedOpen] = useState(false);
   const [hinted, setHinted] = useState(false);
+  const inView = useInView(runwayRef, { margin: '100px 0px' });
 
   const total = PROJECTS.length;
 
@@ -92,9 +95,10 @@ export function LaptopLabShowcase() {
     jumpToStep(activeTab + delta);
   }, [activeTab, jumpToStep]);
 
-  // Center active tab horizontally inside both mobile pills and laptop OS tab strip
+  // Center active tab horizontally inside whichever tab strip is visible (zero mobile/desktop double-reflow)
   useEffect(() => {
-    for (const container of [tabsRef.current, macTabsRef.current]) {
+    const id = requestAnimationFrame(() => {
+      const container = window.innerWidth < 900 ? tabsRef.current : macTabsRef.current;
       const el = container?.children[activeTab];
       if (container && el) {
         container.scrollTo({
@@ -102,14 +106,16 @@ export function LaptopLabShowcase() {
           behavior: shouldReduce ? 'auto' : 'smooth',
         });
       }
-    }
+    });
+    return () => cancelAnimationFrame(id);
   }, [activeTab, shouldReduce]);
 
-  // Locked discrete scroll-stepping & trackpad horizontal swipe on desktop (never hijacks phone touch!)
+  // Locked discrete scroll-stepping & trackpad swipe on desktop >= 900px only (zero touch/mobile listener overhead)
   useEffect(() => {
-    const onWheel = (e) => {
-      if (window.innerWidth < 900 || shouldReduce) return;
+    if (shouldReduce || typeof window === 'undefined') return undefined;
+    const mq = window.matchMedia('(min-width: 900px)');
 
+    const onWheel = (e) => {
       if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 18 && e.target.closest?.('.mac-viewport')) {
         e.preventDefault();
         const now = performance.now();
@@ -137,8 +143,16 @@ export function LaptopLabShowcase() {
       jumpToStep(activeTab + dir);
     };
 
-    window.addEventListener('wheel', onWheel, { passive: false });
-    return () => window.removeEventListener('wheel', onWheel);
+    const syncListener = () => {
+      window.removeEventListener('wheel', onWheel);
+      if (mq.matches) window.addEventListener('wheel', onWheel, { passive: false });
+    };
+    syncListener();
+    mq.addEventListener('change', syncListener);
+    return () => {
+      mq.removeEventListener('change', syncListener);
+      window.removeEventListener('wheel', onWheel);
+    };
   }, [activeTab, goStep, isRtl, jumpToStep, shouldReduce, total]);
 
   const p = PROJECTS[activeTab] || PROJECTS[0];
@@ -149,7 +163,7 @@ export function LaptopLabShowcase() {
     <section
       id="quanta-lab-laptop"
       ref={runwayRef}
-      className="lab-runway"
+      className={`lab-runway${shouldReduce ? ' is-reduced' : ''}`}
       aria-labelledby="lab-h"
       style={{ '--accent': p.accent }}
     >
@@ -160,14 +174,14 @@ export function LaptopLabShowcase() {
               <p className="kicker">{t('home.labKicker')}</p>
               <h2 id="lab-h" className="h2"><RevealWords text={t('home.labTitle')} /></h2>
             </div>
-            <Link to="/lab" className="text-link">
+            <Link to={lp('/lab')} className="text-link">
               <span>{t('lab.all')}</span>
               <DirArrow size={15} />
             </Link>
           </div>
 
           {/* Mobile-only clean horizontal project switcher (outside screen, never cramped!) */}
-          <div ref={tabsRef} className="lab-mob-tabs" role="tablist" aria-label="Quanta Lab projects">
+          <div ref={tabsRef} className="lab-mob-tabs" role="tablist" aria-label={t('lab.title')}>
             {PROJECTS.map((proj, i) => {
               const on = i === activeTab;
               return (
@@ -207,12 +221,12 @@ export function LaptopLabShowcase() {
                   </div>
 
                   <div className="mac-screen">
-                    {/* Desktop Browser OS Tabs inside screen (desktop) */}
-                    <div className="mac-bar">
+                    {/* Desktop Browser OS Tabs inside screen (ltr browser bar) */}
+                    <div className="mac-bar" dir="ltr">
                       <div className="mac-lights" aria-hidden="true">
                         <i /><i /><i />
                       </div>
-                      <div ref={macTabsRef} className="mac-tabs" role="tablist" aria-label="Quanta Lab desktop tabs">
+                      <div ref={macTabsRef} className="mac-tabs" role="tablist" aria-label={t('lab.title')}>
                         {PROJECTS.map((proj, i) => {
                           const on = i === activeTab;
                           return (
@@ -229,13 +243,6 @@ export function LaptopLabShowcase() {
                                 jumpToStep(i);
                               }}
                             >
-                              {on && (
-                                <motion.span
-                                  layoutId="mac-tab-pill"
-                                  className="mac-tab__bg"
-                                  transition={SPRING_SNAPPY}
-                                />
-                              )}
                               <span className="mac-tab__dot" aria-hidden="true" />
                               <span className="mac-tab__txt" dir="ltr">{proj.name}</span>
                             </button>
@@ -243,25 +250,27 @@ export function LaptopLabShowcase() {
                         })}
                       </div>
                       <Link
-                        to={`/lab/${p.slug}`}
+                        to={lp(`/lab/${p.slug}`)}
                         className="mac-url"
                         dir="ltr"
-                        aria-label={`Open ${p.name}`}
+                        aria-label={t('lab.visit', { name: p.name })}
                         onClick={(e) => e.stopPropagation()}
                       >
                         <ArrowUpRight size={13} aria-hidden="true" />
                       </Link>
                     </div>
 
-                    {/* 100% Unobstructed App Display Viewport + Horizontal Swipe Hand */}
+                    {/* 100% Unobstructed App Display Viewport + Horizontal Swipe */}
                     <div className="mac-viewport">
                       <motion.div
                         className="mac-swipe"
-                        drag="x"
+                        drag={shouldReduce ? false : 'x'}
                         dragConstraints={{ left: 0, right: 0 }}
-                        dragElastic={0.22}
+                        dragElastic={0.18}
+                        dragDirectionLock
                         dragMomentum={false}
                         onDragEnd={(_, info) => {
+                          if (Math.abs(info.offset.x) > 12) setHinted(true);
                           const s = info.offset.x < -50 || info.velocity.x < -400
                             ? 1
                             : info.offset.x > 50 || info.velocity.x > 400
@@ -269,32 +278,23 @@ export function LaptopLabShowcase() {
                               : 0;
                           if (s) goStep(isRtl ? -s : s);
                         }}
-                        tabIndex={0}
-                        role="region"
                         aria-label={t('home.labSwipe')}
-                        onKeyDown={(e) => {
-                          if (e.key === 'ArrowRight') {
-                            e.preventDefault();
-                            goStep(isRtl ? -1 : 1);
-                          } else if (e.key === 'ArrowLeft') {
-                            e.preventDefault();
-                            goStep(isRtl ? 1 : -1);
-                          }
-                        }}
                       >
                         <AnimatePresence mode="wait">
                           <motion.img
                             key={p.slug}
                             src={p.cover}
+                            srcSet={getSrcSet(p.cover)}
+                            sizes="(max-width: 899px) 84vw, 680px"
                             alt={p.name}
                             className="mac-img"
                             loading="lazy"
                             decoding="async"
                             draggable={false}
-                            initial={shouldReduce ? false : { opacity: 0.2, scale: 1.015 }}
+                            initial={shouldReduce ? false : { opacity: 0.25, scale: 1.015 }}
                             animate={{ opacity: 1, scale: 1 }}
                             exit={shouldReduce ? { opacity: 0 } : { opacity: 0.15 }}
-                            transition={{ duration: 0.26, ease: EASE_OUT_EXPO }}
+                            transition={{ duration: 0.24, ease: EASE_OUT_EXPO }}
                           />
                         </AnimatePresence>
                       </motion.div>
@@ -303,10 +303,10 @@ export function LaptopLabShowcase() {
                         <div className="lab-hand" aria-hidden="true">
                           <motion.span
                             className="lab-hand__icon"
-                            animate={shouldReduce ? undefined : { x: [-16, 16, -16] }}
+                            animate={shouldReduce || !inView ? undefined : { x: [-3, 3, -3] }}
                             transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
                           >
-                            <Hand size={18} />
+                            <Hand size={16} />
                           </motion.span>
                           <span>{t('home.labSwipe')}</span>
                         </div>
@@ -386,7 +386,7 @@ export function LaptopLabShowcase() {
                 >
                   <ChevronLeft size={16} aria-hidden="true" />
                 </button>
-                <div className="lab-pips" role="group" aria-label="Switch project">
+                <div className="lab-pips" role="group" aria-label={t('lab.title')}>
                   {PROJECTS.map((proj, i) => (
                     <button
                       key={proj.slug}
@@ -407,7 +407,7 @@ export function LaptopLabShowcase() {
                   <ChevronRight size={16} aria-hidden="true" />
                 </button>
               </div>
-              <Link to={`/lab/${p.slug}`} className="btn btn--glow btn--small">
+              <Link to={lp(`/lab/${p.slug}`)} className="btn btn--glow btn--small">
                 <span>{t('lab.see')}</span>
                 <DirArrow size={14} />
               </Link>

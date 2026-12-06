@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import {
   AnimatePresence,
   motion,
+  useInView,
   useMotionValueEvent,
   useReducedMotion,
   useScroll,
@@ -48,14 +49,14 @@ const FLAP_SEASONS = {
 function YearDigit({ char, shouldReduce }) {
   return (
     <span className="year-slot" aria-hidden="true">
-      <AnimatePresence mode="popLayout" initial={false}>
+      <AnimatePresence initial={false}>
         <motion.span
           key={char}
           className="year-slot__glyph"
           initial={shouldReduce ? false : { y: '0.52em', opacity: 0 }}
           animate={{ y: '0em', opacity: 1 }}
-          exit={shouldReduce ? { opacity: 0 } : { y: '-0.52em', opacity: 0 }}
-          transition={{ duration: 0.28, ease: EASE_OUT_EXPO }}
+          exit={shouldReduce ? { opacity: 0 } : { y: '-0.52em', opacity: 0, position: 'absolute', insetInline: 0 }}
+          transition={{ duration: 0.24, ease: EASE_OUT_EXPO }}
         >
           {char}
         </motion.span>
@@ -65,7 +66,7 @@ function YearDigit({ char, shouldReduce }) {
 }
 
 export function SeasonSplitFlap() {
-  const { t, pick, dir } = useLang();
+  const { t, pick, dir, lp } = useLang();
   const shouldReduce = useReducedMotion();
   const runwayRef = useRef(null);
   const scaleRef = useRef(null);
@@ -73,6 +74,7 @@ export function SeasonSplitFlap() {
   const didSwipeRef = useRef(false);
   const lockTimerRef = useRef(0);
   const jumpUntilRef = useRef(0);
+  const inView = useInView(runwayRef, { margin: '100px 0px' });
 
   const [active, setActive] = useState(0);
   const total = SEASONS.length;
@@ -108,16 +110,18 @@ export function SeasonSplitFlap() {
       const frac = total > 1 ? (clamped + 0.35) / total : 0;
       window.scrollTo({
         top: topAbs + frac * scrollable,
-        behavior: shouldReduce ? 'auto' : 'smooth',
+        behavior: shouldReduce || syncScroll === 'instant' ? 'auto' : 'smooth',
       });
     },
     [shouldReduce, total],
   );
 
-  // Desktop discrete wheel stepping through years — cleanly releases at bookends
+  // Desktop discrete wheel stepping through years — >= 900px only
   useEffect(() => {
+    if (shouldReduce || typeof window === 'undefined') return undefined;
+    const mq = window.matchMedia('(min-width: 900px)');
+
     const onWheel = (e) => {
-      if (window.innerWidth < 900 || shouldReduce) return;
       const el = runwayRef.current;
       if (!el) return;
 
@@ -136,18 +140,26 @@ export function SeasonSplitFlap() {
       selectSeason(active + dirY, 'force');
     };
 
-    window.addEventListener('wheel', onWheel, { passive: false });
-    return () => window.removeEventListener('wheel', onWheel);
+    const syncListener = () => {
+      window.removeEventListener('wheel', onWheel);
+      if (mq.matches) window.addEventListener('wheel', onWheel, { passive: false });
+    };
+    syncListener();
+    mq.addEventListener('change', syncListener);
+    return () => {
+      mq.removeEventListener('change', syncListener);
+      window.removeEventListener('wheel', onWheel);
+    };
   }, [active, selectSeason, shouldReduce, total]);
 
-  const scrubFromClientX = (clientX) => {
+  const scrubFromClientX = (clientX, mode = true) => {
     const el = scaleRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
     let ratio = (clientX - rect.left) / Math.max(1, rect.width);
     if (dir === 'rtl') ratio = 1 - ratio;
     const idx = Math.floor(Math.max(0, Math.min(0.999, ratio)) * total);
-    if (idx !== active) selectSeason(idx, true);
+    if (idx !== active) selectSeason(idx, mode);
   };
 
   const season = SEASONS[active];
@@ -162,7 +174,7 @@ export function SeasonSplitFlap() {
   const railPct = total > 1 ? (active / (total - 1)) * 100 : 0;
 
   const onFlapSwipeEnd = (_, info) => {
-    if (Math.abs(info.offset.x) > 12) didSwipeRef.current = true;
+    if (Math.abs(info.offset.x) > 30) didSwipeRef.current = true;
     if (info.offset.x * rtlMul < -38) {
       selectSeason(Math.min(total - 1, active + 1), true);
     } else if (info.offset.x * rtlMul > 38) {
@@ -174,7 +186,7 @@ export function SeasonSplitFlap() {
     <section
       id="season-flaps"
       ref={runwayRef}
-      className="flap-runway"
+      className={`flap-runway${shouldReduce ? ' is-reduced' : ''}`}
       aria-labelledby="seasons-h"
       style={{ '--era-c': cfg.accent }}
     >
@@ -189,7 +201,7 @@ export function SeasonSplitFlap() {
               </h2>
             </div>
 
-            <Link to="/activities" className="text-link">
+            <Link to={lp('/activities')} className="text-link">
               <span>{t('recent.all')}</span>
               <DirArrow size={15} />
             </Link>
@@ -215,7 +227,7 @@ export function SeasonSplitFlap() {
                         src={cfg.quanto}
                         alt=""
                         className="flap-actor-img"
-                        animate={shouldReduce ? undefined : cfg.anim}
+                        animate={shouldReduce || !inView ? undefined : cfg.anim}
                         transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut' }}
                       />
                     </motion.div>
@@ -232,6 +244,7 @@ export function SeasonSplitFlap() {
                   drag={shouldReduce ? false : 'x'}
                   dragConstraints={{ left: 0, right: 0 }}
                   dragElastic={0.18}
+                  dragDirectionLock
                   onDragStart={() => {
                     didSwipeRef.current = false;
                   }}
@@ -285,13 +298,16 @@ export function SeasonSplitFlap() {
                   aria-label={t('seasons.title')}
                   onPointerDown={(e) => {
                     scrubDownRef.current = true;
-                    scrubFromClientX(e.clientX);
+                    scrubFromClientX(e.clientX, false);
                   }}
                   onPointerMove={(e) => {
-                    if (scrubDownRef.current) scrubFromClientX(e.clientX);
+                    if (scrubDownRef.current) scrubFromClientX(e.clientX, false);
                   }}
                   onPointerUp={() => {
-                    scrubDownRef.current = false;
+                    if (scrubDownRef.current) {
+                      scrubDownRef.current = false;
+                      selectSeason(active, 'instant');
+                    }
                   }}
                   onPointerCancel={() => {
                     scrubDownRef.current = false;
@@ -324,7 +340,7 @@ export function SeasonSplitFlap() {
                   })}
                 </div>
 
-                <div className="flap-arrows" dir="ltr">
+                <div className="flap-arrows">
                   <button
                     type="button"
                     className="icon-sq icon-sq--sm"
@@ -332,7 +348,7 @@ export function SeasonSplitFlap() {
                     aria-label={t('home.seasonsPrev')}
                     onClick={() => selectSeason(active - 1, true)}
                   >
-                    <ChevronLeft size={15} aria-hidden="true" />
+                    {dir === 'rtl' ? <ChevronRight size={15} aria-hidden="true" /> : <ChevronLeft size={15} aria-hidden="true" />}
                   </button>
                   <button
                     type="button"
@@ -341,7 +357,7 @@ export function SeasonSplitFlap() {
                     aria-label={t('home.seasonsNext')}
                     onClick={() => selectSeason(active + 1, true)}
                   >
-                    <ChevronRight size={15} aria-hidden="true" />
+                    {dir === 'rtl' ? <ChevronLeft size={15} aria-hidden="true" /> : <ChevronRight size={15} aria-hidden="true" />}
                   </button>
                 </div>
               </div>
@@ -367,7 +383,7 @@ export function SeasonSplitFlap() {
               </AnimatePresence>
 
               <div className="flap-foot">
-                <Link to={archiveUrl} className="text-link">
+                <Link to={lp(archiveUrl)} className="text-link">
                   <span>
                     {season.id === '2022-2023'
                       ? t('home.seasonsExploreAll')

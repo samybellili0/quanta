@@ -46,6 +46,8 @@ export function Partners() {
                     src={p.logo}
                     alt={p.logoOnly && copy === 0 ? p.name : ''}
                     aria-hidden={!p.logoOnly ? 'true' : undefined}
+                    width="56"
+                    height="26"
                     loading="lazy"
                     decoding="async"
                     draggable={false}
@@ -68,7 +70,7 @@ export function Partners() {
           <button
             type="button"
             className="icon-sq icon-sq--sm"
-            aria-label="Scroll partners left"
+            aria-label={t('nav.scrollLeft')}
             onClick={() => nudgeBoth(-280)}
           >
             <ChevronLeft size={15} strokeWidth={1.8} aria-hidden="true" />
@@ -76,7 +78,7 @@ export function Partners() {
           <button
             type="button"
             className="icon-sq icon-sq--sm"
-            aria-label={paused ? 'Resume auto scroll' : 'Pause auto scroll'}
+            aria-label={paused ? t('nav.resume') : t('nav.pause')}
             onClick={() => setPaused((v) => !v)}
           >
             {paused ? <Play size={13} strokeWidth={1.8} aria-hidden="true" /> : <Pause size={13} strokeWidth={1.8} aria-hidden="true" />}
@@ -84,7 +86,7 @@ export function Partners() {
           <button
             type="button"
             className="icon-sq icon-sq--sm"
-            aria-label="Scroll partners right"
+            aria-label={t('nav.scrollRight')}
             onClick={() => nudgeBoth(280)}
           >
             <ChevronRight size={15} strokeWidth={1.8} aria-hidden="true" />
@@ -93,8 +95,8 @@ export function Partners() {
       </div>
 
       <div className="pmarquee">
-        {renderRail(ROW_A, railA, 'Institutions and core partners')}
-        {renderRail(ROW_B, railB, 'Partner student clubs and companies')}
+        {renderRail(ROW_A, railA, t('home.partnersTitle'))}
+        {renderRail(ROW_B, railB, t('home.partnersTitle'))}
       </div>
     </div>
   );

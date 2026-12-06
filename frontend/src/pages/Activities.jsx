@@ -44,7 +44,7 @@ function Chip({ on, onClick, children }) {
 }
 
 export function ActivitiesPage() {
-  const { t, pick, fmtDate } = useLang();
+  const { t, pick, fmtDate, lp } = useLang();
   const [params, setParams] = useSearchParams();
   const qParam = params.get('q') || '';
   const [q, setQ] = useState(qParam);
@@ -143,6 +143,16 @@ export function ActivitiesPage() {
               <Search size={16} strokeWidth={1.7} aria-hidden="true" />
               <span className="sr">{t('acts.search')}</span>
               <input type="search" value={q} onChange={(e) => onSearchChange(e.target.value)} placeholder={t('acts.search')} />
+              {q && (
+                <button
+                  type="button"
+                  className="search__clear"
+                  aria-label={t('acts.clear')}
+                  onClick={() => onSearchChange('')}
+                >
+                  <X size={15} strokeWidth={1.8} aria-hidden="true" />
+                </button>
+              )}
             </label>
 
             <div className="filters__tools">
@@ -158,7 +168,7 @@ export function ActivitiesPage() {
                 </span>
               </button>
 
-              <div className="view-toggle" role="group" aria-label="View mode">
+              <div className="view-toggle" role="group" aria-label={`${t('acts.viewGallery')} / ${t('acts.viewIndex')}`}>
                 {['gallery', 'index'].map((m) => {
                   const on = view === m;
                   return (
@@ -222,7 +232,7 @@ export function ActivitiesPage() {
           )}
 
           <div className="filters__meta" aria-live="polite">
-            <span>{filtered ? t('acts.count', { n: list.length }) : t('acts.totalMag')}</span>
+            <span>{filtered ? t(list.length === 1 ? 'acts.countOne' : 'acts.count', { n: list.length }) : t('acts.totalMag')}</span>
             {filtered && (
               <button type="button" className="text-link" onClick={() => { setQ(''); setParams({}, { replace: true }); }}>
                 {t('acts.clear')}
@@ -238,7 +248,7 @@ export function ActivitiesPage() {
             <h2 className="acts-cross__head">{t('acts.alsoFound')}</h2>
             <div className="acts-cross__list">
               {crossMatches.map((m, idx) => (
-                <Link key={`${m.to}-${idx}`} to={m.to} className="acts-cross__item">
+                <Link key={`${m.to}-${idx}`} to={lp(m.to)} className="acts-cross__item">
                   <span>
                     <span className="acts-cross__title">{m.title}</span>
                     <span className="acts-cross__sub">{m.sub}</span>
@@ -271,7 +281,7 @@ export function ActivitiesPage() {
                 {items.map((a) => (
                   <li key={a.id}>
                     <SpotlightCard className="acard-wrap">
-                      <Link to={`/activities/${a.id}`} className="acard">
+                      <Link to={lp(`/activities/${a.id}`)} className="acard">
                         <Frame src={a.image} alt={pick(a.title)} ratio="3 / 2" />
                         <div className="acard__body">
                           <span className="acard__meta">
@@ -290,7 +300,7 @@ export function ActivitiesPage() {
               <ul className="acts__index">
                 {items.map((a) => (
                   <li key={a.id}>
-                    <Link to={`/activities/${a.id}`} className="aindex-row">
+                    <Link to={lp(`/activities/${a.id}`)} className="aindex-row">
                       <span className="aindex-row__date"><bdi>{fmtDate(a.date)}</bdi></span>
                       <span className="aindex-row__title">{pick(a.title)}</span>
                       <span className={`tag tag--${a.type} aindex-row__type`}>{t(`acts.types.${a.type}`)}</span>
@@ -309,16 +319,22 @@ export function ActivitiesPage() {
 
 export function ActivityPage() {
   const { id } = useParams();
-  const { t, pick, fmtDate, isRTL } = useLang();
+  const { t, pick, fmtDate, isRTL, lp } = useLang();
   const [zoom, setZoom] = useState(null);
   const shouldReduce = useReducedMotion();
   const a = ACTIVITIES.find((x) => x.id === id || x.legacyId === id);
 
   useEffect(() => {
     if (!zoom) return undefined;
+    const prevFocus = document.activeElement;
+    document.body.style.overflow = 'hidden';
     const onKey = (e) => { if (e.key === 'Escape') setZoom(null); };
     addEventListener('keydown', onKey);
-    return () => removeEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = '';
+      removeEventListener('keydown', onKey);
+      if (prevFocus instanceof HTMLElement) prevFocus.focus();
+    };
   }, [zoom]);
 
   if (!a) return <NotFound />;
@@ -333,7 +349,7 @@ export function ActivityPage() {
   return (
     <article className="act">
       <div className="wrap">
-        <Link to="/activities" className="back">
+        <Link to={lp('/activities')} className="back">
           <BackIcon size={15} strokeWidth={1.7} aria-hidden="true" />
           <span>{t('acts.back')}</span>
         </Link>
@@ -342,7 +358,7 @@ export function ActivityPage() {
           <span className={`tag tag--${a.type}`}>{t(`acts.types.${a.type}`)}</span>
           <bdi>{fmtDate(a.date)}</bdi>
           {SERIES_NAME[a.series] && (
-            <Link to={`/activities?series=${a.series}`} className="act__series" dir="ltr">
+            <Link to={lp(`/activities?series=${a.series}`)} className="act__series" dir="ltr">
               {SERIES_NAME[a.series]}
             </Link>
           )}
@@ -412,7 +428,7 @@ export function ActivityPage() {
             {more.map((x) => (
               <li key={x.id}>
                 <SpotlightCard className="acard-wrap">
-                  <Link to={`/activities/${x.id}`} className="acard">
+                  <Link to={lp(`/activities/${x.id}`)} className="acard">
                     <Frame src={x.image} alt={pick(x.title)} ratio="3 / 2" />
                     <div className="acard__body">
                       <span className="acard__meta"><bdi>{fmtDate(x.date)}</bdi></span>
@@ -432,13 +448,14 @@ export function ActivityPage() {
             className="zoom"
             role="dialog"
             aria-modal="true"
+            aria-label={pick(a.title)}
             initial={shouldReduce ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2, ease: EASE_OUT_EXPO }}
             onClick={() => setZoom(null)}
           >
-            <img src={zoom} alt="" onClick={(e) => e.stopPropagation()} />
+            <img src={zoom} alt={pick(a.title)} onClick={(e) => e.stopPropagation()} />
             <button type="button" className="zoom__close" autoFocus onClick={() => setZoom(null)}>
               <X size={16} strokeWidth={1.75} aria-hidden="true" />
               <span>{t('nav.close')}</span>

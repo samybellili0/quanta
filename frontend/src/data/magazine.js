@@ -8,7 +8,7 @@
  * Keep `false` to keep the full magazine sealed and display the Coming Soon cover mockup.
  * Flip to `true` when ready to open the full 88-page showcase, spreads, and PDF to visitors.
  */
-export const MAGAZINE_PUBLISHED = false;
+export const MAGAZINE_PUBLISHED = true;
 
 export const MAGAZINE_ISSUES = [
   {
@@ -35,7 +35,7 @@ export const MAGAZINE_ISSUES = [
       { val: '88', key: 'pages' },
       { val: '7', key: 'disciplines' },
       { val: '2', key: 'interviews' },
-      { val: '16', key: 'writers' },
+      { val: '17', key: 'writers' },
     ],
     previewSpreads: [
       ['02-03', 'Editorial: A Seed of Good & Contents', 'Éditorial : Une graine de bien & Sommaire', 'كلمة العدد: بذرة خير وفهرس العدد'],
@@ -89,13 +89,13 @@ export const MAGAZINE_ISSUES = [
       ['48', 'applied', 'Lina Cheikh Belhadj', 'When the Building Breathes: climate and Mzab architecture', 'Quand le bâtiment respire : climat et architecture du Mzab', 'حين يتنفّس المبنى: المناخ وعمارة وادي مزاب'],
       ['52', 'math', 'Amel Mecellem', 'Knot Theory Saves DNA: topology and topoisomerases', 'La théorie des nœuds sauve l’ADN : topologie et topoisomérases', 'نظرية العقد تنقذ الحمض النووي: الطوبولوجيا والإنزيمات'],
       ['56', 'bio', 'Mohamed Djaidi', 'Fuel from Algae: living energy', 'Carburant d’algues : l’énergie vivante', 'وقود من الطحالب: طاقة حيّة'],
-      ['58', 'bio', 'Chaima Nadil, Nesrine Maachouk', 'Zombie Cells & 60 Years of Telomeres', 'Les cellules zombies & 60 ans de télomères', 'خلايا الزومبي و60 عاماً من التيلوميرات'],
+      ['58', 'bio', 'Chaima Nadil, Nesrine Maachouk', 'Zombie Cells', 'Les cellules zombies', 'خلايا الزومبي'],
       ['62', 'bio', 'Khalil Hamidani', 'On Two Wheels Toward Better Health', 'Sur deux roues vers une meilleure santé', 'على عجلتين نحو صحة أفضل'],
       ['66', 'bio', 'Ayoub Sarri', 'Nanomedicine: targeted drug delivery', 'Nanomédecine : la délivrance ciblée des médicaments', 'النانو في الطب: توصيل الدواء بدقة'],
       ['69', 'bio', 'Quanta', 'Interlude: when scientists dream (Mendeleev, Kekulé, Loewi)', 'Interlude : quand les savants rêvent (Mendeleïev, Kekulé, Loewi)', 'استراحة: حين يحلم العلماء (مندلييف، كيكولي، لوي)'],
       ['70', 'iv', 'Hana Samira Kara Dendjar, Anfal Mokhtari', 'Hidden chemicals that disrupt our hormones (Dr. Sara Medani)', 'Ces substances cachées qui perturbent nos hormones (Dr Sara Medani)', 'موادّ خفيّة تُربك هرموناتنا (د. سارة مداني)'],
       ['73', 'lab', 'Quanta', 'Four student projects born inside the club: SANAD, NABTA, FC Map, QUANTERS', 'Quatre projets nés au club : SANAD, NABTA, FC Map, QUANTERS', 'أربعة مشاريع وُلدت في النادي: سند، نبتة، FC Map، كوانترز'],
-      ['76', 'ruba', 'Sara Gharbi, Sirine Belazreg, Lina Larbi, Bessma Sarri, Ahmed Farah Abrar', 'Rouba en-Noufous: where science meets taste and faith', 'Rouba en-Noufous : science, goût et foi', 'رُبى النفوس: حيث يلتقي العلم بالذوق والإيمان'],
+      ['76', 'ruba', 'Bessma Sarri', 'Rouba en-Noufous: where science meets taste and faith', 'Rouba en-Noufous : science, goût et foi', 'رُبى النفوس: حيث يلتقي العلم بالذوق والإيمان'],
       ['79', 'corner', 'Quanta', 'On the Quanta shelf: science books and films', 'Sur l’étagère Quanta : livres et films', 'على رفّ كوانتا: كتب وأفلام علمية'],
       ['80', 'corner', 'Quanta', 'Did you know?; Play with Quanto', 'Le saviez-vous ? ; Joue avec Quanto', 'هل تعلم؟؛ العب مع كوانتو'],
       ['84', 'turn', 'Quanta', 'Write for Issue 02; credits & solutions; editorial team', 'Écrire pour le numéro 02 ; crédits & solutions ; équipe éditoriale', 'اكتب في العدد 02؛ اعتمادات وحلول؛ فريق المجلّة'],
@@ -125,7 +125,7 @@ export const MAGAZINE_ISSUES = [
       { role: { en: 'Scientific review', fr: 'Relecture scientifique', ar: 'المراجعة العلمية' }, name: 'Kaouther Benkacir' },
       { role: { en: 'Linguistic review', fr: 'Relecture linguistique', ar: 'التدقيق اللغوي' }, name: 'Wissal Kermout' },
       { role: { en: 'Interviews', fr: 'Entretiens', ar: 'الحوارات' }, name: 'Ahmed Farah Abrar, Hana Samira Kara Dendjar, Anfal Mokhtari' },
-      { role: { en: 'Writers', fr: 'Rédaction', ar: 'التحرير' }, name: 'Wassim Chergui, Ahmed Farah Abrar, Abderrahmane Ilyes Madani, Adel Mansour, Ayoub Sarri, Mohamed Djaidi, Chaima Nadil, Nesrine Maachouk, Fadwa Benchabane, Lalla Gargouz, Safa Benouaret, Khalil Hamidani, Amel Mecellem, Mohamed Bouamama, Sabrina Sayad, Lina Cheikh Belhadj' },
+      { role: { en: 'Writers', fr: 'Rédaction', ar: 'التحرير' }, name: 'Wassim Chergui, Ahmed Farah Abrar, Abderrahmane Ilyes Madani, Adel Mansour, Ayoub Sarri, Mohamed Djaidi, Chaima Nadil, Nesrine Maachouk, Fadwa Benchabane, Lalla Gargouz, Safa Benouaret, Khalil Hamidani, Amel Mecellem, Mohamed Bouamama, Sabrina Sayad, Lina Cheikh Belhadj, Bessma Sarri' },
     ],
     thanks: {
       en: 'Special thanks to Ahmed Grigahcene (CRAAG), whose idea started this magazine, Dr. Yacine Rahmani (CRAAG) and Dr. Sara Medani (University of Algiers 1) for their time and trust.',
