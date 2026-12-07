@@ -74,7 +74,7 @@ export const MAGAZINE_ISSUES = [
       ['03', 'edito', 'Ayoub Sarri', 'A Seed of Good', 'Une graine de bien', 'بذرة خير'],
       ['04', 'club', 'Quanta', 'Who we are; milestones and goals', 'Qui nous sommes ; étapes et objectifs', 'من نحن؛ محطاتنا وأهدافنا'],
       ['08', 'dossier', 'Quanta Lens', 'Quanta Lens: the partial solar eclipse of 12 August 2026', 'Quanta Lens : l’éclipse partielle du 12 août 2026', 'عدسة كوانتا: الكسوف الجزئي في 12 أوت 2026'],
-      ['10', 'dossier', 'Adel Mansour', 'Light Cannot Escape: stellar black holes', 'La lumière ne peut s’échapper : les trous noirs stellaires', 'الضوء لا يستطيع الهروب: الثقوب السوداء النجمية'],
+      ['10', 'dossier', 'Adel Manseur', 'Light Cannot Escape: stellar black holes', 'La lumière ne peut s’échapper : les trous noirs stellaires', 'الضوء لا يستطيع الهروب: الثقوب السوداء النجمية'],
       ['14', 'dossier', 'Ahmed Farah Abrar', 'Eclipses: interview with Dr. Yacine Rahmani (CRAAG)', 'Les éclipses : entretien avec le Dr Yacine Rahmani (CRAAG)', 'الكسوف: حوار مع د. ياسين رحماني (CRAAG)'],
       ['18', 'dossier', 'Fadwa Benchabane', 'Space Botany: foundations and applications', 'Botanique spatiale : bases et applications', 'علم النبات الفضائي: الأسس والتطبيقات'],
       ['22', 'dossier', 'Safa Benouaret', 'Poetry and the Inspiring Sky: Arab stars and astrophysics', 'La poésie et le ciel inspirant : étoiles arabes et astrophysique', 'الشعر والسماء الملهمة: النجوم العربية والفيزياء الفلكية'],
@@ -127,7 +127,7 @@ export const MAGAZINE_ISSUES = [
       { role: { en: 'Proofreading', fr: 'Correction', ar: 'التدقيق اللغوي' }, name: 'Wissal Kermout' },
       { role: { en: 'Linguistic review', fr: 'Relecture linguistique', ar: 'المراجعة اللغوية' }, name: 'Bessma Sarri' },
       { role: { en: 'Interviews', fr: 'Entretiens', ar: 'الحوارات' }, name: 'Ahmed Farah Abrar, Hana Samira Kara Dendjar, Anfal Mokhtari' },
-      { role: { en: 'Writers', fr: 'Rédaction', ar: 'التحرير' }, name: 'Wassim Chergui, Ahmed Farah Abrar, Abderrahmane Ilyes Madani, Adel Mansour, Ayoub Sarri, Mohamed Djaidi, Chaima Nadil, Nesrine Maachouk, Fadwa Benchabane, Lalla Gargouz, Safa Benouaret, Khalil Hamidani, Amel Mecellem, Mohamed Bouamama, Sabrina Sayad, Lina Cheikh Belhadj, Bessma Sarri' },
+      { role: { en: 'Writers', fr: 'Rédaction', ar: 'التحرير' }, name: 'Wassim Chergui, Ahmed Farah Abrar, Abderrahmane Ilyes Madani, Adel Manseur, Ayoub Sarri, Mohamed Djaidi, Chaima Nadil, Nesrine Maachouk, Fadwa Benchabane, Lalla Gargouz, Safa Benouaret, Khalil Hamidani, Amel Mecellem, Mohamed Bouamama, Sabrina Sayad, Lina Cheikh Belhadj, Bessma Sarri' },
     ],
     thanks: {
       en: 'Special thanks to Ahmed Grigahcene (CRAAG), whose idea started this magazine, Dr. Yacine Rahmani (CRAAG) and Dr. Sara Medani (University of Algiers 1) for their time and trust.',

@@ -161,7 +161,7 @@ On 16 April 2022, Science Day, a handful of students from the Faculty of Science
 | p. 03 | edito | Ayoub Sarri | A Seed of Good | Une graine de bien | بذرة خير |
 | p. 04 | club | Quanta | Who we are; milestones and goals | Qui nous sommes ; étapes et objectifs | من نحن؛ محطاتنا وأهدافنا |
 | p. 08 | dossier | Quanta Lens | Quanta Lens: the partial solar eclipse of 12 August 2026 | Quanta Lens : l’éclipse partielle du 12 août 2026 | عدسة كوانتا: الكسوف الجزئي في 12 أوت 2026 |
-| p. 10 | dossier | Adel Mansour | Light Cannot Escape: stellar black holes | La lumière ne peut s’échapper : les trous noirs stellaires | الضوء لا يستطيع الهروب: الثقوب السوداء النجمية |
+| p. 10 | dossier | Adel Manseur | Light Cannot Escape: stellar black holes | La lumière ne peut s’échapper : les trous noirs stellaires | الضوء لا يستطيع الهروب: الثقوب السوداء النجمية |
 | p. 14 | dossier | Ahmed Farah Abrar | Eclipses: interview with Dr. Yacine Rahmani (CRAAG) | Les éclipses : entretien avec le Dr Yacine Rahmani (CRAAG) | الكسوف: حوار مع د. ياسين رحماني (CRAAG) |
 | p. 18 | dossier | Fadwa Benchabane | Space Botany: foundations and applications | Botanique spatiale : bases et applications | علم النبات الفضائي: الأسس والتطبيقات |
 | p. 22 | dossier | Safa Benouaret | Poetry and the Inspiring Sky: Arab stars and astrophysics | La poésie et le ciel inspirant : étoiles arabes et astrophysique | الشعر والسماء الملهمة: النجوم العربية والفيزياء الفلكية |
@@ -209,7 +209,7 @@ On 16 April 2022, Science Day, a handful of students from the Faculty of Science
 - **Proofreading:** Wissal Kermout
 - **Linguistic review:** Bessma Sarri
 - **Interviews:** Ahmed Farah Abrar, Hana Samira Kara Dendjar, Anfal Mokhtari
-- **Writers:** Wassim Chergui, Ahmed Farah Abrar, Abderrahmane Ilyes Madani, Adel Mansour, Ayoub Sarri, Mohamed Djaidi, Chaima Nadil, Nesrine Maachouk, Fadwa Benchabane, Lalla Gargouz, Safa Benouaret, Khalil Hamidani, Amel Mecellem, Mohamed Bouamama, Sabrina Sayad, Lina Cheikh Belhadj, Bessma Sarri
+- **Writers:** Wassim Chergui, Ahmed Farah Abrar, Abderrahmane Ilyes Madani, Adel Manseur, Ayoub Sarri, Mohamed Djaidi, Chaima Nadil, Nesrine Maachouk, Fadwa Benchabane, Lalla Gargouz, Safa Benouaret, Khalil Hamidani, Amel Mecellem, Mohamed Bouamama, Sabrina Sayad, Lina Cheikh Belhadj, Bessma Sarri
 
 Special thanks to Ahmed Grigahcene (CRAAG), whose idea started this magazine, Dr. Yacine Rahmani (CRAAG) and Dr. Sara Medani (University of Algiers 1) for their time and trust.
 
@@ -6625,7 +6625,7 @@ Bessma Sarri
 Wassim Chergui
 Ahmed Farah Abrar
 Abderrahmane Ilyes Madani
-Adel Mansour
+Adel Manseur
 Ayoub Sarri
 Mohamed Djaidi
 Chaima Nadil
@@ -6691,7 +6691,7 @@ Who we are; milestones & goals
 Dossier: The Sky Above Us
 Quanta Lens: partial solar eclipse of 12 August 2026
 08
-Light Cannot Escape: stellar black holes. Adel Mansour
+Light Cannot Escape: stellar black holes. Adel Manseur
 10
 Eclipses: interview with Dr. Yacine Rahmani (CRAAG). Ahmed Farah
 Abrar
