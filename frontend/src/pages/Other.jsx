@@ -1,22 +1,29 @@
-import { useEffect, useRef, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
+  BarChart3,
   Check,
   ChevronLeft,
   ChevronRight,
   Copy,
   Download,
   Maximize2,
+  RefreshCw,
   X,
 } from 'lucide-react';
 import { useLang } from '../i18n.jsx';
 import { PROJECTS } from '../data/projects.js';
 import { getMobileThumbSrc, getSrcSet } from '../data/mediaVariants.js';
 import { MAGAZINE_ISSUES, MAGAZINE_PUBLISHED, QSCIENCE_ISSUE02_FORM_URL } from '../data/magazine.js';
+import {
+  fetchQscienceMetrics,
+  TRACKED_PDF_SHARE_URL,
+  trackQscienceEvent,
+} from '../lib/qscienceMetrics.js';
 import {
   CLUB_CHARTER_RULES,
   CLUB_INFO,
@@ -510,15 +517,128 @@ function QscienceComingSoon() {
   );
 }
 
+function QscienceLiveStatsPanel({ stats, loading, error, onRefresh }) {
+  const { t, lang } = useLang();
+  const [copied, setCopied] = useState(false);
+
+  const copyShareUrl = async () => {
+    try {
+      await navigator.clipboard.writeText(TRACKED_PDF_SHARE_URL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      // Ignore clipboard failures
+    }
+  };
+
+  const formattedTime = stats?.updatedAt
+    ? new Intl.DateTimeFormat(lang === 'ar' ? 'ar-DZ' : lang === 'fr' ? 'fr-FR' : 'en-GB', {
+        dateStyle: 'medium',
+        timeStyle: 'short',
+      }).format(new Date(stats.updatedAt))
+    : '—';
+
+  return (
+    <aside className="qs-stats" aria-label={t('q.statsTitle')}>
+      <div className="qs-stats__head">
+        <div className="qs-stats__title">
+          <BarChart3 size={16} strokeWidth={1.8} aria-hidden="true" />
+          <span>{t('q.statsTitle')}</span>
+        </div>
+        <button
+          type="button"
+          className="btn btn--glass btn--small"
+          onClick={onRefresh}
+          disabled={loading}
+        >
+          <RefreshCw size={13} strokeWidth={1.8} className={loading ? 'is-spin' : ''} aria-hidden="true" />
+          <span>{t('q.statsRefresh')}</span>
+        </button>
+      </div>
+
+      {error ? (
+        <p className="qs-stats__msg">{t('q.statsError')}</p>
+      ) : !stats ? (
+        <p className="qs-stats__msg">{t('q.statsLoading')}</p>
+      ) : (
+        <dl className="qs-stats__grid">
+          <div className="qs-stats__card qs-stats__card--accent">
+            <dt>{t('q.statsTotal')}</dt>
+            <dd><bdi dir="ltr">{stats.total.toLocaleString()}</bdi></dd>
+          </div>
+          <div className="qs-stats__card">
+            <dt>{t('q.statsDownloads')}</dt>
+            <dd><bdi dir="ltr">{stats.downloads.toLocaleString()}</bdi></dd>
+          </div>
+          <div className="qs-stats__card">
+            <dt>{t('q.statsReads')}</dt>
+            <dd><bdi dir="ltr">{stats.reads.toLocaleString()}</bdi></dd>
+          </div>
+          <div className="qs-stats__card">
+            <dt>{t('q.statsViews')}</dt>
+            <dd><bdi dir="ltr">{stats.pageViews.toLocaleString()}</bdi></dd>
+          </div>
+        </dl>
+      )}
+
+      <div className="qs-stats__foot">
+        <div className="qs-stats__share">
+          <span className="qs-stats__label">{t('q.statsShareLabel')}</span>
+          <div className="qs-stats__copyRow">
+            <code dir="ltr">{TRACKED_PDF_SHARE_URL}</code>
+            <button type="button" className="btn btn--glass btn--small" onClick={copyShareUrl}>
+              {copied ? <Check size={13} strokeWidth={2} aria-hidden="true" /> : <Copy size={13} strokeWidth={1.8} aria-hidden="true" />}
+              <span>{copied ? t('lab.dlCopied') : t('lab.dlCopy')}</span>
+            </button>
+          </div>
+        </div>
+        <p className="qs-stats__updated">{t('q.statsUpdated')}: <bdi dir="ltr">{formattedTime}</bdi></p>
+      </div>
+    </aside>
+  );
+}
+
 function QscienceFullPage() {
   const { t, pick, isRTL } = useLang();
+  const [searchParams] = useSearchParams();
+  const showStats = searchParams.get('stats') === '1' || searchParams.has('stats');
   const issue = MAGAZINE_ISSUES[0];
   const [spread, setSpread] = useState(0);
   const [sectionFilter, setSectionFilter] = useState('all');
   const [zoomItem, setZoomItem] = useState(null);
   const [inspectCoverSide, setInspectCoverSide] = useState(null);
+  const [liveStats, setLiveStats] = useState(null);
+  const [statsLoading, setStatsLoading] = useState(false);
+  const [statsError, setStatsError] = useState(false);
   const zoomTriggerRef = useRef(null);
   const shouldReduce = useReducedMotion();
+
+  const loadStats = useCallback(async () => {
+    setStatsLoading(true);
+    setStatsError(false);
+    try {
+      const data = await fetchQscienceMetrics();
+      setLiveStats(data);
+    } catch {
+      setStatsError(true);
+    } finally {
+      setStatsLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!showStats) {
+      trackQscienceEvent('pageView');
+    } else {
+      loadStats();
+    }
+  }, [showStats, loadStats]);
+
+  const handleTrackPdf = (mode) => {
+    trackQscienceEvent(mode).then((ok) => {
+      if (ok && showStats) loadStats();
+    });
+  };
 
   const totalSpreads = issue.previewSpreads.length;
   const sp = issue.previewSpreads[spread];
@@ -580,6 +700,14 @@ function QscienceFullPage() {
       <section className="qs__hero">
         <div className="phead__glow" aria-hidden="true" />
         <div className="wrap">
+          {showStats && (
+            <QscienceLiveStatsPanel
+              stats={liveStats}
+              loading={statsLoading}
+              error={statsError}
+              onRefresh={loadStats}
+            />
+          )}
           <div className="qs__heroGrid">
             <div>
               <p className="kicker">
@@ -590,12 +718,23 @@ function QscienceFullPage() {
               <p className="qs__lead">{pick(issue.headline)}</p>
               <div className="qs__heroActions">
                 <Magnetic>
-                  <a href={issue.pdfUrl} className="btn btn--glow btn--big" target="_blank" rel="noopener noreferrer">
+                  <a
+                    href={issue.pdfUrl}
+                    className="btn btn--glow btn--big"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => handleTrackPdf('read')}
+                  >
                     <span>{t('q.read')}</span>
                     <ArrowUpRight className="ext-arrow" size={17} strokeWidth={1.8} aria-hidden="true" />
                   </a>
                 </Magnetic>
-                <a href={issue.pdfUrl} download="Qscience_Issue_01_Quanta.pdf" className="btn btn--glass btn--big">
+                <a
+                  href={issue.pdfUrl}
+                  download="Qscience_Issue_01_Quanta.pdf"
+                  className="btn btn--glass btn--big"
+                  onClick={() => handleTrackPdf('download')}
+                >
                   <Download size={16} strokeWidth={1.8} aria-hidden="true" />
                   <span>{t('q.download')}</span>
                 </a>

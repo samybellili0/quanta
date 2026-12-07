@@ -7,7 +7,7 @@
       "destination": "/arcade/index.html"
     },
     {
-      "source": "/((?!arcade/|downloads/).*)",
+      "source": "/((?!api/|arcade/|downloads/).*)",
       "destination": "/index.html"
     }
   ],

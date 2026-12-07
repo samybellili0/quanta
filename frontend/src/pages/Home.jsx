@@ -21,6 +21,7 @@ import {
 import { FEATURED_SERIES_COUNTS } from '../data/homeSummary.js';
 import { getMobileThumbSrc, getSrcSet } from '../data/mediaVariants.js';
 import { MAGAZINE_ISSUES, MAGAZINE_PUBLISHED, QSCIENCE_ISSUE02_FORM_URL } from '../data/magazine.js';
+import { trackQscienceEvent } from '../lib/qscienceMetrics.js';
 import { CLUB_STATS, EXECUTIVE_BOARD, SERIES } from '../data/club.js';
 import { Partners } from './Partners.jsx';
 
@@ -304,7 +305,13 @@ function CompactQscienceFull() {
                   <span>{t('q.open')}</span>
                   <DirArrow size={14} />
                 </Link>
-                <a href={issue.pdfUrl} className="btn btn--glass btn--small" target="_blank" rel="noopener noreferrer">
+                <a
+                  href={issue.pdfUrl}
+                  className="btn btn--glass btn--small"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackQscienceEvent('read')}
+                >
                   <span>{t('q.read')}</span>
                 </a>
                 <a href={QSCIENCE_ISSUE02_FORM_URL} className="btn btn--glass btn--small" target="_blank" rel="noopener noreferrer">
