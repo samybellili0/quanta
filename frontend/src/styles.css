@@ -3426,6 +3426,31 @@ html[dir='rtl'] .acts-cross__head { font-family: var(--f-body); letter-spacing: 
 .qs__theme { font-size: var(--t-lg); color: var(--cyan-2); margin: 0.65rem 0 1.15rem; }
 .qs__lead { font-size: var(--t-lg); line-height: 1.55; max-width: 46ch; margin-bottom: 1.85rem; color: var(--ink-2); }
 .qs__heroActions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+.qs__livebar {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-height: 2.1rem;
+  margin-top: 1.1rem;
+  padding: 0.38rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(244, 247, 250, 0.035);
+  border: 1px solid var(--line);
+  font-size: var(--t-xs);
+  color: var(--ink-2);
+}
+.qs__livebar strong { font-family: var(--f-display); font-weight: 700; color: var(--ink); font-size: 0.92em; }
+.qs__livedot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 0 3px rgba(34, 184, 207, 0.18);
+  flex: none;
+}
+.qs__livesep { color: var(--ink-3); }
+.qs__livemuted { color: var(--ink-3); }
 .qs__cover { display: flex; justify-content: center; }
 .qs__cover > img { width: min(100%, 360px); height: auto; border-radius: 4px 8px 8px 4px; box-shadow: -12px 26px 60px rgba(0, 0, 0, 0.74); }
 .qs__editorial { font-size: clamp(1.05rem, 1rem + 0.28vw, 1.2rem); line-height: 1.76; max-width: 58ch; color: var(--ink); }

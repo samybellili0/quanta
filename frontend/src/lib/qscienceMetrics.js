@@ -9,8 +9,8 @@ const DOC_PATH = `projects/${PROJECT_ID}/databases/(default)/documents/metrics/q
 const DOC_URL = `https://firestore.googleapis.com/v1/${DOC_PATH}`;
 const COMMIT_URL = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents:commit`;
 
-export const TRACKED_PDF_SHARE_URL = 'https://www.quantaclubdz.com/api/qscience-pdf';
-export const TRACKED_PDF_DOWNLOAD_URL = 'https://www.quantaclubdz.com/api/qscience-pdf?mode=download';
+export const TRACKED_PDF_SHARE_URL = 'https://www.quantaclubdz.com/downloads/Qscience_01_Preview.pdf';
+export const TRACKED_PDF_DOWNLOAD_URL = 'https://www.quantaclubdz.com/downloads/Qscience_01_Preview.pdf?mode=download';
 
 const COOLDOWN_MS = 3000;
 const lastTrackedAt = { read: 0, download: 0 };

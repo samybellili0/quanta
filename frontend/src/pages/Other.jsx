@@ -613,31 +613,30 @@ function QscienceFullPage() {
   const zoomTriggerRef = useRef(null);
   const shouldReduce = useReducedMotion();
 
-  const loadStats = useCallback(async () => {
-    setStatsLoading(true);
+  const loadStats = useCallback(async ({ silent = false } = {}) => {
+    if (!silent) setStatsLoading(true);
     setStatsError(false);
     try {
       const data = await fetchQscienceMetrics();
       setLiveStats(data);
     } catch {
-      setStatsError(true);
+      if (!silent) setStatsError(true);
     } finally {
-      setStatsLoading(false);
+      if (!silent) setStatsLoading(false);
     }
   }, []);
 
   useEffect(() => {
+    loadStats({ silent: !showStats });
     if (!showStats) {
       trackQscienceEvent('pageView');
-    } else {
-      loadStats();
     }
   }, [showStats, loadStats]);
 
-  const handleTrackPdf = (mode) => {
-    trackQscienceEvent(mode).then((ok) => {
-      if (ok && showStats) loadStats();
-    });
+  const scheduleStatsRefresh = () => {
+    window.setTimeout(() => {
+      loadStats({ silent: true });
+    }, 1500);
   };
 
   const totalSpreads = issue.previewSpreads.length;
@@ -723,17 +722,17 @@ function QscienceFullPage() {
                     className="btn btn--glow btn--big"
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={() => handleTrackPdf('read')}
+                    onClick={scheduleStatsRefresh}
                   >
                     <span>{t('q.read')}</span>
                     <ArrowUpRight className="ext-arrow" size={17} strokeWidth={1.8} aria-hidden="true" />
                   </a>
                 </Magnetic>
                 <a
-                  href={issue.pdfUrl}
+                  href={`${issue.pdfUrl}?mode=download`}
                   download="Qscience_Issue_01_Quanta.pdf"
                   className="btn btn--glass btn--big"
-                  onClick={() => handleTrackPdf('download')}
+                  onClick={scheduleStatsRefresh}
                 >
                   <Download size={16} strokeWidth={1.8} aria-hidden="true" />
                   <span>{t('q.download')}</span>
@@ -742,6 +741,22 @@ function QscienceFullPage() {
                   <span>{t('q.write')}</span>
                   <ArrowUpRight className="ext-arrow" size={16} strokeWidth={1.8} aria-hidden="true" />
                 </a>
+              </div>
+              <div className="qs__livebar" aria-live="polite">
+                <span className="qs__livedot" aria-hidden="true" />
+                {liveStats ? (
+                  <>
+                    <span>
+                      <strong><bdi dir="ltr">{liveStats.total.toLocaleString()}</bdi></strong> {t('q.publicOpens')}
+                    </span>
+                    <span className="qs__livesep" aria-hidden="true">·</span>
+                    <span>
+                      <strong><bdi dir="ltr">{liveStats.downloads.toLocaleString()}</bdi></strong> {t('q.publicDownloads')}
+                    </span>
+                  </>
+                ) : (
+                  <span className="qs__livemuted">{t('q.statsLoading')}</span>
+                )}
               </div>
             </div>
             <div className="qs__cover">

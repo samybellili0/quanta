@@ -34,6 +34,10 @@ def main():
     for issue_id, pdf_url in pairs:
         pdf_path = PUB_DIR / pdf_url.lstrip('/')
         if not pdf_path.is_file():
+            alt = PUB_DIR / 'downloads' / 'Qscience_Issue_01_Algiers1_Quanta.pdf'
+            if issue_id == 'issue-01' and alt.is_file():
+                pdf_path = alt
+        if not pdf_path.is_file():
             print(f'Skipping {issue_id}: PDF not found at {pdf_path}')
             continue
         doc = fitz.open(pdf_path)

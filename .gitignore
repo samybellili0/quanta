@@ -28,7 +28,7 @@ dist-ssr
 
 # Heavy binaries kept outside public GitHub repo (Qscience Issue 01 PDF & spreads are published)
 frontend/public/downloads/*
-!frontend/public/downloads/Qscience_01_Preview.pdf
+!frontend/public/downloads/Qscience_Issue_01_Algiers1_Quanta.pdf
 frontend/public/arcade/
 frontend/public/hero-lab/readex.woff2
 frontend/public/hero-lab/bricolage.woff2

@@ -30,8 +30,8 @@ export default async function handler(_req, res) {
       pageViews: parseIntField(f.pageViews),
       updatedAt: f.updatedAt?.timestampValue || doc?.updateTime || null,
       dashboardUrl: 'https://www.quantaclubdz.com/qscience?stats=1',
-      trackedShareUrl: 'https://www.quantaclubdz.com/api/qscience-pdf',
-      trackedDownloadUrl: 'https://www.quantaclubdz.com/api/qscience-pdf?mode=download',
+      trackedShareUrl: 'https://www.quantaclubdz.com/downloads/Qscience_01_Preview.pdf',
+      trackedDownloadUrl: 'https://www.quantaclubdz.com/downloads/Qscience_01_Preview.pdf?mode=download',
     });
   } catch (err) {
     return res.status(500).json({ error: 'Failed to load metrics', detail: String(err?.message || err) });
