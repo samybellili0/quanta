@@ -20,7 +20,7 @@ export const ACTIVITIES = [
     "title": {
       "en": "Quanta Talks #02 — Cancer: Science Behind the Fight",
       "fr": "Quanta Talks #02 — Cancer : la science derrière le combat",
-      "ar": "حوارات كوانتا \u2066#02\u2069 — السرطان: العلم وراء المواجهة (جيب زربيتك)"
+      "ar": "حوارات كوانتا ⁦#02⁩ — السرطان: العلم وراء المواجهة (جيب زربيتك)"
     },
     "place": {
       "en": "Faculty Garden · 13:00",
@@ -956,10 +956,11 @@ export const ACTIVITIES = [
         "ar": "حضور رسمي متواصل منذ النسخة الأولى للنادي"
       }
     ],
-    "image": "/activities/Wissam/01.webp",
+    "image": "/activities/Wissam/04.webp",
     "time": "10:00",
     "legacyId": "Wissam",
     "gallery": [
+      "/activities/Wissam/04.webp",
       "/activities/Wissam/01.webp",
       "/activities/Wissam/02.webp",
       "/activities/Wissam/03.webp"
@@ -1339,6 +1340,141 @@ export const ACTIVITIES = [
     "series": "quanta-talks"
   },
   {
+    "id": "2025-07-quanta-science-summer-camp-2025",
+    "date": "2025-07-10",
+    "season": "2024-2025",
+    "type": "flagship",
+    "series": "summer-camp",
+    "title": {
+      "en": "Quanta Science Summer Camp 2025 (QSSC 2nd Edition)",
+      "fr": "Quanta Science Summer Camp 2025 (QSSC 2e édition)",
+      "ar": "المخيم العلمي الصيفي كوانتا 2025 (الطبعة الثانية QSSC)"
+    },
+    "place": {
+      "en": "University of Algiers 1 · Rectorate & Faculty of Sciences",
+      "fr": "Université d’Alger 1 · Rectorat & Faculté des Sciences",
+      "ar": "جامعة الجزائر 1 · رئاسة الجامعة وكلية العلوم"
+    },
+    "summary": {
+      "en": "Second annual edition of Quanta Science Summer Camp uniting university students across hands-on STEM labs, interdisciplinary workshops, and collaborative team projects.",
+      "fr": "Deuxième édition annuelle du Quanta Science Summer Camp réunissant des étudiants autour d’ateliers STEM pratiques et de projets d’équipe interdisciplinaires.",
+      "ar": "الطبعة الثانية من المخيم العلمي الصيفي لكوانتا، جمعت الطلبة في ورشات تطبيقية ومشاريع علمية جماعية برئاسة الجامعة وكلية العلوم."
+    },
+    "image": "/activities/2025-07-quanta-science-summer-camp-2025/01.webp"
+  },
+  {
+    "id": "2025-05-week-to-peak-1st-edition",
+    "date": "2025-05-15",
+    "season": "2024-2025",
+    "type": "workshop",
+    "series": "week-to-peak",
+    "title": {
+      "en": "Week to Peak (1st Edition) — Intensive Skills & Tech Training Week",
+      "fr": "Week to Peak (1re édition) — Semaine intensive de formation pratique",
+      "ar": "أسبوع القمة Week to Peak (الطبعة الأولى) — أسبوع تكويني مكثّف"
+    },
+    "place": {
+      "en": "Faculty of Sciences · University of Algiers 1",
+      "fr": "Faculté des Sciences · Université d’Alger 1",
+      "ar": "كلية العلوم · جامعة الجزائر 1"
+    },
+    "summary": {
+      "en": "Inaugural Week to Peak training sprint equipping students with practical coding, productivity, and applied technical skills through daily laptop workshops.",
+      "fr": "Première édition de Week to Peak offrant aux étudiants une semaine d’ateliers pratiques sur ordinateur en programmation et compétences techniques.",
+      "ar": "الطبعة الأولى من أسبوع التكوين المكثّف Week to Peak لتدريب الطلبة عملياً على المهارات التقنية والبرمجية عبر ورشات يومية."
+    },
+    "image": "/activities/2025-05-week-to-peak-1st-edition/01.webp"
+  },
+  {
+    "id": "2025-05-oran-hackathon-delegation",
+    "date": "2025-05-04",
+    "season": "2024-2025",
+    "type": "competition",
+    "title": {
+      "en": "Oran National Hackathon — Quanta Team Representation & Awards",
+      "fr": "Hackathon national d’Oran — Représentation & distinction Quanta",
+      "ar": "هاكاثون وهران الوطني — مشاركة وتتويج فريق نادي كوانتا"
+    },
+    "place": {
+      "en": "Oran · National Student Competition",
+      "fr": "Oran · Compétition nationale étudiante",
+      "ar": "وهران · مسابقة طلابية وطنية"
+    },
+    "summary": {
+      "en": "Quanta student engineering delegation competing at the Oran National Hackathon and standing on the awards podium.",
+      "fr": "Participation et distinction d’une délégation d’étudiants de Quanta au Hackathon national d’Oran.",
+      "ar": "مشاركة وفد من طلبة نادي كوانتا في هاكاثون وهران الوطني وتكريم الفريق في حفل النتائج."
+    },
+    "image": "/activities/2025-05-oran-hackathon-delegation/01.webp"
+  },
+  {
+    "id": "2025-05-ctf-el-djazair-delegation",
+    "date": "2025-05-01",
+    "season": "2024-2025",
+    "type": "competition",
+    "series": "quanta-ctf",
+    "title": {
+      "en": "CTF El Djazair — Quanta Cybersecurity Team",
+      "fr": "CTF El Djazair — Équipe cybersécurité Quanta",
+      "ar": "مسابقة CTF الجزائر — مشاركة فريق الأمن السيبراني لكوانتا"
+    },
+    "place": {
+      "en": "Algiers · National Cybersecurity Competition",
+      "fr": "Alger · Compétition nationale de cybersécurité",
+      "ar": "الجزائر · مسابقة وطنية في الأمن السيبراني"
+    },
+    "summary": {
+      "en": "Quanta’s cybersecurity delegation competing in the national CTF El Djazair capture-the-flag tournament.",
+      "fr": "Participation de la délégation cybersécurité de Quanta au tournoi national CTF El Djazair.",
+      "ar": "تمثيل نادي كوانتا العلمي في المسابقة الوطنية للأمن السيبراني CTF الجزائر."
+    },
+    "image": "/activities/2025-05-ctf-el-djazair-delegation/01.webp"
+  },
+  {
+    "id": "2025-04-workshop-how-to-choose-your-food",
+    "date": "2025-04-21",
+    "season": "2024-2025",
+    "type": "workshop",
+    "title": {
+      "en": "Nutrition & Health Workshop: How to Choose Your Food",
+      "fr": "Atelier Nutrition & Santé : comment bien choisir son alimentation",
+      "ar": "ورشة التغذية والصحّة: كيف تختار غذاءك بوعي علمي"
+    },
+    "place": {
+      "en": "Faculty of Sciences · University of Algiers 1",
+      "fr": "Faculté des Sciences · Université d’Alger 1",
+      "ar": "كلية العلوم · جامعة الجزائر 1"
+    },
+    "summary": {
+      "en": "Interactive biology and nutrition workshop helping students decode food labels, macronutrients, and healthy campus dietary habits.",
+      "fr": "Atelier interactif de biologie et nutrition pour décrypter les étiquettes alimentaires et adopter une alimentation saine sur le campus.",
+      "ar": "ورشة تطبيقية في البيولوجيا والتغذية حول قراءة الملصقات الغذائية وفهم القيمة الغذائية لبناء عادات صحية للطلبة."
+    },
+    "image": "/activities/2025-04-workshop-how-to-choose-your-food/01.webp"
+  },
+  {
+    "id": "2025-04-science-day-3rd-anniversary",
+    "date": "2025-04-16",
+    "season": "2024-2025",
+    "type": "flagship",
+    "title": {
+      "en": "National Science Day (16 April) & 3rd Quanta Anniversary Ceremony",
+      "fr": "Journée du Savoir (16 avril) & 3e anniversaire du club Quanta",
+      "ar": "إحياء يوم العلم الوطني (16 أفريل) والذكرى الثالثة لتأسيس كوانتا"
+    },
+    "place": {
+      "en": "Grand Amphitheatre · University of Algiers 1",
+      "fr": "Grand Amphithéâtre · Université d’Alger 1",
+      "ar": "المدرّج الكبير · جامعة الجزائر 1"
+    },
+    "summary": {
+      "en": "Official Science Day celebration and certificates of appreciation ceremony marking three years since Quanta Scientific Club’s founding at University of Algiers 1.",
+      "fr": "Cérémonie officielle de la Journée du Savoir et remise d’attestations célébrant les trois ans du Club Scientifique Quanta à l’Université d’Alger 1.",
+      "ar": "احتفالية يوم العلم الوطني وتقديم شهادات الشكر والتقدير تخليداً للذكرى الثالثة لتأسيس نادي كوانتا العلمي بجامعة الجزائر 1."
+    },
+    "image": "/activities/2025-04-science-day-3rd-anniversary/01.webp"
+  },
+  {
     "id": "2025-04-open-junior-mental-calculation-algerian-",
     "date": "2025-04-04",
     "season": "2024-2025",
@@ -1472,7 +1608,8 @@ export const ACTIVITIES = [
       "/activities/2025-02-race-to-space-3-astrophysics-ai-planetar/02.webp",
       "/activities/2025-02-race-to-space-3-astrophysics-ai-planetar/03.webp",
       "/activities/2025-02-race-to-space-3-astrophysics-ai-planetar/04.webp",
-      "/activities/2025-02-race-to-space-3-astrophysics-ai-planetar/05.webp"
+      "/activities/2025-02-race-to-space-3-astrophysics-ai-planetar/05.webp",
+      "/activities/2025-02-race-to-space-3-astrophysics-ai-planetar/06.webp"
     ],
     "series": "race-to-space"
   },
@@ -1491,7 +1628,7 @@ export const ACTIVITIES = [
       "fr": "Université Saad Dahlab · Blida 1",
       "ar": "جامعة سعد دحلب · البليدة 1"
     },
-    "image": ""
+    "image": "/activities/2025-02-galactic-rally-interactive-astronomy-cor/01.webp"
   },
   {
     "id": "2025-02-quanta-talks-university-life-perspective",
@@ -1649,7 +1786,7 @@ export const ACTIVITIES = [
       "fr": "Centre Culturel Américain",
       "ar": "المركز الثقافي الأمريكي"
     },
-    "image": "",
+    "image": "/activities/2025-01-quanta-talk-pop-science-public-scientifi/01.webp",
     "series": "quanta-talks"
   },
   {
@@ -2117,7 +2254,8 @@ export const ACTIVITIES = [
       "/activities/2024-06-inaugural-6-day-quanta-science-summer-ca/03.webp",
       "/activities/2024-06-inaugural-6-day-quanta-science-summer-ca/04.webp",
       "/activities/2024-06-inaugural-6-day-quanta-science-summer-ca/05.webp",
-      "/activities/2024-06-inaugural-6-day-quanta-science-summer-ca/06.webp"
+      "/activities/2024-06-inaugural-6-day-quanta-science-summer-ca/06.webp",
+      "/activities/2024-06-inaugural-6-day-quanta-science-summer-ca/07.webp"
     ],
     "series": "summer-camp"
   },
@@ -2466,7 +2604,7 @@ export const ACTIVITIES = [
       "fr": "Faculté des Sciences",
       "ar": "كلية العلوم"
     },
-    "image": ""
+    "image": "/activities/2024-02-okrs-strategic-planning-key-results-meth/01.webp"
   },
   {
     "id": "2024-02-team-building-field-outing-at-jardin-d-e",
@@ -2561,7 +2699,8 @@ export const ACTIVITIES = [
       "/activities/2023-12-race-to-space-2-bonjour-d-algerie-tv-bro/02.webp",
       "/activities/2023-12-race-to-space-2-bonjour-d-algerie-tv-bro/03.webp",
       "/activities/2023-12-race-to-space-2-bonjour-d-algerie-tv-bro/04.webp",
-      "/activities/2023-12-race-to-space-2-bonjour-d-algerie-tv-bro/05.webp"
+      "/activities/2023-12-race-to-space-2-bonjour-d-algerie-tv-bro/05.webp",
+      "/activities/2023-12-race-to-space-2-bonjour-d-algerie-tv-bro/06.webp"
     ],
     "series": "race-to-space"
   },
@@ -2601,7 +2740,7 @@ export const ACTIVITIES = [
       "fr": "Bibliothèque Centrale · Alger 1",
       "ar": "المكتبة المركزية"
     },
-    "image": ""
+    "image": "/activities/2023-11-introduction-to-python-programming-works/01.webp"
   },
   {
     "id": "2023-11-welcome-day-2023-open-campus-exchange",
@@ -2704,5 +2843,293 @@ export const ACTIVITIES = [
       "ar": "عن بُعد (13–18 أوت)"
     },
     "image": "/activities/2023-08-visiophysics-national-olympiad-algerian-/01.webp"
+  },
+  {
+    "id": "2023-07-introduction-to-python-ramzy-kemmoun",
+    "date": "2023-07-08",
+    "season": "2022-2023",
+    "type": "workshop",
+    "title": {
+      "en": "Introduction to Python Workshop (by Ramzy Kemmoun)",
+      "fr": "Atelier Introduction à Python (par Ramzy Kemmoun)",
+      "ar": "ورشة مدخل إلى لغة بايثون (بتأطير رمزي كمون)"
+    },
+    "place": {
+      "en": "Online · Google Meet",
+      "fr": "En ligne · Google Meet",
+      "ar": "عن بُعد · Google Meet"
+    },
+    "summary": {
+      "en": "Summer beginner programming workshop led by Ramzy Kemmoun introducing Python syntax, variables, loops, and foundational problem-solving.",
+      "fr": "Atelier d’initiation à la programmation Python animé en ligne par Ramzy Kemmoun pour les étudiants débutants.",
+      "ar": "ورشة صيفية عبر الإنترنت قدّمها رمزي كمون لتعليم أساسيات البرمجة بلغة Python للطلبة المبتدئين."
+    },
+    "image": "/activities/2023-07-introduction-to-python-ramzy-kemmoun/01.webp"
+  },
+  {
+    "id": "2023-06-qodwa-tv-show-appearance",
+    "date": "2023-06-15",
+    "season": "2022-2023",
+    "type": "community",
+    "title": {
+      "en": "“Qodwa” TV Show — Quanta Student Delegation Feature",
+      "fr": "Émission TV « Qodwa » — Participation de la délégation Quanta",
+      "ar": "برنامج «قدوة» التلفزيوني — استضافة وفد نادي كوانتا العلمي"
+    },
+    "place": {
+      "en": "Television Studio · Algiers",
+      "fr": "Studio TV · Alger",
+      "ar": "أستوديو التلفزيون · الجزائر"
+    },
+    "summary": {
+      "en": "Television appearance on the Algerian youth program Qodwa highlighting Quanta Scientific Club’s student-led science outreach and community culture.",
+      "fr": "Passage télévisé dans l’émission « Qodwa » mettant en avant les initiatives scientifiques et culturelles des étudiants de Quanta.",
+      "ar": "ظهور إعلامي لوفد من طلبة وطالبات نادي كوانتا العلمي في برنامج «قدوة» للتعريف برسالة النادي ونشاطاته العلمية."
+    },
+    "image": "/activities/2023-06-qodwa-tv-show-appearance/01.webp"
+  },
+  {
+    "id": "2023-05-national-student-day-exhibition",
+    "date": "2023-05-19",
+    "season": "2022-2023",
+    "type": "flagship",
+    "title": {
+      "en": "National Student Day (19 May) Scientific Exhibition Stand",
+      "fr": "Journée nationale de l’étudiant (19 mai) — Stand scientifique",
+      "ar": "عيد الطالب الوطني (19 ماي) — جناح ومعرض نادي كوانتا العلمي"
+    },
+    "place": {
+      "en": "University of Algiers 1 Campus",
+      "fr": "Campus · Université d’Alger 1",
+      "ar": "حرم جامعة الجزائر 1"
+    },
+    "summary": {
+      "en": "Official Student Day scientific exhibition booth presenting Quanta’s student research posters and club projects to university leadership and visitors.",
+      "fr": "Stand d’exposition scientifique du 19 mai présentant les affiches de vulgarisation et les projets de Quanta devant les responsables universitaires.",
+      "ar": "مشاركة النادي بجناح علمي في احتفالات عيد الطالب 19 ماي وعرض الملصقات والمشاريع الطلابية أمام مسؤولي الجامعة."
+    },
+    "image": "/activities/2023-05-national-student-day-exhibition/01.webp"
+  },
+  {
+    "id": "2023-05-race-to-space-1st-edition",
+    "date": "2023-05-10",
+    "season": "2022-2023",
+    "type": "flagship",
+    "series": "race-to-space",
+    "title": {
+      "en": "Race To Space (1st Edition) — Inaugural Astronomy & Telescope Day",
+      "fr": "Race To Space (1re édition) — Journée astronomie & télescopes",
+      "ar": "سباق نحو الفضاء Race to Space (الطبعة الأولى) — يوم الفلك والتلسكوبات"
+    },
+    "place": {
+      "en": "Faculty of Sciences Garden · University of Algiers 1",
+      "fr": "Jardin de la Faculté des Sciences · Université d’Alger 1",
+      "ar": "ساحة كلية العلوم · جامعة الجزائر 1"
+    },
+    "summary": {
+      "en": "The very first edition of Quanta’s signature Race To Space festival, bringing live telescope observation and space science booths to the heart of Algiers 1.",
+      "fr": "Toute première édition du festival Race To Space, lançant la tradition des observations au télescope et des stands d’astronomie à la Faculté des Sciences.",
+      "ar": "الانطلاقة الأولى لتظاهرة «سباق نحو الفضاء» برصد مباشر بالتلسكوبات وأجنحة الفلك في قلب كلية العلوم بجامعة الجزائر 1."
+    },
+    "image": "/activities/2023-05-race-to-space-1st-edition/01.webp"
+  },
+  {
+    "id": "2023-05-open-study-day-economic",
+    "date": "2023-05-03",
+    "season": "2022-2023",
+    "type": "conference",
+    "title": {
+      "en": "Open Study Day: The Economic Dimension of Scientific Innovation",
+      "fr": "Journée d’étude ouverte : dimension économique de l’innovation",
+      "ar": "يوم دراسي مفتوح: البعد الاقتصادي للابتكار والبحث العلمي"
+    },
+    "place": {
+      "en": "University of Algiers 1",
+      "fr": "Université d’Alger 1",
+      "ar": "جامعة الجزائر 1"
+    },
+    "summary": {
+      "en": "Open academic study day bringing together professors, researchers, and Quanta students to examine how university science drives economic development.",
+      "fr": "Journée d’étude réunissant enseignants, chercheurs et membres de Quanta autour du lien entre recherche universitaire et développement économique.",
+      "ar": "يوم دراسي مفتوح جمع الأساتذة والباحثين وطلبة كوانتا لمناقشة دور البحث العلمي والابتكار الجامعي في التنمية الاقتصادية."
+    },
+    "image": "/activities/2023-05-open-study-day-economic/01.webp"
+  },
+  {
+    "id": "2023-04-artificial-intelligence-conference",
+    "date": "2023-04-25",
+    "season": "2022-2023",
+    "type": "conference",
+    "title": {
+      "en": "Artificial Intelligence Campus Conference",
+      "fr": "Conférence universitaire sur l’Intelligence Artificielle",
+      "ar": "ندوة جامعية حول الذكاء الاصطناعي وتطبيقاته"
+    },
+    "place": {
+      "en": "Faculty of Sciences Amphitheatre · Algiers 1",
+      "fr": "Amphithéâtre · Faculté des Sciences, Alger 1",
+      "ar": "مدرّج كلية العلوم · جامعة الجزائر 1"
+    },
+    "summary": {
+      "en": "Full-amphitheatre campus conference introducing hundreds of Algiers 1 students to artificial intelligence foundations, career tracks, and real-world applications.",
+      "fr": "Conférence en amphithéâtre comble initiant les étudiants d’Alger 1 aux fondements, métiers et applications concrètes de l’intelligence artificielle.",
+      "ar": "ندوة علمية كبرى في مدرّج مكتظّ بالطلبة للتعريف بأسس الذكاء الاصطناعي ومساراته وتطبيقاته الحديثة."
+    },
+    "image": "/activities/2023-04-artificial-intelligence-conference/01.webp"
+  },
+  {
+    "id": "2023-04-wordpress-development-and-freelance",
+    "date": "2023-04-07",
+    "season": "2022-2023",
+    "type": "workshop",
+    "title": {
+      "en": "WordPress Development & Freelance Workshop (by Boudis Hiba)",
+      "fr": "Atelier Développement WordPress & Freelance (par Boudis Hiba)",
+      "ar": "ورشة تطوير مواقع ووردبريس والعمل الحرّ (بتأطير بوديس هبة)"
+    },
+    "place": {
+      "en": "Online · Google Meet",
+      "fr": "En ligne · Google Meet",
+      "ar": "عن بُعد · Google Meet"
+    },
+    "summary": {
+      "en": "Online evening workshop led by Boudis Hiba covering WordPress site building, client workflows, and launching a student freelance path.",
+      "fr": "Atelier en ligne animé par Boudis Hiba sur la création de sites WordPress et les bases du freelancing étudiant.",
+      "ar": "ورشة مسائية عبر Google Meet قدّمتها بوديس هبة حول بناء المواقع باستخدام WordPress وأساسيات العمل الحرّ للطلبة."
+    },
+    "image": "/activities/2023-04-wordpress-development-and-freelance/01.webp"
+  },
+  {
+    "id": "2023-03-majalis-al-nour-ramadan-circles",
+    "date": "2023-03-24",
+    "season": "2022-2023",
+    "type": "community",
+    "title": {
+      "en": "Majalis Al-Nour — Ramadan Study Circles (Girls Branch)",
+      "fr": "Majalis Al-Nour — Cercles d’étude du Ramadan (pôle féminin)",
+      "ar": "مجالس النور — حلقات تدارس سورة النور (فرع البنات)"
+    },
+    "place": {
+      "en": "Online · Ramadan Study Program (2–13 Ramadan)",
+      "fr": "En ligne · Programme du Ramadan (2–13 Ramadan)",
+      "ar": "عن بُعد · برنامج رمضاني (2–13 رمضان)"
+    },
+    "summary": {
+      "en": "Twelve-night Ramadan study circle organized by Quanta’s Girls Branch dedicated to Tafsir al-Sa’di, reflection, and memorization of Surah Al-Nur.",
+      "fr": "Programme ramadanesque de douze soirées organisé par le pôle féminin autour de l’exégèse et de la méditation de la sourate An-Nur.",
+      "ar": "برنامج رمضاني امتدّ من 2 إلى 13 رمضان بتنظيم فرع البنات لتدارس تفسير السعدي وتدبّر وحفظ سورة النور."
+    },
+    "image": "/activities/2023-03-majalis-al-nour-ramadan-circles/01.webp"
+  },
+  {
+    "id": "2023-03-introduction-to-web-development-frameworks",
+    "date": "2023-03-04",
+    "season": "2022-2023",
+    "type": "workshop",
+    "title": {
+      "en": "Introduction to Web Development & Frameworks (by Ayache Kamel Eddine)",
+      "fr": "Atelier Introduction au développement Web & Frameworks (Ayache K. Eddine)",
+      "ar": "ورشة مدخل إلى تطوير الويب وأطر العمل (بتأطير عياش كمال الدين)"
+    },
+    "place": {
+      "en": "The House of Artificial Intelligence · Algiers 1",
+      "fr": "Maison de l’Intelligence Artificielle · Alger 1",
+      "ar": "دار الذكاء الاصطناعي · جامعة الجزائر 1"
+    },
+    "summary": {
+      "en": "Hands-on web engineering workshop hosted at the House of Artificial Intelligence with Ayache Kamel Eddine introducing modern web stacks and frameworks.",
+      "fr": "Atelier pratique à la Maison de l’IA animé par Ayache Kamel Eddine présentant les technologies et frameworks modernes du web.",
+      "ar": "ورشة حضورية في دار الذكاء الاصطناعي قدّمها عياش كمال الدين للتعريف بأساسيات تطوير الويب وأطر العمل الحديثة."
+    },
+    "image": "/activities/2023-03-introduction-to-web-development-frameworks/01.webp"
+  },
+  {
+    "id": "2023-02-quanta-talks-quantum-physics",
+    "date": "2023-02-18",
+    "season": "2022-2023",
+    "type": "talks",
+    "series": "quanta-talks",
+    "title": {
+      "en": "Quanta Talks: Quantum Physics",
+      "fr": "Quanta Talks : Physique quantique",
+      "ar": "حوارات كوانتا: فيزياء الكمّ"
+    },
+    "place": {
+      "en": "Faculty of Sciences · University of Algiers 1",
+      "fr": "Faculté des Sciences · Université d’Alger 1",
+      "ar": "كلية العلوم · جامعة الجزائر 1"
+    },
+    "summary": {
+      "en": "Early Quanta Talks session demystifying the core concepts, paradoxes, and real-world frontiers of quantum mechanics for university students.",
+      "fr": "Session Quanta Talks dédiée à la vulgarisation des principes fondamentaux et paradoxes de la mécanique quantique.",
+      "ar": "جلسة من سلسلة «حوارات كوانتا» لتبسيط مفاهيم فيزياء الكمّ وتطبيقاتها العلمية لطلبة الكلية."
+    },
+    "image": "/activities/2023-02-quanta-talks-quantum-physics/01.webp"
+  },
+  {
+    "id": "2023-01-central-library-guided-visit",
+    "date": "2023-01-20",
+    "season": "2022-2023",
+    "type": "community",
+    "title": {
+      "en": "Guided Cultural Visit to the Historic Central Library",
+      "fr": "Visite culturelle guidée de la Bibliothèque centrale historique",
+      "ar": "زيارة علمية وثقافية إلى المكتبة المركزية التاريخية بجامعة الجزائر 1"
+    },
+    "place": {
+      "en": "Central Library · University of Algiers 1",
+      "fr": "Bibliothèque centrale · Université d’Alger 1",
+      "ar": "المكتبة المركزية · جامعة الجزائر 1"
+    },
+    "summary": {
+      "en": "Student tour inside the heritage stacks of the University of Algiers 1 Central Library connecting members with scientific archives and research methodology.",
+      "fr": "Visite guidée des rayons historiques de la Bibliothèque centrale d’Alger 1 à la découverte des fonds scientifiques et archives.",
+      "ar": "جولة استكشافية لأعضاء النادي داخل أروقة المكتبة المركزية التاريخية للتعرّف على الرصيد العلمي والأرشيف الجامعي."
+    },
+    "image": "/activities/2023-01-central-library-guided-visit/01.webp"
+  },
+  {
+    "id": "2022-11-spell-in-bouz-competition",
+    "date": "2022-11-24",
+    "season": "2022-2023",
+    "type": "competition",
+    "title": {
+      "en": "Spell in Bouz! Inter-University Challenge (2022 Edition)",
+      "fr": "Spell in Bouz ! Défi inter-universitaire (édition 2022)",
+      "ar": "مسابقة Spell in Bouz! التحدّي الطلابي (طبعة 2022)"
+    },
+    "place": {
+      "en": "Bouzaréah · Inter-Club Competition",
+      "fr": "Bouzaréah · Compétition inter-clubs",
+      "ar": "بوزريعة · مسابقة طلابية مشتركة"
+    },
+    "summary": {
+      "en": "Inaugural 2022 collaboration on the Spell in Bouz stage challenge, kicking off a recurring inter-club tradition.",
+      "fr": "Première collaboration 2022 autour du concours sur scène Spell in Bouz, lançant une tradition inter-clubs récurrente.",
+      "ar": "المشاركة الأولى في مسابقة Spell in Bouz عام 2022، والتي أصبحت لاحقاً تقليداً سنوياً مشتركاً بين النوادي الطلابية."
+    },
+    "image": "/activities/2022-11-spell-in-bouz-competition/01.webp"
+  },
+  {
+    "id": "2022-04-16-quanta-founding-science-day",
+    "date": "2022-04-16",
+    "season": "2022-2023",
+    "type": "flagship",
+    "title": {
+      "en": "Founding of Quanta Scientific Club — National Science Day (16 April 2022)",
+      "fr": "Fondation du Club Scientifique Quanta — Journée du Savoir (16 avril 2022)",
+      "ar": "تأسيس نادي كوانتا العلمي — يوم العلم الوطني (16 أفريل 2022)"
+    },
+    "place": {
+      "en": "Faculty of Sciences · University of Algiers 1",
+      "fr": "Faculté des Sciences · Université d’Alger 1",
+      "ar": "كلية العلوم · جامعة الجزائر 1"
+    },
+    "summary": {
+      "en": "The founding ceremony on National Science Day, 16 April 2022, when a group of Faculty of Sciences students launched Quanta Scientific Club at the University of Algiers 1.",
+      "fr": "Cérémonie fondatrice du 16 avril 2022, Journée du Savoir, marquant la naissance du Club Scientifique Quanta à la Faculté des Sciences d’Alger 1.",
+      "ar": "الاحتفالية التأسيسية يوم العلم 16 أفريل 2022 التي شهدت ميلاد نادي كوانتا العلمي بكلية العلوم بجامعة الجزائر 1."
+    },
+    "image": "/activities/2022-04-16-quanta-founding-science-day/01.webp"
   }
 ];

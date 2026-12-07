@@ -10,7 +10,7 @@
 
 ## Key Pages
 
-- [Activities & Unified Search](https://www.quantaclubdz.com/activities): Searchable trilingual catalogue of 131 scientific activities (2023–2026) plus matching Quanta Lab projects, teams, and departments.
+- [Activities & Unified Search](https://www.quantaclubdz.com/activities): Searchable trilingual catalogue of 150 scientific activities (2023–2026) plus matching Quanta Lab projects, teams, and departments.
 - [Quanta Lab](https://www.quantaclubdz.com/lab): Five digital tools engineered by club members for civic relief, campus navigation, ecology, club operations, and motion-controlled STEM.
 - [Qscience Magazine](https://www.quantaclubdz.com/qscience): Free multilingual student science magazine (Issue 01: The Sky Above Us — PDF at https://www.quantaclubdz.com/downloads/Qscience_01_Preview.pdf and Markdown at https://www.quantaclubdz.com/qscience/issue-01.md).
 - [Executive Board & Departments](https://www.quantaclubdz.com/team): Leadership roster, 6 operating departments, and 6 specialized science teams.

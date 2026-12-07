@@ -36,10 +36,11 @@ export const IMG_VARIANTS = {
     }
   },
   "/activities/2024-06-inaugural-6-day-quanta-science-summer-ca/01.webp": {
-    "w": 625,
-    "h": 409,
+    "w": 1440,
+    "h": 960,
     "sizes": {
-      "360": "/opt/activities/2024-06-inaugural-6-day-quanta-science-summer-ca/01-360w.webp"
+      "360": "/opt/activities/2024-06-inaugural-6-day-quanta-science-summer-ca/01-360w.webp",
+      "720": "/opt/activities/2024-06-inaugural-6-day-quanta-science-summer-ca/01-720w.webp"
     }
   },
   "/activities/2024-11-quanta-talk-prostate-cancer-early-screen/01.webp": {
