@@ -5,8 +5,9 @@ import { useLang } from '../i18n.jsx';
 import { PARTNERS } from '../data/club.js';
 import { useAutoRail } from '../hooks/useAutoRail.js';
 
-const ROW_A = PARTNERS.slice(0, 13);
-const ROW_B = PARTNERS.slice(13);
+// Interleave partners so logos and collaborator chips distribute evenly across both rails
+const ROW_A = PARTNERS.filter((_, idx) => idx % 2 === 0);
+const ROW_B = PARTNERS.filter((_, idx) => idx % 2 === 1);
 
 /**
  * Dual Infinite Partner Rails:

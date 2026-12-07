@@ -2,10 +2,10 @@
  * Lightweight Contact Sheet & archive count extract for Home hero rendering,
  * avoiding a synchronous import of the full 131-activity dataset on initial load.
  */
-export const ACTIVITIES_TOTAL = 150;
+export const ACTIVITIES_TOTAL = 159;
 
 export const FEATURED_SERIES_COUNTS = {
-  'quanta-talks': { count: 16, image: '/images/events/quanta-talks-cancer.webp' },
+  'quanta-talks': { count: 17, image: '/images/events/quanta-talks-cancer.webp' },
   'race-to-space': { count: 4, image: '/images/RTS4.jpeg' },
   'summer-camp': { count: 4, image: '/images/qssc3.jpg' },
   'quanta-ctf': { count: 3, image: '/images/ctf.jpeg' },

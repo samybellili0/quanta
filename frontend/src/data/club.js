@@ -221,19 +221,55 @@ export const PARTNERS = [
   { id: 'wati', name: 'Wati Club', short: 'Wati', group: 'club', logo: '/partners/wati.webp' },
   { id: 'ardent', name: 'Ardent Club', short: 'Ardent', group: 'club', logo: '/partners/ardent.webp' },
   { id: 'all-in', name: 'All-in Club', short: 'All-in', group: 'club', logo: '/partners/all-in.webp' },
+  // Collaborators & Media Partners (Seasons 2022–2027)
+  { id: 'bua-algiers1', name: 'Central University Library (Benyoucef Benkhedda)', short: 'Central Library · Algiers 1', group: 'institution', logo: '' },
+  { id: 'incubateur-u1', name: 'University of Algiers 1 Business Incubator', short: 'Algiers 1 Incubator', group: 'institution', logo: '' },
+  { id: 'kaleem', name: 'Kaleem Club (HIS)', short: 'Kaleem Club', group: 'club', logo: '' },
+  { id: 'curie-it', name: 'Curie IT Club', short: 'Curie IT', group: 'club', logo: '' },
+  { id: 'his', name: 'Higher Institute of Sciences (HIS)', short: 'HIS · Bordj El Kiffan', group: 'institution', logo: '' },
+  { id: 'ayp', name: 'Algerian Young Physicists', short: 'Algerian Young Physicists', group: 'club', logo: '' },
+  { id: 'univ-algiers2', name: 'University of Algiers 2', short: 'Algiers 2', group: 'institution', logo: '' },
+  { id: 'muslim-scholars', name: 'Association of Algerian Muslim Scholars', short: 'Algerian Muslim Scholars', group: 'institution', logo: '' },
+  { id: 'tv7-maarifa', name: 'Algerian Public TV · Channel 7 El Maarifa', short: 'TV7 El Maarifa', group: 'institution', logo: '' },
+  { id: 'canal-algerie', name: 'Canal Algérie (EPTV)', short: 'Canal Algérie TV', group: 'institution', logo: '' },
+  { id: 'wissam-al-alim', name: 'Wissam Al-Alim Organization', short: 'Wissam Al-Alim', group: 'institution', logo: '' },
+  { id: 'asal', name: 'Algerian Space Agency (ASAL)', short: 'ASAL · Space Agency', group: 'institution', logo: '' },
+  { id: 'auass', name: 'Arab Union of Astronomy & Space Sciences', short: 'Arab Union of Astronomy', group: 'institution', logo: '' },
+  { id: 'uaf', name: 'United Algeria Foundation', short: 'United Algeria Foundation', group: 'institution', logo: '' },
+  { id: 'egm', name: 'EGM Entrepreneurship Initiative', short: 'EGM Week', group: 'club', logo: '' },
+  { id: 'aiesec-hec', name: 'AIESEC & Alumni HEC', short: 'AIESEC · Alumni HEC', group: 'club', logo: '' },
+  { id: 'ylrs', name: 'Young Leader Russian School', short: 'Young Leader School', group: 'institution', logo: '' },
+  { id: 'acc-hydra', name: 'American Cultural Center (Hydra)', short: 'American Cultural Center', group: 'institution', logo: '' },
+  { id: 'cse-esi', name: 'CSE (Club Scientifique de l’ESI)', short: 'CSE · ESI', group: 'club', logo: '' },
+  { id: 'neuroncowork', name: 'NeuronCowork (Algiers)', short: 'NeuronCowork', group: 'company', logo: '' },
+  { id: 'in-network', name: 'IN-Network Center (Hydra)', short: 'IN-Network', group: 'company', logo: '' },
+  { id: 'el-ikhaa', name: 'El-Ikhaa Complex', short: 'El-Ikhaa', group: 'institution', logo: '' },
+  { id: 'teryaq', name: 'Discover with Teryaq', short: 'Teryaq', group: 'club', logo: '' },
+  { id: 'umc-u1', name: 'University Medical Center (Algiers 1)', short: 'Medical Center · Algiers 1', group: 'institution', logo: '' },
+  { id: 'spdfs', name: 'SPDFS Journée Scientifique', short: 'SPDFS Expo', group: 'institution', logo: '' },
+  { id: 'expo-sciences', name: 'Algiers Expo Sciences', short: 'Algiers Expo Sciences', group: 'institution', logo: '' },
+  { id: 'hektoc', name: 'Hektoc Mental Calculation Championship', short: 'Hektoc Championship', group: 'institution', logo: '' },
+  { id: 'majalis', name: 'Majalis Reading Circles Algeria', short: 'Majalis Algeria', group: 'institution', logo: '' },
+  { id: 'univ-algiers3', name: 'University of Algiers 3', short: 'Algiers 3', group: 'institution', logo: '' },
+  { id: 'med-ziania', name: 'Faculty of Medicine (Ziania · Algiers 1)', short: 'Medicine Ziania', group: 'institution', logo: '' },
+  // Confirmed Sponsors
+  { id: 'techno-stationery', name: 'Techno Stationery', short: 'Techno Stationery', group: 'company', logo: '' },
+  { id: 'mersa-trade', name: 'Mersa Trade', short: 'Mersa Trade', group: 'company', logo: '' },
+  { id: 'winsmile', name: 'WinSmile', short: 'WinSmile', group: 'company', logo: '' },
+  { id: 'tugna', name: 'Tugna', short: 'Tugna', group: 'company', logo: '' },
 ];
 
 /** Club history, season by season — from Qscience 01, pp. 04–05. */
 export const CLUB_STATS = [
   { value: 2022, prefix: '', label: { en: 'founded on Science Day', fr: 'fondé le jour de la Science', ar: 'سنة التأسيس، يوم العلم' } },
-  { value: 150, prefix: '+', label: { en: 'activities since the founding', fr: 'activités depuis la fondation', ar: 'نشاطاً منذ التأسيس' } },
+  { value: 159, prefix: '+', label: { en: 'activities since the founding', fr: 'activités depuis la fondation', ar: 'نشاطاً منذ التأسيس' } },
   { value: 2500, prefix: '+', label: { en: 'participants in 2025–2026', fr: 'participants en 2025–2026', ar: 'مشارك في موسم ⁦2025–2026⁩' } },
   { value: 201, prefix: '+', label: { en: 'members in the club', fr: 'membres au club', ar: 'عضو في النادي' } },
 ];
 
 export const SEASONS = [
   {
-    id: '2022-2023', count: 15, countLabel: { en: 'about 15 activities', fr: 'environ 15 activités', ar: 'نحو 15 نشاطاً' },
+    id: '2022-2023', count: 21, countLabel: { en: '21 documented activities', fr: '21 activités documentées', ar: '21 نشاطاً موثّقاً' },
     name: { en: 'The founding', fr: 'La fondation', ar: 'سنة التأسيس' },
     text: {
       en: 'The first workshops and meetings. Means were limited, but the enthusiasm was enough to gather students from different fields around one table: small weekly workshops given by members, and open meetings where the first science teams took shape.',

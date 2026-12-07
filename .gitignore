@@ -9,6 +9,7 @@ dist-ssr
 # Local design & production archives kept outside version control
 /QUANTA_*
 /QUANTO_*
+/MISSING_AUDIT_PDFS/
 /OSINT/
 /_mag_ref/
 /rebuilt_*

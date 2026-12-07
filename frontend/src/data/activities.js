@@ -13,6 +13,28 @@
  */
 export const ACTIVITIES = [
   {
+    "id": "2026-12-06-qscience-issue-01-launch",
+    "date": "2026-12-06",
+    "season": "2026-2027",
+    "type": "flagship",
+    "title": {
+      "en": "Qscience Issue 01 — Official Digital Release & Print Showcase (88 Pages)",
+      "fr": "Qscience N° 01 — Sortie officielle & édition de 88 pages",
+      "ar": "إطلاق العدد الأول من مجلة Qscience العلمية (88 صفحة)"
+    },
+    "place": {
+      "en": "Faculty of Sciences · University of Algiers 1 & quantaclubdz.com",
+      "fr": "Faculté des Sciences · Université d’Alger 1 & quantaclubdz.com",
+      "ar": "كلية العلوم · جامعة الجزائر 1 ومنصة quantaclubdz.com"
+    },
+    "summary": {
+      "en": "Public launch of Qscience Issue 01 (“The Sky Above Us”): 88 pages authored by 17 university students, reviewed scientifically and linguistically, featuring interviews with Dr. Yacine Rahmani (CRAAG) and Dr. Sara Medani (Algiers 1).",
+      "fr": "Sortie publique du numéro 01 de Qscience (« Le ciel au-dessus de nous ») : 88 pages par 17 étudiants et deux entretiens avec des chercheurs algériens.",
+      "ar": "الإطلاق الرسمي للعدد الأول من مجلة كوانتا العلمية Qscience («السماء فوقنا») في 88 صفحة بأقلام 17 طالباً وباحثاً وحوارين مع د. ياسين رحماني ود. سارة مداني."
+    },
+    "image": "/magazine/issue-01/cover-v2.webp"
+  },
+  {
     "id": "quanta-talks-02-cancer",
     "date": "2026-11-26",
     "season": "2026-2027",
@@ -360,7 +382,7 @@ export const ACTIVITIES = [
       }
     ],
     "image": "/images/qssc3.jpg",
-    "time": "09:00",
+    "time": "09:00 · 10 days",
     "legacyId": "QSSC3",
     "series": "summer-camp"
   },
@@ -414,7 +436,7 @@ export const ACTIVITIES = [
       }
     ],
     "image": "",
-    "time": "10:00",
+    "time": "10:00 · 4 days",
     "legacyId": "WTP",
     "series": "week-to-peak"
   },
@@ -801,7 +823,7 @@ export const ACTIVITIES = [
       }
     ],
     "image": "/images/ctf.jpeg",
-    "time": "09:00",
+    "time": "09:00 · 24h",
     "legacyId": "hackathon",
     "gallery": [
       "/images/ctf.jpeg",
@@ -1786,7 +1808,7 @@ export const ACTIVITIES = [
       "fr": "Centre Culturel Américain",
       "ar": "المركز الثقافي الأمريكي"
     },
-    "image": "/activities/2025-01-quanta-talk-pop-science-public-scientifi/01.webp",
+    "image": "",
     "series": "quanta-talks"
   },
   {
@@ -2828,6 +2850,29 @@ export const ACTIVITIES = [
     ]
   },
   {
+    "id": "2023-08-22-future-of-creativity-kids-ai-open-day",
+    "date": "2023-08-22",
+    "season": "2022-2023",
+    "type": "flagship",
+    "time": "09:00",
+    "title": {
+      "en": "Open Day: Future of Creativity — Kids’ Journey in AI (مستقبل الإبداع)",
+      "fr": "Open Day : Le futur de la créativité — L’IA pour les enfants",
+      "ar": "اليوم المفتوح «مستقبل الإبداع»: رحلة الأطفال نحو الذكاء الاصطناعي"
+    },
+    "place": {
+      "en": "National House of Artificial Intelligence (DAI) · Algiers 1 · 09:00",
+      "fr": "Maison Nationale de l’IA (DAI) · Alger 1 · 09 h",
+      "ar": "الدار الوطنية للذكاء الاصطناعي · جامعة الجزائر 1 · 09:00"
+    },
+    "summary": {
+      "en": "Kids’ AI and robotics discovery Open Day hosted at AI House alongside the University of Algiers 1 Business Incubator, officially sponsored by Techno Stationery.",
+      "fr": "Journée d’initiation des enfants à l’IA et à la robotique à la Maison de l’IA avec l’Incubateur d’Alger 1, sponsorisée par Techno Stationery.",
+      "ar": "يوم مفتوح لاكتشاف الذكاء الاصطناعي والروبوتيك موجّه للأطفال بدار الذكاء الاصطناعي بالتعاون مع حاضنة أعمال جامعة الجزائر 1 وبرعاية رسمية من Techno Stationery."
+    },
+    "image": ""
+  },
+  {
     "id": "2023-08-visiophysics-national-olympiad-algerian-",
     "date": "2023-08-13",
     "season": "2023-2024",
@@ -2855,16 +2900,17 @@ export const ACTIVITIES = [
       "ar": "ورشة مدخل إلى لغة بايثون (بتأطير رمزي كمون)"
     },
     "place": {
-      "en": "Online · Google Meet",
-      "fr": "En ligne · Google Meet",
-      "ar": "عن بُعد · Google Meet"
+      "en": "Online · Google Meet · 18:00",
+      "fr": "En ligne · Google Meet · 18 h",
+      "ar": "عن بُعد · Google Meet · 18:00"
     },
     "summary": {
       "en": "Summer beginner programming workshop led by Ramzy Kemmoun introducing Python syntax, variables, loops, and foundational problem-solving.",
       "fr": "Atelier d’initiation à la programmation Python animé en ligne par Ramzy Kemmoun pour les étudiants débutants.",
       "ar": "ورشة صيفية عبر الإنترنت قدّمها رمزي كمون لتعليم أساسيات البرمجة بلغة Python للطلبة المبتدئين."
     },
-    "image": "/activities/2023-07-introduction-to-python-ramzy-kemmoun/01.webp"
+    "image": "/activities/2023-07-introduction-to-python-ramzy-kemmoun/01.webp",
+    "time": "18:00"
   },
   {
     "id": "2023-06-qodwa-tv-show-appearance",
@@ -2872,21 +2918,22 @@ export const ACTIVITIES = [
     "season": "2022-2023",
     "type": "community",
     "title": {
-      "en": "“Qodwa” TV Show — Quanta Student Delegation Feature",
-      "fr": "Émission TV « Qodwa » — Participation de la délégation Quanta",
-      "ar": "برنامج «قدوة» التلفزيوني — استضافة وفد نادي كوانتا العلمي"
+      "en": "“Qodwa” (قدوة) TV Broadcast Feature — Channel 7 El Maarifa",
+      "fr": "Passage TV « Qodwa » (قدوة) — Chaîne 7 El Maarifa (EPTV)",
+      "ar": "ظهور تلفزيوني في برنامج «قدوة» — قناة المعرفة TV7"
     },
     "place": {
-      "en": "Television Studio · Algiers",
-      "fr": "Studio TV · Alger",
-      "ar": "أستوديو التلفزيون · الجزائر"
+      "en": "Algerian Public TV · Channel 7 (قناة المعرفة)",
+      "fr": "Télévision publique algérienne · Chaîne 7 El Maarifa",
+      "ar": "التلفزيون الجزائري · قناة المعرفة السابعة (TV7)"
     },
     "summary": {
       "en": "Television appearance on the Algerian youth program Qodwa highlighting Quanta Scientific Club’s student-led science outreach and community culture.",
       "fr": "Passage télévisé dans l’émission « Qodwa » mettant en avant les initiatives scientifiques et culturelles des étudiants de Quanta.",
       "ar": "ظهور إعلامي لوفد من طلبة وطالبات نادي كوانتا العلمي في برنامج «قدوة» للتعريف برسالة النادي ونشاطاته العلمية."
     },
-    "image": "/activities/2023-06-qodwa-tv-show-appearance/01.webp"
+    "image": "/activities/2023-06-qodwa-tv-show-appearance/01.webp",
+    "time": "21:00 (Thu)"
   },
   {
     "id": "2023-05-national-student-day-exhibition",
@@ -2894,9 +2941,9 @@ export const ACTIVITIES = [
     "season": "2022-2023",
     "type": "flagship",
     "title": {
-      "en": "National Student Day (19 May) Scientific Exhibition Stand",
-      "fr": "Journée nationale de l’étudiant (19 mai) — Stand scientifique",
-      "ar": "عيد الطالب الوطني (19 ماي) — جناح ومعرض نادي كوانتا العلمي"
+      "en": "National Student Day Exhibition (67th Anniv. of May 19, 1956)",
+      "fr": "Exposition Journée nationale de l’étudiant (67e anniv. du 19 mai 1956)",
+      "ar": "معرض عيد الطالب الوطني 19 ماي (الذكرى 67)"
     },
     "place": {
       "en": "University of Algiers 1 Campus",
@@ -2904,78 +2951,57 @@ export const ACTIVITIES = [
       "ar": "حرم جامعة الجزائر 1"
     },
     "summary": {
-      "en": "Official Student Day scientific exhibition booth presenting Quanta’s student research posters and club projects to university leadership and visitors.",
-      "fr": "Stand d’exposition scientifique du 19 mai présentant les affiches de vulgarisation et les projets de Quanta devant les responsables universitaires.",
-      "ar": "مشاركة النادي بجناح علمي في احتفالات عيد الطالب 19 ماي وعرض الملصقات والمشاريع الطلابية أمام مسؤولي الجامعة."
+      "en": "Scientific clubs exhibition where Quanta presented quantum computing, robotics, and biology showcases alongside CS, Chemistry, and Pharmacy clubs.",
+      "fr": "Exposition des clubs scientifiques où Quanta a présenté des stands en informatique quantique, robotique et biologie.",
+      "ar": "معرض النوادي العلمية الذي عرض فيه نادي كوانتا أجنحة الحوسبة الكمومية والروبوتيك والبيولوجيا رفقة نوادي الكلية والمكتبة المركزية."
     },
     "image": "/activities/2023-05-national-student-day-exhibition/01.webp"
   },
   {
-    "id": "2023-05-race-to-space-1st-edition",
-    "date": "2023-05-10",
+    "id": "2023-04-15-pop-sci-darija-1st-ed-finale",
+    "date": "2023-04-15",
     "season": "2022-2023",
-    "type": "flagship",
-    "series": "race-to-space",
+    "type": "competition",
+    "time": "09:30",
     "title": {
-      "en": "Race To Space (1st Edition) — Inaugural Astronomy & Telescope Day",
-      "fr": "Race To Space (1re édition) — Journée astronomie & télescopes",
-      "ar": "سباق نحو الفضاء Race to Space (الطبعة الأولى) — يوم الفلك والتلسكوبات"
+      "en": "Pop-Sci Darija (1st Edition) — Grand Finale Ceremony (Kaleem × Curie × Quanta)",
+      "fr": "Pop-Sci Darija (1re édition) — Grande Finale (Kaleem × Curie × Quanta)",
+      "ar": "الحفل الختامي لمسابقة Pop-Sci Darija (الطبعة الأولى · المعهد العالي للعلوم)"
     },
     "place": {
-      "en": "Faculty of Sciences Garden · University of Algiers 1",
-      "fr": "Jardin de la Faculté des Sciences · Université d’Alger 1",
-      "ar": "ساحة كلية العلوم · جامعة الجزائر 1"
+      "en": "Lecture Hall · Higher Institute of Sciences (HIS) · 09:30",
+      "fr": "Amphithéâtre · Higher Institute of Sciences (HIS) · 09 h 30",
+      "ar": "قاعة المحاضرات · المعهد العالي للعلوم (HIS) · 09:30"
     },
     "summary": {
-      "en": "The very first edition of Quanta’s signature Race To Space festival, bringing live telescope observation and space science booths to the heart of Algiers 1.",
-      "fr": "Toute première édition du festival Race To Space, lançant la tradition des observations au télescope et des stands d’astronomie à la Faculté des Sciences.",
-      "ar": "الانطلاقة الأولى لتظاهرة «سباق نحو الفضاء» برصد مباشر بالتلسكوبات وأجنحة الفلك في قلب كلية العلوم بجامعة الجزائر 1."
+      "en": "Grand finale ceremony of the Pop-Sci Darija 1st Edition at HIS with co-organizers Kaleem Club and Curie IT Club, supported by sponsors Techno Stationery, Mersa Trade, WinSmile, and Tugna.",
+      "fr": "Cérémonie finale de Pop-Sci Darija au HIS avec Kaleem Club et Curie IT Club, soutenue par Techno Stationery, Mersa Trade, WinSmile et Tugna.",
+      "ar": "الحفل الختامي وتكريم الفائزين بالطبعة الأولى من مسابقة التبسيط العلمي بالمعهد العالي للعلوم (HIS) رفقة نادي كليم وكوري ورعاية Techno Stationery وMersa Trade وWinSmile وTugna."
     },
-    "image": "/activities/2023-05-race-to-space-1st-edition/01.webp"
+    "image": "/activities/2023-04-15-pop-sci-darija-1st-ed-finale/01.webp"
   },
   {
     "id": "2023-05-open-study-day-economic",
-    "date": "2023-05-03",
+    "date": "2023-04-10",
     "season": "2022-2023",
     "type": "conference",
     "title": {
-      "en": "Open Study Day: The Economic Dimension of Scientific Innovation",
-      "fr": "Journée d’étude ouverte : dimension économique de l’innovation",
-      "ar": "يوم دراسي مفتوح: البعد الاقتصادي للابتكار والبحث العلمي"
+      "en": "Open Study Day: The Economic Impact of AI (+ Startup & SME Workshops)",
+      "fr": "Journée d’étude ouverte : Impact économique de l’IA (+ Ateliers Startups & PME)",
+      "ar": "يوم دراسي مفتوح: الأثر الاقتصادي للذكاء الاصطناعي وورشات المؤسسات الناشئة"
     },
     "place": {
-      "en": "University of Algiers 1",
-      "fr": "Université d’Alger 1",
-      "ar": "جامعة الجزائر 1"
+      "en": "Artificial Intelligence House (DAI) · Algiers 1 · 09:00",
+      "fr": "Maison de l’IA (DAI) · Alger 1 · 09 h",
+      "ar": "دار الذكاء الاصطناعي · جامعة الجزائر 1 · 09:00"
     },
     "summary": {
-      "en": "Open academic study day bringing together professors, researchers, and Quanta students to examine how university science drives economic development.",
-      "fr": "Journée d’étude réunissant enseignants, chercheurs et membres de Quanta autour du lien entre recherche universitaire et développement économique.",
-      "ar": "يوم دراسي مفتوح جمع الأساتذة والباحثين وطلبة كوانتا لمناقشة دور البحث العلمي والابتكار الجامعي في التنمية الاقتصادية."
+      "en": "Open study day and practical training workshops for startups and SMEs co-hosted with Dar Al-Dhakaa Al-Istinaai (AI House Algeria) and University of Algiers 1.",
+      "fr": "Journée d’étude et ateliers pratiques dédiés aux startups et PME avec la Maison de l’IA et l’Université d’Alger 1.",
+      "ar": "يوم دراسي مفتوح وورشات تكوينية عملية للشركات الناشئة والمؤسسات الصغرى بالتعاون مع دار الذكاء الاصطناعي وجامعة الجزائر 1."
     },
-    "image": "/activities/2023-05-open-study-day-economic/01.webp"
-  },
-  {
-    "id": "2023-04-artificial-intelligence-conference",
-    "date": "2023-04-25",
-    "season": "2022-2023",
-    "type": "conference",
-    "title": {
-      "en": "Artificial Intelligence Campus Conference",
-      "fr": "Conférence universitaire sur l’Intelligence Artificielle",
-      "ar": "ندوة جامعية حول الذكاء الاصطناعي وتطبيقاته"
-    },
-    "place": {
-      "en": "Faculty of Sciences Amphitheatre · Algiers 1",
-      "fr": "Amphithéâtre · Faculté des Sciences, Alger 1",
-      "ar": "مدرّج كلية العلوم · جامعة الجزائر 1"
-    },
-    "summary": {
-      "en": "Full-amphitheatre campus conference introducing hundreds of Algiers 1 students to artificial intelligence foundations, career tracks, and real-world applications.",
-      "fr": "Conférence en amphithéâtre comble initiant les étudiants d’Alger 1 aux fondements, métiers et applications concrètes de l’intelligence artificielle.",
-      "ar": "ندوة علمية كبرى في مدرّج مكتظّ بالطلبة للتعريف بأسس الذكاء الاصطناعي ومساراته وتطبيقاته الحديثة."
-    },
-    "image": "/activities/2023-04-artificial-intelligence-conference/01.webp"
+    "image": "/activities/2023-05-open-study-day-economic/01.webp",
+    "time": "09:00"
   },
   {
     "id": "2023-04-wordpress-development-and-freelance",
@@ -2988,16 +3014,17 @@ export const ACTIVITIES = [
       "ar": "ورشة تطوير مواقع ووردبريس والعمل الحرّ (بتأطير بوديس هبة)"
     },
     "place": {
-      "en": "Online · Google Meet",
-      "fr": "En ligne · Google Meet",
-      "ar": "عن بُعد · Google Meet"
+      "en": "Online · Google Meet · 22:00",
+      "fr": "En ligne · Google Meet · 22 h",
+      "ar": "عن بُعد · Google Meet · 22:00"
     },
     "summary": {
       "en": "Online evening workshop led by Boudis Hiba covering WordPress site building, client workflows, and launching a student freelance path.",
       "fr": "Atelier en ligne animé par Boudis Hiba sur la création de sites WordPress et les bases du freelancing étudiant.",
       "ar": "ورشة مسائية عبر Google Meet قدّمتها بوديس هبة حول بناء المواقع باستخدام WordPress وأساسيات العمل الحرّ للطلبة."
     },
-    "image": "/activities/2023-04-wordpress-development-and-freelance/01.webp"
+    "image": "/activities/2023-04-wordpress-development-and-freelance/01.webp",
+    "time": "22:00"
   },
   {
     "id": "2023-03-majalis-al-nour-ramadan-circles",
@@ -3022,6 +3049,28 @@ export const ACTIVITIES = [
     "image": "/activities/2023-03-majalis-al-nour-ramadan-circles/01.webp"
   },
   {
+    "id": "2023-01-central-library-guided-visit",
+    "date": "2023-03-23",
+    "season": "2022-2023",
+    "type": "community",
+    "title": {
+      "en": "Central Library Educational & Discovery Visit",
+      "fr": "Visite éducative et découverte de la Bibliothèque centrale",
+      "ar": "زيارة علمية واستكشافية إلى المكتبة المركزية بن يوسف بن خدة"
+    },
+    "place": {
+      "en": "Central Library “Ben Youssef Ben Khedda” · Algiers 1",
+      "fr": "Bibliothèque centrale « Benyoucef Benkhedda » · Alger 1",
+      "ar": "المكتبة المركزية بن يوسف بن خدة · جامعة الجزائر 1"
+    },
+    "summary": {
+      "en": "Guided discovery visit through the historic University of Algiers 1 Central Library (founded 1909, over 1 million volumes).",
+      "fr": "Visite guidée de la Bibliothèque centrale historique d’Alger 1 (fondée en 1909, plus d’un million d’ouvrages).",
+      "ar": "زيارة استكشافية لأروقة المكتبة المركزية التاريخية لجامعة الجزائر 1 (تأسست 1909 وتضمّ أكثر من مليون مجلّد)."
+    },
+    "image": "/activities/2023-01-central-library-guided-visit/01.webp"
+  },
+  {
     "id": "2023-03-introduction-to-web-development-frameworks",
     "date": "2023-03-04",
     "season": "2022-2023",
@@ -3032,20 +3081,43 @@ export const ACTIVITIES = [
       "ar": "ورشة مدخل إلى تطوير الويب وأطر العمل (بتأطير عياش كمال الدين)"
     },
     "place": {
-      "en": "The House of Artificial Intelligence · Algiers 1",
-      "fr": "Maison de l’Intelligence Artificielle · Alger 1",
-      "ar": "دار الذكاء الاصطناعي · جامعة الجزائر 1"
+      "en": "House of Artificial Intelligence (DAI) · Algiers 1 · 10:00",
+      "fr": "Maison de l’IA (DAI) · Alger 1 · 10 h",
+      "ar": "دار الذكاء الاصطناعي · جامعة الجزائر 1 · 10:00"
     },
     "summary": {
       "en": "Hands-on web engineering workshop hosted at the House of Artificial Intelligence with Ayache Kamel Eddine introducing modern web stacks and frameworks.",
       "fr": "Atelier pratique à la Maison de l’IA animé par Ayache Kamel Eddine présentant les technologies et frameworks modernes du web.",
       "ar": "ورشة حضورية في دار الذكاء الاصطناعي قدّمها عياش كمال الدين للتعريف بأساسيات تطوير الويب وأطر العمل الحديثة."
     },
-    "image": "/activities/2023-03-introduction-to-web-development-frameworks/01.webp"
+    "image": "/activities/2023-03-introduction-to-web-development-frameworks/01.webp",
+    "time": "10:00"
+  },
+  {
+    "id": "2023-02-27-pop-sci-darija-1st-ed-launch",
+    "date": "2023-02-27",
+    "season": "2022-2023",
+    "type": "competition",
+    "title": {
+      "en": "Pop-Sci Darija (1st Edition) — Call & Competition Launch",
+      "fr": "Pop-Sci Darija (1re édition) — Appel à candidatures & lancement",
+      "ar": "مسابقة التبسيط العلمي بالدارجة Pop-Sci Darija (الطبعة الأولى · الإطلاق)"
+    },
+    "place": {
+      "en": "University of Algiers 1 & Higher Institute of Sciences (HIS)",
+      "fr": "Université d’Alger 1 & Higher Institute of Sciences (HIS)",
+      "ar": "جامعة الجزائر 1 والمعهد العالي للعلوم (HIS)"
+    },
+    "summary": {
+      "en": "Inter-university popular science competition in Algerian Darija co-organized with Kaleem Club (HIS) and Curie IT Club across physics, chemistry, math, CS, biology, medicine, and geology.",
+      "fr": "Compétition de vulgarisation scientifique en darija co-organisée avec Kaleem Club (HIS) et Curie IT Club dans sept disciplines.",
+      "ar": "مسابقة طلابية لتبسيط العلوم بالدارجة الجزائرية بالشراكة مع نادي كليم (HIS) ونادي كوري في الفيزياء والكيمياء والرياضيات والبيولوجيا والإعلام الآلي والطب والجيولوجيا."
+    },
+    "image": ""
   },
   {
     "id": "2023-02-quanta-talks-quantum-physics",
-    "date": "2023-02-18",
+    "date": "2023-02-23",
     "season": "2022-2023",
     "type": "talks",
     "series": "quanta-talks",
@@ -3055,60 +3127,155 @@ export const ACTIVITIES = [
       "ar": "حوارات كوانتا: فيزياء الكمّ"
     },
     "place": {
-      "en": "Faculty of Sciences · University of Algiers 1",
-      "fr": "Faculté des Sciences · Université d’Alger 1",
-      "ar": "كلية العلوم · جامعة الجزائر 1"
+      "en": "Le Jardin (Enclosed Garden) · University of Algiers 1 · 13:00",
+      "fr": "Le Jardin · Université d’Alger 1 · 13 h",
+      "ar": "حديقة الكلية · جامعة الجزائر 1 · 13:00"
     },
     "summary": {
-      "en": "Early Quanta Talks session demystifying the core concepts, paradoxes, and real-world frontiers of quantum mechanics for university students.",
-      "fr": "Session Quanta Talks dédiée à la vulgarisation des principes fondamentaux et paradoxes de la mécanique quantique.",
-      "ar": "جلسة من سلسلة «حوارات كوانتا» لتبسيط مفاهيم فيزياء الكمّ وتطبيقاتها العلمية لطلبة الكلية."
+      "en": "Quanta Talks debate covering the history of quantum mechanics, the Heisenberg Uncertainty Principle, wave-particle duality, and quantum computing.",
+      "fr": "Session Quanta Talks consacrée à l’histoire de la mécanique quantique, au principe d’incertitude de Heisenberg, à la dualité onde-corpuscule et à l’informatique quantique.",
+      "ar": "جلسة حوارية من سلسلة Quanta Talks تناولت تاريخ ميكانيكا الكمّ، مبدأ هايزنبرغ للارتياب، ازدواجية الموجة والجسيم والحوسبة الكمومية."
     },
-    "image": "/activities/2023-02-quanta-talks-quantum-physics/01.webp"
+    "image": "/activities/2023-02-quanta-talks-quantum-physics/01.webp",
+    "time": "13:00"
   },
   {
-    "id": "2023-01-central-library-guided-visit",
-    "date": "2023-01-20",
+    "id": "2023-04-artificial-intelligence-conference",
+    "date": "2023-02-16",
     "season": "2022-2023",
-    "type": "community",
+    "type": "conference",
     "title": {
-      "en": "Guided Cultural Visit to the Historic Central Library",
-      "fr": "Visite culturelle guidée de la Bibliothèque centrale historique",
-      "ar": "زيارة علمية وثقافية إلى المكتبة المركزية التاريخية بجامعة الجزائر 1"
+      "en": "Artificial Intelligence Conference (Keynote: Dr. Riyadh Baghdadi — NYU AD / MIT)",
+      "fr": "Conférence Intelligence Artificielle (Dr Riyadh Baghdadi — NYU AD / MIT)",
+      "ar": "ندوة الذكاء الاصطناعي (بتأطير د. رياض بغدادي — NYU Abu Dhabi / MIT)"
     },
     "place": {
-      "en": "Central Library · University of Algiers 1",
-      "fr": "Bibliothèque centrale · Université d’Alger 1",
-      "ar": "المكتبة المركزية · جامعة الجزائر 1"
+      "en": "Amphi Ben Baatouch · Faculty of Sciences · 13:00",
+      "fr": "Amphi Ben Baatouch · Faculté des Sciences · 13 h",
+      "ar": "مدرّج بن بعطوش · كلية العلوم · 13:00"
     },
     "summary": {
-      "en": "Student tour inside the heritage stacks of the University of Algiers 1 Central Library connecting members with scientific archives and research methodology.",
-      "fr": "Visite guidée des rayons historiques de la Bibliothèque centrale d’Alger 1 à la découverte des fonds scientifiques et archives.",
-      "ar": "جولة استكشافية لأعضاء النادي داخل أروقة المكتبة المركزية التاريخية للتعرّف على الرصيد العلمي والأرشيف الجامعي."
+      "en": "Full-amphitheatre conference by Dr. Riyadh Baghdadi (Asst. Prof. of CS at NYU Abu Dhabi, Research Affiliate at MIT, Sorbonne & ESI alumnus) on compilers and applied machine learning.",
+      "fr": "Conférence en amphi comble animée par le Dr Riyadh Baghdadi (NYU Abu Dhabi, affilié MIT, diplômé ESI & Sorbonne) sur les compilateurs et le Machine Learning.",
+      "ar": "ندوة كبرى في مدرّج بن بعطوش قدّمها الدكتور رياض بغدادي (أستاذ مساعد بجامعة نيويورك أبوظبي وباحث منتسب بـ MIT وخريج ESI والسوربون) حول المصرّفات والذكاء الاصطناعي."
     },
-    "image": "/activities/2023-01-central-library-guided-visit/01.webp"
+    "image": "/activities/2023-04-artificial-intelligence-conference/01.webp",
+    "time": "13:00"
+  },
+  {
+    "id": "2023-02-09-quanta-talks-launch-weekly-debate",
+    "date": "2023-02-09",
+    "season": "2022-2023",
+    "type": "talks",
+    "series": "quanta-talks",
+    "time": "13:30",
+    "title": {
+      "en": "Quanta Talks Launch — Inaugural Weekly Debate Session",
+      "fr": "Lancement de Quanta Talks — Première session de débat hebdomadaire",
+      "ar": "إطلاق سلسلة حوارات كوانتا (Quanta Talks) — الجلسة الافتتاحية"
+    },
+    "place": {
+      "en": "Le Jardin · University of Algiers 1 · 13:30",
+      "fr": "Le Jardin · Université d’Alger 1 · 13 h 30",
+      "ar": "حديقة الكلية · جامعة الجزائر 1 · 13:30"
+    },
+    "summary": {
+      "en": "Official launch of the flagship Quanta Talks weekly scientific debate series in the Faculty Garden covering physics, computer science, and trending research.",
+      "fr": "Lancement officiel de la série Quanta Talks dans le jardin de la faculté autour de débats en physique, informatique et actualité scientifique.",
+      "ar": "الافتتاح الرسمي لسلسلة اللقاءات الحوارية الأسبوعية Quanta Talks في حديقة الكلية لمناقشة قضايا الفيزياء والإعلام الآلي والعلوم المعاصرة."
+    },
+    "image": ""
+  },
+  {
+    "id": "2023-05-race-to-space-1st-edition",
+    "date": "2022-11-26",
+    "season": "2022-2023",
+    "type": "flagship",
+    "series": "race-to-space",
+    "title": {
+      "en": "Race To Space (1st Edition): The Sun & Comets (with CRAAG)",
+      "fr": "Race To Space (1re édition) : Le Soleil & les comètes (avec CRAAG)",
+      "ar": "سباق نحو الفضاء (الطبعة الأولى): الشمس والمذنّبات بمشاركة CRAAG"
+    },
+    "place": {
+      "en": "Faculty of Sciences Garden · University of Algiers 1",
+      "fr": "Jardin de la Faculté des Sciences · Université d’Alger 1",
+      "ar": "ساحة كلية العلوم · جامعة الجزائر 1"
+    },
+    "summary": {
+      "en": "Opening event of the 2022–2023 academic year: astronomy conference on the Sun and comets led with researchers from CRAAG (Bouzaréah) plus telescope observation.",
+      "fr": "Premier événement de l’année 2022–2023 : conférence sur le Soleil et les comètes avec les chercheurs du CRAAG et observation au télescope.",
+      "ar": "أولى تظاهرات الموسم الجامعي 2022–2023: ندوة فلكية حول الشمس والمذنّبات بالتعاون مع باحثي مركز CRAAG مع رصد بالتلسكوبات."
+    },
+    "image": "/activities/2023-05-race-to-space-1st-edition/01.webp"
+  },
+  {
+    "id": "2022-11-24-welcome-to-open-day-2022",
+    "date": "2022-11-24",
+    "season": "2022-2023",
+    "type": "flagship",
+    "series": "welcome-day",
+    "title": {
+      "en": "Welcome To: Open Day 2022",
+      "fr": "Welcome To : Open Day 2022",
+      "ar": "اليوم الترحيبي المفتوح Open Day 2022"
+    },
+    "place": {
+      "en": "University of Algiers 1",
+      "fr": "Université d’Alger 1",
+      "ar": "جامعة الجزائر 1"
+    },
+    "summary": {
+      "en": "University of Algiers 1 Open Day welcoming new cohorts of science students to Quanta’s first full academic season.",
+      "fr": "Journée portes ouvertes à l’Université d’Alger 1 pour accueillir la nouvelle promotion d’étudiants.",
+      "ar": "أوّل يوم ترحيبي مفتوح لاستقبال الطلبة الجدد وتعريفهم بنادي كوانتا وفرقه العلمية."
+    },
+    "image": ""
   },
   {
     "id": "2022-11-spell-in-bouz-competition",
-    "date": "2022-11-24",
+    "date": "2022-05-26",
     "season": "2022-2023",
     "type": "competition",
     "title": {
-      "en": "Spell in Bouz! Inter-University Challenge (2022 Edition)",
-      "fr": "Spell in Bouz ! Défi inter-universitaire (édition 2022)",
-      "ar": "مسابقة Spell in Bouz! التحدّي الطلابي (طبعة 2022)"
+      "en": "Spell in BOUZ (3rd Edition Finale, with WATI Club)",
+      "fr": "Spell in BOUZ (3e édition · Finale, avec le club WATI)",
+      "ar": "نهائي مسابقة Spell in BOUZ (الطبعة الثالثة بالشراكة مع نادي WATI)"
     },
     "place": {
-      "en": "Bouzaréah · Inter-Club Competition",
-      "fr": "Bouzaréah · Compétition inter-clubs",
-      "ar": "بوزريعة · مسابقة طلابية مشتركة"
+      "en": "University of Algiers 2 · Bouzaréah",
+      "fr": "Université d’Alger 2 · Bouzaréah",
+      "ar": "جامعة الجزائر 2 · بوزريعة"
     },
     "summary": {
-      "en": "Inaugural 2022 collaboration on the Spell in Bouz stage challenge, kicking off a recurring inter-club tradition.",
-      "fr": "Première collaboration 2022 autour du concours sur scène Spell in Bouz, lançant une tradition inter-clubs récurrente.",
-      "ar": "المشاركة الأولى في مسابقة Spell in Bouz عام 2022، والتي أصبحت لاحقاً تقليداً سنوياً مشتركاً بين النوادي الطلابية."
+      "en": "Grand finale of the 3rd Spell in BOUZ inter-university competition co-organized with WATI Club and hosted with University of Algiers 2.",
+      "fr": "Grande finale de la 3e édition de Spell in BOUZ co-organisée avec le club WATI à l’Université d’Alger 2 (Bouzaréah).",
+      "ar": "النهائي الكبير للطبعة الثالثة من مسابقة Spell in BOUZ بالشراكة مع نادي WATI واستضافة جامعة الجزائر 2 ببوزريعة."
     },
     "image": "/activities/2022-11-spell-in-bouz-competition/01.webp"
+  },
+  {
+    "id": "2022-05-14-spell-in-bouz-3rd-algiers1-stage",
+    "date": "2022-05-14",
+    "season": "2022-2023",
+    "type": "competition",
+    "time": "10:00",
+    "title": {
+      "en": "Spell in BOUZ (3rd Edition · Algiers 1 Stage, with WATI Club)",
+      "fr": "Spell in BOUZ (3e édition · Étape Alger 1, avec le club WATI)",
+      "ar": "مسابقة Spell in BOUZ (الطبعة الثالثة · مرحلة جامعة الجزائر 1)"
+    },
+    "place": {
+      "en": "Faculty of Sciences · University of Algiers 1 · 10:00",
+      "fr": "Faculté des Sciences · Université d’Alger 1 · 10 h",
+      "ar": "كلية العلوم · جامعة الجزائر 1 · 10:00"
+    },
+    "summary": {
+      "en": "University of Algiers 1 Faculty of Sciences qualifying stage of the 3rd Spell in BOUZ competition, co-organized with WATI Club.",
+      "fr": "Étape qualificative à la Faculté des Sciences d’Alger 1 de la 3e édition de Spell in BOUZ en collaboration avec le club WATI.",
+      "ar": "التصفيات الأولية بكلية العلوم بجامعة الجزائر 1 للطبعة الثالثة من مسابقة Spell in BOUZ بالشراكة مع نادي WATI."
+    },
+    "image": ""
   },
   {
     "id": "2022-04-16-quanta-founding-science-day",
@@ -3131,5 +3298,51 @@ export const ACTIVITIES = [
       "ar": "الاحتفالية التأسيسية يوم العلم 16 أفريل 2022 التي شهدت ميلاد نادي كوانتا العلمي بكلية العلوم بجامعة الجزائر 1."
     },
     "image": "/activities/2022-04-16-quanta-founding-science-day/01.webp"
+  },
+  {
+    "id": "2022-04-14-youm-el-ilm-al-ulama-marifa",
+    "date": "2022-04-14",
+    "season": "2022-2023",
+    "type": "conference",
+    "time": "10:30 – 12:00",
+    "title": {
+      "en": "Youm El Ilm Scientific Seminar: “Al-Ulama Ma’rifa” (العلماء معرفة)",
+      "fr": "Séminaire Journée du Savoir : « Al-Ulama Ma’rifa » (العلماء معرفة)",
+      "ar": "ندوة يوم العلم الكبرى: «العلماء معرفة» (ابن باديس والحافظي الأزهري)"
+    },
+    "place": {
+      "en": "Amphi Ben Baatouch · Faculty of Sciences · 10:30",
+      "fr": "Amphi Ben Baatouch · Faculté des Sciences · 10 h 30",
+      "ar": "مدرّج بن بعطوش · كلية العلوم · 10:30"
+    },
+    "summary": {
+      "en": "Inaugural Science Day seminar honoring Ibn Badis and astronomer El-Mouloud El-Hafidhi El-Azhari, featuring Sheikh Yahia Sari and Dr. Ahmed Grigue Ahcene (CRAAG) with guest Prof. El-Arbi Ibn El-Mouloud El-Hafidhi.",
+      "fr": "Séminaire inaugural autour d’Ibn Badis et de l’astronome El-Mouloud El-Hafidhi El-Azhari, avec Cheikh Yahia Sari et le Dr Ahmed Grigue Ahcene (CRAAG).",
+      "ar": "ندوة يوم العلم الافتتاحية حول الإمام ابن باديس والفلكي المولود الحافظي الأزهري، بمشاركة الشيخ يحيى صاري والدكتور أحمد قريق أحسن (CRAAG) والأستاذ العربي الحافظي."
+    },
+    "image": ""
+  },
+  {
+    "id": "2022-04-13-first-club-volunteer-cleaning-campaign",
+    "date": "2022-04-13",
+    "season": "2022-2023",
+    "type": "community",
+    "time": "11:00",
+    "title": {
+      "en": "First Club Activity — Faculty of Sciences Volunteer Cleaning Campaign",
+      "fr": "Première activité du club — Campagne de volontariat et de nettoyage",
+      "ar": "أوّل نشاط ميداني للنادي — حملة التنظيف التطوّعية بكلية العلوم"
+    },
+    "place": {
+      "en": "Faculty of Sciences · Algiers 1 (Le Jardin) · 11:00",
+      "fr": "Faculté des Sciences · Alger 1 (Le Jardin) · 11 h",
+      "ar": "كلية العلوم · جامعة الجزائر 1 (الحديقة) · 11:00"
+    },
+    "summary": {
+      "en": "Quanta’s very first campus activity: a bilingual (Arabic/French) volunteer cleaning initiative inside the Faculty of Sciences ahead of Science Day.",
+      "fr": "Toute première activité du club : initiative étudiante de volontariat et de nettoyage à la Faculté des Sciences.",
+      "ar": "أولى مبادرات نادي كوانتا الميدانية: حملة تطوّعية لتهيئة وتنظيف فضاء كلية العلوم قبيل احتفالية يوم العلم."
+    },
+    "image": ""
   }
 ];

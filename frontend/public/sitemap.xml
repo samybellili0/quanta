@@ -3,7 +3,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.quantaclubdz.com/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/" />
@@ -13,7 +13,7 @@
   </url>
   <url>
     <loc>https://www.quantaclubdz.com/fr</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/" />
@@ -23,7 +23,7 @@
   </url>
   <url>
     <loc>https://www.quantaclubdz.com/ar</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/" />
@@ -33,7 +33,7 @@
   </url>
   <url>
     <loc>https://www.quantaclubdz.com/activities</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/activities" />
@@ -43,7 +43,7 @@
   </url>
   <url>
     <loc>https://www.quantaclubdz.com/fr/activities</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/activities" />
@@ -53,7 +53,7 @@
   </url>
   <url>
     <loc>https://www.quantaclubdz.com/ar/activities</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/activities" />
@@ -330,6 +330,36 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.quantaclubdz.com/fr/lab/quanta-arcade" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.quantaclubdz.com/ar/lab/quanta-arcade" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quantaclubdz.com/lab/quanta-arcade" />
+  </url>
+  <url>
+    <loc>https://www.quantaclubdz.com/activities/2026-12-06-qscience-issue-01-launch</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/activities/2026-12-06-qscience-issue-01-launch" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quantaclubdz.com/fr/activities/2026-12-06-qscience-issue-01-launch" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quantaclubdz.com/ar/activities/2026-12-06-qscience-issue-01-launch" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quantaclubdz.com/activities/2026-12-06-qscience-issue-01-launch" />
+  </url>
+  <url>
+    <loc>https://www.quantaclubdz.com/fr/activities/2026-12-06-qscience-issue-01-launch</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.71</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/activities/2026-12-06-qscience-issue-01-launch" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quantaclubdz.com/fr/activities/2026-12-06-qscience-issue-01-launch" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quantaclubdz.com/ar/activities/2026-12-06-qscience-issue-01-launch" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quantaclubdz.com/activities/2026-12-06-qscience-issue-01-launch" />
+  </url>
+  <url>
+    <loc>https://www.quantaclubdz.com/ar/activities/2026-12-06-qscience-issue-01-launch</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.71</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/activities/2026-12-06-qscience-issue-01-launch" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quantaclubdz.com/fr/activities/2026-12-06-qscience-issue-01-launch" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quantaclubdz.com/ar/activities/2026-12-06-qscience-issue-01-launch" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quantaclubdz.com/activities/2026-12-06-qscience-issue-01-launch" />
   </url>
   <url>
     <loc>https://www.quantaclubdz.com/activities/quanta-talks-02-cancer</loc>
@@ -4412,6 +4442,36 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quantaclubdz.com/activities/2023-10-pink-october-breast-cancer-awareness-cam" />
   </url>
   <url>
+    <loc>https://www.quantaclubdz.com/activities/2023-08-22-future-of-creativity-kids-ai-open-day</loc>
+    <lastmod>2023-08-22</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/activities/2023-08-22-future-of-creativity-kids-ai-open-day" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quantaclubdz.com/fr/activities/2023-08-22-future-of-creativity-kids-ai-open-day" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quantaclubdz.com/ar/activities/2023-08-22-future-of-creativity-kids-ai-open-day" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quantaclubdz.com/activities/2023-08-22-future-of-creativity-kids-ai-open-day" />
+  </url>
+  <url>
+    <loc>https://www.quantaclubdz.com/fr/activities/2023-08-22-future-of-creativity-kids-ai-open-day</loc>
+    <lastmod>2023-08-22</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.71</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/activities/2023-08-22-future-of-creativity-kids-ai-open-day" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quantaclubdz.com/fr/activities/2023-08-22-future-of-creativity-kids-ai-open-day" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quantaclubdz.com/ar/activities/2023-08-22-future-of-creativity-kids-ai-open-day" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quantaclubdz.com/activities/2023-08-22-future-of-creativity-kids-ai-open-day" />
+  </url>
+  <url>
+    <loc>https://www.quantaclubdz.com/ar/activities/2023-08-22-future-of-creativity-kids-ai-open-day</loc>
+    <lastmod>2023-08-22</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.71</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/activities/2023-08-22-future-of-creativity-kids-ai-open-day" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quantaclubdz.com/fr/activities/2023-08-22-future-of-creativity-kids-ai-open-day" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quantaclubdz.com/ar/activities/2023-08-22-future-of-creativity-kids-ai-open-day" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quantaclubdz.com/activities/2023-08-22-future-of-creativity-kids-ai-open-day" />
+  </url>
+  <url>
     <loc>https://www.quantaclubdz.com/activities/2023-08-visiophysics-national-olympiad-algerian-</loc>
     <lastmod>2023-08-13</lastmod>
     <changefreq>yearly</changefreq>
@@ -4532,38 +4592,38 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quantaclubdz.com/activities/2023-05-national-student-day-exhibition" />
   </url>
   <url>
-    <loc>https://www.quantaclubdz.com/activities/2023-05-race-to-space-1st-edition</loc>
-    <lastmod>2023-05-10</lastmod>
+    <loc>https://www.quantaclubdz.com/activities/2023-04-15-pop-sci-darija-1st-ed-finale</loc>
+    <lastmod>2023-04-15</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.75</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/activities/2023-05-race-to-space-1st-edition" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quantaclubdz.com/fr/activities/2023-05-race-to-space-1st-edition" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quantaclubdz.com/ar/activities/2023-05-race-to-space-1st-edition" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quantaclubdz.com/activities/2023-05-race-to-space-1st-edition" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/activities/2023-04-15-pop-sci-darija-1st-ed-finale" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quantaclubdz.com/fr/activities/2023-04-15-pop-sci-darija-1st-ed-finale" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quantaclubdz.com/ar/activities/2023-04-15-pop-sci-darija-1st-ed-finale" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quantaclubdz.com/activities/2023-04-15-pop-sci-darija-1st-ed-finale" />
   </url>
   <url>
-    <loc>https://www.quantaclubdz.com/fr/activities/2023-05-race-to-space-1st-edition</loc>
-    <lastmod>2023-05-10</lastmod>
+    <loc>https://www.quantaclubdz.com/fr/activities/2023-04-15-pop-sci-darija-1st-ed-finale</loc>
+    <lastmod>2023-04-15</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.71</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/activities/2023-05-race-to-space-1st-edition" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quantaclubdz.com/fr/activities/2023-05-race-to-space-1st-edition" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quantaclubdz.com/ar/activities/2023-05-race-to-space-1st-edition" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quantaclubdz.com/activities/2023-05-race-to-space-1st-edition" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/activities/2023-04-15-pop-sci-darija-1st-ed-finale" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quantaclubdz.com/fr/activities/2023-04-15-pop-sci-darija-1st-ed-finale" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quantaclubdz.com/ar/activities/2023-04-15-pop-sci-darija-1st-ed-finale" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quantaclubdz.com/activities/2023-04-15-pop-sci-darija-1st-ed-finale" />
   </url>
   <url>
-    <loc>https://www.quantaclubdz.com/ar/activities/2023-05-race-to-space-1st-edition</loc>
-    <lastmod>2023-05-10</lastmod>
+    <loc>https://www.quantaclubdz.com/ar/activities/2023-04-15-pop-sci-darija-1st-ed-finale</loc>
+    <lastmod>2023-04-15</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.71</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/activities/2023-05-race-to-space-1st-edition" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quantaclubdz.com/fr/activities/2023-05-race-to-space-1st-edition" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quantaclubdz.com/ar/activities/2023-05-race-to-space-1st-edition" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quantaclubdz.com/activities/2023-05-race-to-space-1st-edition" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/activities/2023-04-15-pop-sci-darija-1st-ed-finale" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quantaclubdz.com/fr/activities/2023-04-15-pop-sci-darija-1st-ed-finale" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quantaclubdz.com/ar/activities/2023-04-15-pop-sci-darija-1st-ed-finale" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quantaclubdz.com/activities/2023-04-15-pop-sci-darija-1st-ed-finale" />
   </url>
   <url>
     <loc>https://www.quantaclubdz.com/activities/2023-05-open-study-day-economic</loc>
-    <lastmod>2023-05-03</lastmod>
+    <lastmod>2023-04-10</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.75</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/activities/2023-05-open-study-day-economic" />
@@ -4573,7 +4633,7 @@
   </url>
   <url>
     <loc>https://www.quantaclubdz.com/fr/activities/2023-05-open-study-day-economic</loc>
-    <lastmod>2023-05-03</lastmod>
+    <lastmod>2023-04-10</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.71</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/activities/2023-05-open-study-day-economic" />
@@ -4583,43 +4643,13 @@
   </url>
   <url>
     <loc>https://www.quantaclubdz.com/ar/activities/2023-05-open-study-day-economic</loc>
-    <lastmod>2023-05-03</lastmod>
+    <lastmod>2023-04-10</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.71</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/activities/2023-05-open-study-day-economic" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.quantaclubdz.com/fr/activities/2023-05-open-study-day-economic" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.quantaclubdz.com/ar/activities/2023-05-open-study-day-economic" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quantaclubdz.com/activities/2023-05-open-study-day-economic" />
-  </url>
-  <url>
-    <loc>https://www.quantaclubdz.com/activities/2023-04-artificial-intelligence-conference</loc>
-    <lastmod>2023-04-25</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.75</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/activities/2023-04-artificial-intelligence-conference" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quantaclubdz.com/fr/activities/2023-04-artificial-intelligence-conference" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quantaclubdz.com/ar/activities/2023-04-artificial-intelligence-conference" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quantaclubdz.com/activities/2023-04-artificial-intelligence-conference" />
-  </url>
-  <url>
-    <loc>https://www.quantaclubdz.com/fr/activities/2023-04-artificial-intelligence-conference</loc>
-    <lastmod>2023-04-25</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.71</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/activities/2023-04-artificial-intelligence-conference" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quantaclubdz.com/fr/activities/2023-04-artificial-intelligence-conference" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quantaclubdz.com/ar/activities/2023-04-artificial-intelligence-conference" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quantaclubdz.com/activities/2023-04-artificial-intelligence-conference" />
-  </url>
-  <url>
-    <loc>https://www.quantaclubdz.com/ar/activities/2023-04-artificial-intelligence-conference</loc>
-    <lastmod>2023-04-25</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.71</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/activities/2023-04-artificial-intelligence-conference" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quantaclubdz.com/fr/activities/2023-04-artificial-intelligence-conference" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quantaclubdz.com/ar/activities/2023-04-artificial-intelligence-conference" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quantaclubdz.com/activities/2023-04-artificial-intelligence-conference" />
   </url>
   <url>
     <loc>https://www.quantaclubdz.com/activities/2023-04-wordpress-development-and-freelance</loc>
@@ -4682,6 +4712,36 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quantaclubdz.com/activities/2023-03-majalis-al-nour-ramadan-circles" />
   </url>
   <url>
+    <loc>https://www.quantaclubdz.com/activities/2023-01-central-library-guided-visit</loc>
+    <lastmod>2023-03-23</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/activities/2023-01-central-library-guided-visit" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quantaclubdz.com/fr/activities/2023-01-central-library-guided-visit" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quantaclubdz.com/ar/activities/2023-01-central-library-guided-visit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quantaclubdz.com/activities/2023-01-central-library-guided-visit" />
+  </url>
+  <url>
+    <loc>https://www.quantaclubdz.com/fr/activities/2023-01-central-library-guided-visit</loc>
+    <lastmod>2023-03-23</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.71</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/activities/2023-01-central-library-guided-visit" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quantaclubdz.com/fr/activities/2023-01-central-library-guided-visit" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quantaclubdz.com/ar/activities/2023-01-central-library-guided-visit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quantaclubdz.com/activities/2023-01-central-library-guided-visit" />
+  </url>
+  <url>
+    <loc>https://www.quantaclubdz.com/ar/activities/2023-01-central-library-guided-visit</loc>
+    <lastmod>2023-03-23</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.71</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/activities/2023-01-central-library-guided-visit" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quantaclubdz.com/fr/activities/2023-01-central-library-guided-visit" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quantaclubdz.com/ar/activities/2023-01-central-library-guided-visit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quantaclubdz.com/activities/2023-01-central-library-guided-visit" />
+  </url>
+  <url>
     <loc>https://www.quantaclubdz.com/activities/2023-03-introduction-to-web-development-frameworks</loc>
     <lastmod>2023-03-04</lastmod>
     <changefreq>yearly</changefreq>
@@ -4712,8 +4772,38 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quantaclubdz.com/activities/2023-03-introduction-to-web-development-frameworks" />
   </url>
   <url>
+    <loc>https://www.quantaclubdz.com/activities/2023-02-27-pop-sci-darija-1st-ed-launch</loc>
+    <lastmod>2023-02-27</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/activities/2023-02-27-pop-sci-darija-1st-ed-launch" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quantaclubdz.com/fr/activities/2023-02-27-pop-sci-darija-1st-ed-launch" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quantaclubdz.com/ar/activities/2023-02-27-pop-sci-darija-1st-ed-launch" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quantaclubdz.com/activities/2023-02-27-pop-sci-darija-1st-ed-launch" />
+  </url>
+  <url>
+    <loc>https://www.quantaclubdz.com/fr/activities/2023-02-27-pop-sci-darija-1st-ed-launch</loc>
+    <lastmod>2023-02-27</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.71</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/activities/2023-02-27-pop-sci-darija-1st-ed-launch" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quantaclubdz.com/fr/activities/2023-02-27-pop-sci-darija-1st-ed-launch" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quantaclubdz.com/ar/activities/2023-02-27-pop-sci-darija-1st-ed-launch" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quantaclubdz.com/activities/2023-02-27-pop-sci-darija-1st-ed-launch" />
+  </url>
+  <url>
+    <loc>https://www.quantaclubdz.com/ar/activities/2023-02-27-pop-sci-darija-1st-ed-launch</loc>
+    <lastmod>2023-02-27</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.71</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/activities/2023-02-27-pop-sci-darija-1st-ed-launch" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quantaclubdz.com/fr/activities/2023-02-27-pop-sci-darija-1st-ed-launch" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quantaclubdz.com/ar/activities/2023-02-27-pop-sci-darija-1st-ed-launch" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quantaclubdz.com/activities/2023-02-27-pop-sci-darija-1st-ed-launch" />
+  </url>
+  <url>
     <loc>https://www.quantaclubdz.com/activities/2023-02-quanta-talks-quantum-physics</loc>
-    <lastmod>2023-02-18</lastmod>
+    <lastmod>2023-02-23</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.75</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/activities/2023-02-quanta-talks-quantum-physics" />
@@ -4723,7 +4813,7 @@
   </url>
   <url>
     <loc>https://www.quantaclubdz.com/fr/activities/2023-02-quanta-talks-quantum-physics</loc>
-    <lastmod>2023-02-18</lastmod>
+    <lastmod>2023-02-23</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.71</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/activities/2023-02-quanta-talks-quantum-physics" />
@@ -4733,7 +4823,7 @@
   </url>
   <url>
     <loc>https://www.quantaclubdz.com/ar/activities/2023-02-quanta-talks-quantum-physics</loc>
-    <lastmod>2023-02-18</lastmod>
+    <lastmod>2023-02-23</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.71</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/activities/2023-02-quanta-talks-quantum-physics" />
@@ -4742,38 +4832,128 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quantaclubdz.com/activities/2023-02-quanta-talks-quantum-physics" />
   </url>
   <url>
-    <loc>https://www.quantaclubdz.com/activities/2023-01-central-library-guided-visit</loc>
-    <lastmod>2023-01-20</lastmod>
+    <loc>https://www.quantaclubdz.com/activities/2023-04-artificial-intelligence-conference</loc>
+    <lastmod>2023-02-16</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.75</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/activities/2023-01-central-library-guided-visit" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quantaclubdz.com/fr/activities/2023-01-central-library-guided-visit" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quantaclubdz.com/ar/activities/2023-01-central-library-guided-visit" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quantaclubdz.com/activities/2023-01-central-library-guided-visit" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/activities/2023-04-artificial-intelligence-conference" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quantaclubdz.com/fr/activities/2023-04-artificial-intelligence-conference" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quantaclubdz.com/ar/activities/2023-04-artificial-intelligence-conference" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quantaclubdz.com/activities/2023-04-artificial-intelligence-conference" />
   </url>
   <url>
-    <loc>https://www.quantaclubdz.com/fr/activities/2023-01-central-library-guided-visit</loc>
-    <lastmod>2023-01-20</lastmod>
+    <loc>https://www.quantaclubdz.com/fr/activities/2023-04-artificial-intelligence-conference</loc>
+    <lastmod>2023-02-16</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.71</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/activities/2023-01-central-library-guided-visit" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quantaclubdz.com/fr/activities/2023-01-central-library-guided-visit" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quantaclubdz.com/ar/activities/2023-01-central-library-guided-visit" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quantaclubdz.com/activities/2023-01-central-library-guided-visit" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/activities/2023-04-artificial-intelligence-conference" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quantaclubdz.com/fr/activities/2023-04-artificial-intelligence-conference" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quantaclubdz.com/ar/activities/2023-04-artificial-intelligence-conference" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quantaclubdz.com/activities/2023-04-artificial-intelligence-conference" />
   </url>
   <url>
-    <loc>https://www.quantaclubdz.com/ar/activities/2023-01-central-library-guided-visit</loc>
-    <lastmod>2023-01-20</lastmod>
+    <loc>https://www.quantaclubdz.com/ar/activities/2023-04-artificial-intelligence-conference</loc>
+    <lastmod>2023-02-16</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.71</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/activities/2023-01-central-library-guided-visit" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quantaclubdz.com/fr/activities/2023-01-central-library-guided-visit" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quantaclubdz.com/ar/activities/2023-01-central-library-guided-visit" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quantaclubdz.com/activities/2023-01-central-library-guided-visit" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/activities/2023-04-artificial-intelligence-conference" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quantaclubdz.com/fr/activities/2023-04-artificial-intelligence-conference" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quantaclubdz.com/ar/activities/2023-04-artificial-intelligence-conference" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quantaclubdz.com/activities/2023-04-artificial-intelligence-conference" />
+  </url>
+  <url>
+    <loc>https://www.quantaclubdz.com/activities/2023-02-09-quanta-talks-launch-weekly-debate</loc>
+    <lastmod>2023-02-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/activities/2023-02-09-quanta-talks-launch-weekly-debate" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quantaclubdz.com/fr/activities/2023-02-09-quanta-talks-launch-weekly-debate" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quantaclubdz.com/ar/activities/2023-02-09-quanta-talks-launch-weekly-debate" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quantaclubdz.com/activities/2023-02-09-quanta-talks-launch-weekly-debate" />
+  </url>
+  <url>
+    <loc>https://www.quantaclubdz.com/fr/activities/2023-02-09-quanta-talks-launch-weekly-debate</loc>
+    <lastmod>2023-02-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.71</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/activities/2023-02-09-quanta-talks-launch-weekly-debate" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quantaclubdz.com/fr/activities/2023-02-09-quanta-talks-launch-weekly-debate" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quantaclubdz.com/ar/activities/2023-02-09-quanta-talks-launch-weekly-debate" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quantaclubdz.com/activities/2023-02-09-quanta-talks-launch-weekly-debate" />
+  </url>
+  <url>
+    <loc>https://www.quantaclubdz.com/ar/activities/2023-02-09-quanta-talks-launch-weekly-debate</loc>
+    <lastmod>2023-02-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.71</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/activities/2023-02-09-quanta-talks-launch-weekly-debate" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quantaclubdz.com/fr/activities/2023-02-09-quanta-talks-launch-weekly-debate" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quantaclubdz.com/ar/activities/2023-02-09-quanta-talks-launch-weekly-debate" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quantaclubdz.com/activities/2023-02-09-quanta-talks-launch-weekly-debate" />
+  </url>
+  <url>
+    <loc>https://www.quantaclubdz.com/activities/2023-05-race-to-space-1st-edition</loc>
+    <lastmod>2022-11-26</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/activities/2023-05-race-to-space-1st-edition" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quantaclubdz.com/fr/activities/2023-05-race-to-space-1st-edition" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quantaclubdz.com/ar/activities/2023-05-race-to-space-1st-edition" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quantaclubdz.com/activities/2023-05-race-to-space-1st-edition" />
+  </url>
+  <url>
+    <loc>https://www.quantaclubdz.com/fr/activities/2023-05-race-to-space-1st-edition</loc>
+    <lastmod>2022-11-26</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.71</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/activities/2023-05-race-to-space-1st-edition" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quantaclubdz.com/fr/activities/2023-05-race-to-space-1st-edition" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quantaclubdz.com/ar/activities/2023-05-race-to-space-1st-edition" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quantaclubdz.com/activities/2023-05-race-to-space-1st-edition" />
+  </url>
+  <url>
+    <loc>https://www.quantaclubdz.com/ar/activities/2023-05-race-to-space-1st-edition</loc>
+    <lastmod>2022-11-26</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.71</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/activities/2023-05-race-to-space-1st-edition" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quantaclubdz.com/fr/activities/2023-05-race-to-space-1st-edition" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quantaclubdz.com/ar/activities/2023-05-race-to-space-1st-edition" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quantaclubdz.com/activities/2023-05-race-to-space-1st-edition" />
+  </url>
+  <url>
+    <loc>https://www.quantaclubdz.com/activities/2022-11-24-welcome-to-open-day-2022</loc>
+    <lastmod>2022-11-24</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/activities/2022-11-24-welcome-to-open-day-2022" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quantaclubdz.com/fr/activities/2022-11-24-welcome-to-open-day-2022" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quantaclubdz.com/ar/activities/2022-11-24-welcome-to-open-day-2022" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quantaclubdz.com/activities/2022-11-24-welcome-to-open-day-2022" />
+  </url>
+  <url>
+    <loc>https://www.quantaclubdz.com/fr/activities/2022-11-24-welcome-to-open-day-2022</loc>
+    <lastmod>2022-11-24</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.71</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/activities/2022-11-24-welcome-to-open-day-2022" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quantaclubdz.com/fr/activities/2022-11-24-welcome-to-open-day-2022" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quantaclubdz.com/ar/activities/2022-11-24-welcome-to-open-day-2022" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quantaclubdz.com/activities/2022-11-24-welcome-to-open-day-2022" />
+  </url>
+  <url>
+    <loc>https://www.quantaclubdz.com/ar/activities/2022-11-24-welcome-to-open-day-2022</loc>
+    <lastmod>2022-11-24</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.71</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/activities/2022-11-24-welcome-to-open-day-2022" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quantaclubdz.com/fr/activities/2022-11-24-welcome-to-open-day-2022" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quantaclubdz.com/ar/activities/2022-11-24-welcome-to-open-day-2022" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quantaclubdz.com/activities/2022-11-24-welcome-to-open-day-2022" />
   </url>
   <url>
     <loc>https://www.quantaclubdz.com/activities/2022-11-spell-in-bouz-competition</loc>
-    <lastmod>2022-11-24</lastmod>
+    <lastmod>2022-05-26</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.75</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/activities/2022-11-spell-in-bouz-competition" />
@@ -4783,7 +4963,7 @@
   </url>
   <url>
     <loc>https://www.quantaclubdz.com/fr/activities/2022-11-spell-in-bouz-competition</loc>
-    <lastmod>2022-11-24</lastmod>
+    <lastmod>2022-05-26</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.71</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/activities/2022-11-spell-in-bouz-competition" />
@@ -4793,13 +4973,43 @@
   </url>
   <url>
     <loc>https://www.quantaclubdz.com/ar/activities/2022-11-spell-in-bouz-competition</loc>
-    <lastmod>2022-11-24</lastmod>
+    <lastmod>2022-05-26</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.71</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/activities/2022-11-spell-in-bouz-competition" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.quantaclubdz.com/fr/activities/2022-11-spell-in-bouz-competition" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.quantaclubdz.com/ar/activities/2022-11-spell-in-bouz-competition" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quantaclubdz.com/activities/2022-11-spell-in-bouz-competition" />
+  </url>
+  <url>
+    <loc>https://www.quantaclubdz.com/activities/2022-05-14-spell-in-bouz-3rd-algiers1-stage</loc>
+    <lastmod>2022-05-14</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/activities/2022-05-14-spell-in-bouz-3rd-algiers1-stage" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quantaclubdz.com/fr/activities/2022-05-14-spell-in-bouz-3rd-algiers1-stage" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quantaclubdz.com/ar/activities/2022-05-14-spell-in-bouz-3rd-algiers1-stage" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quantaclubdz.com/activities/2022-05-14-spell-in-bouz-3rd-algiers1-stage" />
+  </url>
+  <url>
+    <loc>https://www.quantaclubdz.com/fr/activities/2022-05-14-spell-in-bouz-3rd-algiers1-stage</loc>
+    <lastmod>2022-05-14</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.71</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/activities/2022-05-14-spell-in-bouz-3rd-algiers1-stage" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quantaclubdz.com/fr/activities/2022-05-14-spell-in-bouz-3rd-algiers1-stage" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quantaclubdz.com/ar/activities/2022-05-14-spell-in-bouz-3rd-algiers1-stage" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quantaclubdz.com/activities/2022-05-14-spell-in-bouz-3rd-algiers1-stage" />
+  </url>
+  <url>
+    <loc>https://www.quantaclubdz.com/ar/activities/2022-05-14-spell-in-bouz-3rd-algiers1-stage</loc>
+    <lastmod>2022-05-14</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.71</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/activities/2022-05-14-spell-in-bouz-3rd-algiers1-stage" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quantaclubdz.com/fr/activities/2022-05-14-spell-in-bouz-3rd-algiers1-stage" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quantaclubdz.com/ar/activities/2022-05-14-spell-in-bouz-3rd-algiers1-stage" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quantaclubdz.com/activities/2022-05-14-spell-in-bouz-3rd-algiers1-stage" />
   </url>
   <url>
     <loc>https://www.quantaclubdz.com/activities/2022-04-16-quanta-founding-science-day</loc>
@@ -4830,6 +5040,66 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.quantaclubdz.com/fr/activities/2022-04-16-quanta-founding-science-day" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.quantaclubdz.com/ar/activities/2022-04-16-quanta-founding-science-day" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quantaclubdz.com/activities/2022-04-16-quanta-founding-science-day" />
+  </url>
+  <url>
+    <loc>https://www.quantaclubdz.com/activities/2022-04-14-youm-el-ilm-al-ulama-marifa</loc>
+    <lastmod>2022-04-14</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/activities/2022-04-14-youm-el-ilm-al-ulama-marifa" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quantaclubdz.com/fr/activities/2022-04-14-youm-el-ilm-al-ulama-marifa" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quantaclubdz.com/ar/activities/2022-04-14-youm-el-ilm-al-ulama-marifa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quantaclubdz.com/activities/2022-04-14-youm-el-ilm-al-ulama-marifa" />
+  </url>
+  <url>
+    <loc>https://www.quantaclubdz.com/fr/activities/2022-04-14-youm-el-ilm-al-ulama-marifa</loc>
+    <lastmod>2022-04-14</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.71</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/activities/2022-04-14-youm-el-ilm-al-ulama-marifa" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quantaclubdz.com/fr/activities/2022-04-14-youm-el-ilm-al-ulama-marifa" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quantaclubdz.com/ar/activities/2022-04-14-youm-el-ilm-al-ulama-marifa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quantaclubdz.com/activities/2022-04-14-youm-el-ilm-al-ulama-marifa" />
+  </url>
+  <url>
+    <loc>https://www.quantaclubdz.com/ar/activities/2022-04-14-youm-el-ilm-al-ulama-marifa</loc>
+    <lastmod>2022-04-14</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.71</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/activities/2022-04-14-youm-el-ilm-al-ulama-marifa" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quantaclubdz.com/fr/activities/2022-04-14-youm-el-ilm-al-ulama-marifa" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quantaclubdz.com/ar/activities/2022-04-14-youm-el-ilm-al-ulama-marifa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quantaclubdz.com/activities/2022-04-14-youm-el-ilm-al-ulama-marifa" />
+  </url>
+  <url>
+    <loc>https://www.quantaclubdz.com/activities/2022-04-13-first-club-volunteer-cleaning-campaign</loc>
+    <lastmod>2022-04-13</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/activities/2022-04-13-first-club-volunteer-cleaning-campaign" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quantaclubdz.com/fr/activities/2022-04-13-first-club-volunteer-cleaning-campaign" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quantaclubdz.com/ar/activities/2022-04-13-first-club-volunteer-cleaning-campaign" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quantaclubdz.com/activities/2022-04-13-first-club-volunteer-cleaning-campaign" />
+  </url>
+  <url>
+    <loc>https://www.quantaclubdz.com/fr/activities/2022-04-13-first-club-volunteer-cleaning-campaign</loc>
+    <lastmod>2022-04-13</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.71</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/activities/2022-04-13-first-club-volunteer-cleaning-campaign" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quantaclubdz.com/fr/activities/2022-04-13-first-club-volunteer-cleaning-campaign" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quantaclubdz.com/ar/activities/2022-04-13-first-club-volunteer-cleaning-campaign" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quantaclubdz.com/activities/2022-04-13-first-club-volunteer-cleaning-campaign" />
+  </url>
+  <url>
+    <loc>https://www.quantaclubdz.com/ar/activities/2022-04-13-first-club-volunteer-cleaning-campaign</loc>
+    <lastmod>2022-04-13</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.71</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.quantaclubdz.com/activities/2022-04-13-first-club-volunteer-cleaning-campaign" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quantaclubdz.com/fr/activities/2022-04-13-first-club-volunteer-cleaning-campaign" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quantaclubdz.com/ar/activities/2022-04-13-first-club-volunteer-cleaning-campaign" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quantaclubdz.com/activities/2022-04-13-first-club-volunteer-cleaning-campaign" />
   </url>
   <url>
     <loc>https://www.quantaclubdz.com/team/farah</loc>
