@@ -5,8 +5,8 @@
 export const ACTIVITIES_TOTAL = 159;
 
 export const FEATURED_SERIES_COUNTS = {
-  'quanta-talks': { count: 17, image: '/images/events/quanta-talks-live.webp' },
-  'race-to-space': { count: 4, image: '/images/RTS4.jpeg' },
+  'quanta-talks': { count: 17, image: '/images/events/quanta-talks.webp' },
+  'race-to-space': { count: 4, image: '/images/events/race-to-space.webp' },
   'summer-camp': { count: 4, image: '/images/qssc3.jpg' },
   'quanta-ctf': { count: 3, image: '/images/ctf.jpeg' },
   iftar: { count: 2, image: '/images/iftar.jpeg' },
