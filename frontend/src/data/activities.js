@@ -103,7 +103,7 @@ export const ACTIVITIES = [
         "ar": "الشراكات، التفاوض وتطوير الفرص"
       }
     ],
-    "image": "",
+    "image": "/activities/relex-workshop-2026/01.webp",
     "time": "13:30",
     "legacyId": "relex-workshop-2026"
   },
@@ -122,7 +122,7 @@ export const ACTIVITIES = [
       "fr": "Faculté des Sciences",
       "ar": "كلية العلوم"
     },
-    "image": ""
+    "image": "/activities/2026-11-2026-2027-executive-board-ratification-8/01.webp"
   },
   {
     "id": "welcome-day-2026",
