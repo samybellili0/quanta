@@ -1804,14 +1804,14 @@
       "name": "Central University Library (Benyoucef Benkhedda)",
       "short": "Central Library · Algiers 1",
       "group": "institution",
-      "logo": ""
+      "logo": "/partners/bua-algiers1.webp"
     },
     {
       "id": "incubateur-u1",
       "name": "University of Algiers 1 Business Incubator",
       "short": "Algiers 1 Incubator",
       "group": "institution",
-      "logo": ""
+      "logo": "/partners/incubateur-u1.webp"
     },
     {
       "id": "kaleem",
@@ -1825,35 +1825,35 @@
       "name": "Curie IT Club",
       "short": "Curie IT",
       "group": "club",
-      "logo": ""
+      "logo": "/partners/curie-it.webp"
     },
     {
       "id": "his",
       "name": "Higher Institute of Sciences (HIS)",
       "short": "HIS · Bordj El Kiffan",
       "group": "institution",
-      "logo": ""
+      "logo": "/partners/his.webp"
     },
     {
       "id": "ayp",
       "name": "Algerian Young Physicists",
       "short": "Algerian Young Physicists",
       "group": "club",
-      "logo": ""
+      "logo": "/partners/ayp.webp"
     },
     {
       "id": "univ-algiers2",
       "name": "University of Algiers 2",
       "short": "Algiers 2",
       "group": "institution",
-      "logo": ""
+      "logo": "/partners/univ-algiers2.webp"
     },
     {
       "id": "muslim-scholars",
       "name": "Association of Algerian Muslim Scholars",
       "short": "Algerian Muslim Scholars",
       "group": "institution",
-      "logo": ""
+      "logo": "/partners/muslim-scholars.webp"
     },
     {
       "id": "tv7-maarifa",
@@ -1874,42 +1874,42 @@
       "name": "Wissam Al-Alim Organization",
       "short": "Wissam Al-Alim",
       "group": "institution",
-      "logo": ""
+      "logo": "/partners/wissam-al-alim.webp"
     },
     {
       "id": "asal",
       "name": "Algerian Space Agency (ASAL)",
       "short": "ASAL · Space Agency",
       "group": "institution",
-      "logo": ""
+      "logo": "/partners/asal.webp"
     },
     {
       "id": "auass",
       "name": "Arab Union of Astronomy & Space Sciences",
       "short": "Arab Union of Astronomy",
       "group": "institution",
-      "logo": ""
+      "logo": "/partners/auass.webp"
     },
     {
       "id": "uaf",
       "name": "United Algeria Foundation",
       "short": "United Algeria Foundation",
       "group": "institution",
-      "logo": ""
+      "logo": "/partners/uaf.webp"
     },
     {
       "id": "egm",
       "name": "EGM Entrepreneurship Initiative",
       "short": "EGM Week",
       "group": "club",
-      "logo": ""
+      "logo": "/partners/egm.webp"
     },
     {
       "id": "aiesec-hec",
       "name": "AIESEC & Alumni HEC",
       "short": "AIESEC · Alumni HEC",
       "group": "club",
-      "logo": ""
+      "logo": "/partners/aiesec-hec.webp"
     },
     {
       "id": "ylrs",
@@ -1923,49 +1923,49 @@
       "name": "American Cultural Center (Hydra)",
       "short": "American Cultural Center",
       "group": "institution",
-      "logo": ""
+      "logo": "/partners/acc-hydra.webp"
     },
     {
       "id": "cse-esi",
       "name": "CSE (Club Scientifique de l’ESI)",
       "short": "CSE · ESI",
       "group": "club",
-      "logo": ""
+      "logo": "/partners/cse-esi.webp"
     },
     {
       "id": "neuroncowork",
       "name": "NeuronCowork (Algiers)",
       "short": "NeuronCowork",
       "group": "company",
-      "logo": ""
+      "logo": "/partners/neuroncowork.webp"
     },
     {
       "id": "in-network",
       "name": "IN-Network Center (Hydra)",
       "short": "IN-Network",
       "group": "company",
-      "logo": ""
+      "logo": "/partners/in-network.webp"
     },
     {
       "id": "el-ikhaa",
       "name": "El-Ikhaa Complex",
       "short": "El-Ikhaa",
       "group": "institution",
-      "logo": ""
+      "logo": "/partners/el-ikhaa.webp"
     },
     {
       "id": "teryaq",
       "name": "Discover with Teryaq",
       "short": "Teryaq",
       "group": "club",
-      "logo": ""
+      "logo": "/partners/teryaq.webp"
     },
     {
       "id": "umc-u1",
       "name": "University Medical Center (Algiers 1)",
       "short": "Medical Center · Algiers 1",
       "group": "institution",
-      "logo": ""
+      "logo": "/partners/umc-u1.webp"
     },
     {
       "id": "spdfs",
@@ -1979,7 +1979,7 @@
       "name": "Algiers Expo Sciences",
       "short": "Algiers Expo Sciences",
       "group": "institution",
-      "logo": ""
+      "logo": "/partners/expo-sciences.webp"
     },
     {
       "id": "hektoc",
@@ -1993,35 +1993,35 @@
       "name": "Majalis Reading Circles Algeria",
       "short": "Majalis Algeria",
       "group": "institution",
-      "logo": ""
+      "logo": "/partners/majalis.webp"
     },
     {
       "id": "univ-algiers3",
       "name": "University of Algiers 3",
       "short": "Algiers 3",
       "group": "institution",
-      "logo": ""
+      "logo": "/partners/univ-algiers3.webp"
     },
     {
       "id": "med-ziania",
       "name": "Faculty of Medicine (Ziania · Algiers 1)",
       "short": "Medicine Ziania",
       "group": "institution",
-      "logo": ""
+      "logo": "/partners/med-ziania.webp"
     },
     {
       "id": "techno-stationery",
       "name": "Techno Stationery",
       "short": "Techno Stationery",
       "group": "company",
-      "logo": ""
+      "logo": "/partners/techno-stationery.webp"
     },
     {
       "id": "mersa-trade",
       "name": "Mersa Trade",
       "short": "Mersa Trade",
       "group": "company",
-      "logo": ""
+      "logo": "/partners/mersa-trade.webp"
     },
     {
       "id": "winsmile",
@@ -2035,7 +2035,7 @@
       "name": "Tugna",
       "short": "Tugna",
       "group": "company",
-      "logo": ""
+      "logo": "/partners/tugna.webp"
     }
   ],
   "activitiesCount": 159,

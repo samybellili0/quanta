@@ -304,7 +304,9 @@ export const ACTIVITIES = [
     "gallery": [
       "/images/sidifredj.jpg",
       "/activities/CRAAG/01.webp",
-      "/activities/CRAAG/02.webp"
+      "/activities/CRAAG/02.webp",
+      "/activities/CRAAG/dossier-04.webp",
+      "/activities/CRAAG/dossier-05.webp"
     ]
   },
   {
@@ -346,8 +348,13 @@ export const ACTIVITIES = [
       "fr": "Faculté des Sciences",
       "ar": "كلية العلوم"
     },
-    "image": "",
-    "series": "summer-camp"
+    "image": "/activities/2026-07-quanta-summer-camp-3-12-functional-proto/01.webp",
+    "series": "summer-camp",
+    "gallery": [
+      "/activities/2026-07-quanta-summer-camp-3-12-functional-proto/01.webp",
+      "/activities/2026-07-quanta-summer-camp-3-12-functional-proto/02.webp",
+      "/activities/2026-07-quanta-summer-camp-3-12-functional-proto/03.webp"
+    ]
   },
   {
     "id": "QSSC3",
@@ -435,7 +442,7 @@ export const ACTIVITIES = [
         "ar": "هندسة الأوامر، تلخيص الأبحاث والبرمجة"
       }
     ],
-    "image": "",
+    "image": "/activities/WTP/01.webp",
     "time": "10:00 · 4 days",
     "legacyId": "WTP",
     "series": "week-to-peak"
@@ -526,7 +533,12 @@ export const ACTIVITIES = [
     "image": "/images/RTS4.jpeg",
     "time": "09:00",
     "legacyId": "RTS",
-    "series": "race-to-space"
+    "series": "race-to-space",
+    "gallery": [
+      "/images/RTS4.jpeg",
+      "/activities/RTS/dossier-02.webp",
+      "/activities/RTS/dossier-03.webp"
+    ]
   },
   {
     "id": "2026-04-pfe-thesis-preparation-workshop-latex-zo",
@@ -619,7 +631,11 @@ export const ACTIVITIES = [
       "fr": "Siège Huawei Algérie",
       "ar": "مقر شركة Huawei الجزائر"
     },
-    "image": "/activities/2026-04-huawei-ict-academy-honorary-recognition-/01.webp"
+    "image": "/activities/2026-04-huawei-ict-academy-honorary-recognition-/01.webp",
+    "gallery": [
+      "/activities/2026-04-huawei-ict-academy-honorary-recognition-/01.webp",
+      "/activities/2026-04-huawei-ict-academy-honorary-recognition-/dossier-02.webp"
+    ]
   },
   {
     "id": "2026-04-spring-rise-summit-day-2-agile-leadershi",
@@ -787,7 +803,7 @@ export const ACTIVITIES = [
       "fr": "Bloc des Lettres",
       "ar": "مجمع الحروف"
     },
-    "image": "",
+    "image": "/activities/2026-02-quanta-ctf-promotional-pre-challenge-awa/01.webp",
     "series": "quanta-ctf"
   },
   {
@@ -827,7 +843,8 @@ export const ACTIVITIES = [
     "legacyId": "hackathon",
     "gallery": [
       "/images/ctf.jpeg",
-      "/activities/hackathon/01.webp"
+      "/activities/hackathon/01.webp",
+      "/activities/hackathon/dossier-03.webp"
     ],
     "series": "quanta-ctf"
   },
@@ -1148,7 +1165,10 @@ export const ACTIVITIES = [
     "gallery": [
       "/activities/2025-11-pink-october-blue-november-health-campai/01.webp",
       "/activities/2025-11-pink-october-blue-november-health-campai/02.webp",
-      "/activities/2025-11-pink-october-blue-november-health-campai/03.webp"
+      "/activities/2025-11-pink-october-blue-november-health-campai/03.webp",
+      "/activities/2025-11-pink-october-blue-november-health-campai/dossier-04.webp",
+      "/activities/2025-11-pink-october-blue-november-health-campai/dossier-05.webp",
+      "/activities/2025-11-pink-october-blue-november-health-campai/dossier-06.webp"
     ]
   },
   {
@@ -1211,7 +1231,9 @@ export const ACTIVITIES = [
       "/activities/2025-11-student-marketing-workshop-strategy-bran/02.webp",
       "/activities/2025-11-student-marketing-workshop-strategy-bran/03.webp",
       "/activities/2025-11-student-marketing-workshop-strategy-bran/04.webp",
-      "/activities/2025-11-student-marketing-workshop-strategy-bran/05.webp"
+      "/activities/2025-11-student-marketing-workshop-strategy-bran/05.webp",
+      "/activities/2025-11-student-marketing-workshop-strategy-bran/dossier-06.webp",
+      "/activities/2025-11-student-marketing-workshop-strategy-bran/dossier-07.webp"
     ]
   },
   {
@@ -2719,14 +2741,14 @@ export const ACTIVITIES = [
       "fr": "Amphi Ben Baatouch + Canal Algérie",
       "ar": "قاعة بن بعطوش وقناة الجزائرية"
     },
-    "image": "/activities/2023-12-race-to-space-2-bonjour-d-algerie-tv-bro/01.webp",
+    "image": "/activities/2023-12-race-to-space-2-bonjour-d-algerie-tv-bro/06.webp",
     "gallery": [
+      "/activities/2023-12-race-to-space-2-bonjour-d-algerie-tv-bro/06.webp",
       "/activities/2023-12-race-to-space-2-bonjour-d-algerie-tv-bro/01.webp",
       "/activities/2023-12-race-to-space-2-bonjour-d-algerie-tv-bro/02.webp",
       "/activities/2023-12-race-to-space-2-bonjour-d-algerie-tv-bro/03.webp",
       "/activities/2023-12-race-to-space-2-bonjour-d-algerie-tv-bro/04.webp",
-      "/activities/2023-12-race-to-space-2-bonjour-d-algerie-tv-bro/05.webp",
-      "/activities/2023-12-race-to-space-2-bonjour-d-algerie-tv-bro/06.webp"
+      "/activities/2023-12-race-to-space-2-bonjour-d-algerie-tv-bro/05.webp"
     ],
     "series": "race-to-space"
   },
@@ -3188,7 +3210,11 @@ export const ACTIVITIES = [
       "fr": "Lancement officiel de la série Quanta Talks dans le jardin de la faculté autour de débats en physique, informatique et actualité scientifique.",
       "ar": "الافتتاح الرسمي لسلسلة اللقاءات الحوارية الأسبوعية Quanta Talks في حديقة الكلية لمناقشة قضايا الفيزياء والإعلام الآلي والعلوم المعاصرة."
     },
-    "image": "/activities/2023-02-09-quanta-talks-launch-weekly-debate/01.webp"
+    "image": "/activities/2023-02-09-quanta-talks-launch-weekly-debate/01.webp",
+    "gallery": [
+      "/activities/2023-02-09-quanta-talks-launch-weekly-debate/01.webp",
+      "/activities/2023-02-09-quanta-talks-launch-weekly-debate/02.webp"
+    ]
   },
   {
     "id": "2023-05-race-to-space-1st-edition",

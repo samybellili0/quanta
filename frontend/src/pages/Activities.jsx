@@ -282,7 +282,7 @@ export function ActivitiesPage() {
                   <li key={a.id}>
                     <SpotlightCard className="acard-wrap">
                       <Link to={lp(`/activities/${a.id}`)} className="acard">
-                        <Frame src={a.image} alt={pick(a.title)} ratio="3 / 2" />
+                        <Frame src={a.image} alt={pick(a.title)} ratio="3 / 2" smartPoster />
                         <div className="acard__body">
                           <span className="acard__meta">
                             <span className={`tag tag--${a.type}`}>{t(`acts.types.${a.type}`)}</span>

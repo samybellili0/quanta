@@ -27,30 +27,60 @@ export function Frame({
   className = '',
   eager = false,
   fit = 'cover',
+  smartPoster = false,
   sizes = '(max-width: 640px) 92vw, (max-width: 960px) 46vw, 420px',
 }) {
   const [broken, setBroken] = useState(false);
+  const [isPoster, setIsPoster] = useState(false);
   const { t } = useLang();
   const empty = !src || broken;
 
+  useEffect(() => {
+    setBroken(false);
+    setIsPoster(false);
+  }, [src]);
+
+  const handleLoad = (e) => {
+    if (!smartPoster) return;
+    const nw = e.currentTarget.naturalWidth;
+    const nh = e.currentTarget.naturalHeight;
+    if (nw && nh && nw / nh < 1.12) {
+      setIsPoster(true);
+    }
+  };
+
   return (
-    <div className={`frame ${empty ? 'frame--empty' : ''} ${className}`} style={{ aspectRatio: ratio }}>
+    <div className={`frame ${empty ? 'frame--empty' : ''} ${isPoster ? 'frame--poster' : ''} ${className}`} style={{ aspectRatio: ratio }}>
       {empty ? (
         <span className="frame__empty" role="img" aria-label={alt || t('acts.noPhoto')}>
           <Plus size={18} strokeWidth={1.5} aria-hidden="true" />
           <span>{label || t('acts.noPhoto')}</span>
         </span>
       ) : (
-        <img
-          src={src}
-          srcSet={getSrcSet(src)}
-          sizes={sizes}
-          alt={alt}
-          loading={eager ? 'eager' : 'lazy'}
-          decoding="async"
-          onError={() => setBroken(true)}
-          style={{ objectFit: fit }}
-        />
+        <>
+          {isPoster && (
+            <img
+              src={src}
+              alt=""
+              aria-hidden="true"
+              className="frame__bg"
+              loading="lazy"
+              decoding="async"
+            />
+          )}
+          <img
+            src={src}
+            srcSet={getSrcSet(src)}
+            sizes={sizes}
+            alt={alt}
+            loading={eager ? 'eager' : 'lazy'}
+            decoding="async"
+            onLoad={handleLoad}
+            onError={() => setBroken(true)}
+            className={isPoster ? 'frame__fg' : undefined}
+            style={{ objectFit: isPoster ? 'contain' : fit }}
+          />
+        </>
       )}
     </div>
   );
