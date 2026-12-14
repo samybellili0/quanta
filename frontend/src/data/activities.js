@@ -1685,7 +1685,7 @@ export const ACTIVITIES = [
       "fr": "Alger 3 & American Corner Hydra",
       "ar": "جامعة الجزائر 3 والبيت الأمريكي بحيدرة"
     },
-    "image": ""
+    "image": "/activities/2025-02-money-talks-algiers-3-astrolab-day-3-ast/01.webp"
   },
   {
     "id": "2025-02-qnexus25-topological-quantum-computing-q",
@@ -1938,7 +1938,7 @@ export const ACTIVITIES = [
       "fr": "Faculté des Sciences",
       "ar": "كلية العلوم"
     },
-    "image": "",
+    "image": "/activities/2024-11-sahra-science-november-history-present-r/01.webp",
     "series": "sahra-science"
   },
   {
@@ -1973,7 +1973,7 @@ export const ACTIVITIES = [
       "fr": "Faculté des Sciences",
       "ar": "كلية العلوم"
     },
-    "image": ""
+    "image": "/activities/2024-11-egm-week-university-tour-science-entrepr/01.webp"
   },
   {
     "id": "2024-11-young-leader-russian-school-student-lead",
@@ -2159,7 +2159,7 @@ export const ACTIVITIES = [
       "fr": "En ligne",
       "ar": "عن بُعد"
     },
-    "image": "",
+    "image": "/activities/2024-09-quanta-talks-bio-terrorism-biosafety/01.webp",
     "series": "quanta-talks"
   },
   {
@@ -2198,7 +2198,7 @@ export const ACTIVITIES = [
       "fr": "Union Arabe d’Astronomie",
       "ar": "الاتحاد العربي لعلم الفلك ومؤسسة تليد"
     },
-    "image": ""
+    "image": "/activities/2024-09-arab-astrophotographer-2nd-edition-colla/01.webp"
   },
   {
     "id": "2024-08-quanta-talks-mental-health",
@@ -2233,7 +2233,7 @@ export const ACTIVITIES = [
       "fr": "En ligne",
       "ar": "عن بُعد"
     },
-    "image": "",
+    "image": "/activities/2024-08-quanta-talks-why-does-time-fly/01.webp",
     "series": "quanta-talks"
   },
   {
@@ -2251,7 +2251,7 @@ export const ACTIVITIES = [
       "fr": "En ligne",
       "ar": "عن بُعد"
     },
-    "image": "",
+    "image": "/activities/2024-08-quanta-talks-the-evolution-of-the-univer/01.webp",
     "series": "quanta-talks"
   },
   {
@@ -2446,11 +2446,12 @@ export const ACTIVITIES = [
       "ar": "ورشة كتابة النصوص والأوراق العلمية بنظام LaTeX (إيمان بيكوش)"
     },
     "place": {
-      "en": "Faculty of Sciences",
-      "fr": "Faculté des Sciences",
-      "ar": "كلية العلوم"
+      "en": "Central Library · Algiers 1 · 11:00",
+      "fr": "Bibliothèque Centrale · Alger 1 · 11 h",
+      "ar": "المكتبة المركزية · جامعة الجزائر 1 · 11:00"
     },
-    "image": ""
+    "image": "/activities/2024-04-scientific-typesetting-with-latex-by-ime/01.webp",
+    "time": "11:00"
   },
   {
     "id": "2024-04-youm-el-ilm-science-day-commemoration-an",
@@ -2545,16 +2546,17 @@ export const ACTIVITIES = [
     "season": "2023-2024",
     "type": "workshop",
     "title": {
-      "en": "Scientific Storytelling & Voiceover Studio Workshop",
-      "fr": "Atelier Voix off & prise de parole scientifique",
-      "ar": "ورشة التعليق الصوتي وتقنيات الإلقاء العلمي والإعلامي"
+      "en": "Scientific Storytelling & Voiceover Studio Workshop (by Meriem Kelai)",
+      "fr": "Atelier Voix off & prise de parole scientifique (Meriem Kelai)",
+      "ar": "ورشة التعليق الصوتي وتقنيات الإلقاء العلمي (تقديم قلعي مريم)"
     },
     "place": {
-      "en": "Central Library 1st Floor",
-      "fr": "Bibliothèque Centrale",
-      "ar": "المكتبة المركزية (الطابق 1)"
+      "en": "Workshops Hall, Central Library 1st Floor · 12:00",
+      "fr": "Salle des ateliers, Bibliothèque Centrale 1er étage · 12 h",
+      "ar": "قاعة الورشات · المكتبة المركزية (الطابق الأول) · 12:00"
     },
-    "image": ""
+    "image": "/activities/2024-03-scientific-storytelling-voiceover-studio/01.webp",
+    "time": "12:00"
   },
   {
     "id": "2024-03-a-la-bonne-heure-live-tv-interview-on-qu",
@@ -2605,11 +2607,12 @@ export const ACTIVITIES = [
       "ar": "ورشة تطوير الويب HTML/CSS/JS من تقديم نبيل لقريب"
     },
     "place": {
-      "en": "Central Library · Algiers 1",
-      "fr": "Bibliothèque Centrale · Alger 1",
-      "ar": "المكتبة المركزية"
+      "en": "Central Library · Algiers 1 · 11:00",
+      "fr": "Bibliothèque Centrale · Alger 1 · 11 h",
+      "ar": "المكتبة المركزية · جامعة الجزائر 1 · 11:00"
     },
-    "image": ""
+    "image": "/activities/2024-02-introduction-to-web-development-html-css/01.webp",
+    "time": "11:00"
   },
   {
     "id": "2024-02-okrs-strategic-planning-key-results-meth",
@@ -2672,16 +2675,17 @@ export const ACTIVITIES = [
     "season": "2023-2024",
     "type": "talks",
     "title": {
-      "en": "Space Cinema & Scientific Debate Movie Day",
-      "fr": "Ciné-débat Sciences & Espace",
-      "ar": "يوم الفيلم العلمي ومناقشة أفلام استكشاف الفضاء"
+      "en": "Space Cinema & Scientific Debate Movie Day (Interstellar)",
+      "fr": "Ciné-débat Sciences & Espace (Interstellar)",
+      "ar": "يوم الفيلم العلمي ومناقشة أفلام استكشاف الفضاء (Interstellar)"
     },
     "place": {
-      "en": "Dar El-Dhaka (DAI)",
-      "fr": "Maison de l’IA (DAI)",
-      "ar": "دار الذكاء الاصطناعي"
+      "en": "House of Artificial Intelligence (DAI) · 10:30",
+      "fr": "Maison de l’IA (DAI) · 10 h 30",
+      "ar": "دار الذكاء الاصطناعي · 10:30"
     },
-    "image": ""
+    "image": "/activities/2023-12-space-cinema-scientific-debate-movie-day/01.webp",
+    "time": "10:30"
   },
   {
     "id": "2023-12-wissam-al-alim-organization-assistance",
@@ -2870,7 +2874,7 @@ export const ACTIVITIES = [
       "fr": "Journée d’initiation des enfants à l’IA et à la robotique à la Maison de l’IA avec l’Incubateur d’Alger 1, sponsorisée par Techno Stationery.",
       "ar": "يوم مفتوح لاكتشاف الذكاء الاصطناعي والروبوتيك موجّه للأطفال بدار الذكاء الاصطناعي بالتعاون مع حاضنة أعمال جامعة الجزائر 1 وبرعاية رسمية من Techno Stationery."
     },
-    "image": ""
+    "image": "/activities/2023-08-22-future-of-creativity-kids-ai-open-day/01.webp"
   },
   {
     "id": "2023-08-visiophysics-national-olympiad-algerian-",
@@ -3184,7 +3188,7 @@ export const ACTIVITIES = [
       "fr": "Lancement officiel de la série Quanta Talks dans le jardin de la faculté autour de débats en physique, informatique et actualité scientifique.",
       "ar": "الافتتاح الرسمي لسلسلة اللقاءات الحوارية الأسبوعية Quanta Talks في حديقة الكلية لمناقشة قضايا الفيزياء والإعلام الآلي والعلوم المعاصرة."
     },
-    "image": ""
+    "image": "/activities/2023-02-09-quanta-talks-launch-weekly-debate/01.webp"
   },
   {
     "id": "2023-05-race-to-space-1st-edition",
@@ -3230,7 +3234,7 @@ export const ACTIVITIES = [
       "fr": "Journée portes ouvertes à l’Université d’Alger 1 pour accueillir la nouvelle promotion d’étudiants.",
       "ar": "أوّل يوم ترحيبي مفتوح لاستقبال الطلبة الجدد وتعريفهم بنادي كوانتا وفرقه العلمية."
     },
-    "image": ""
+    "image": "/activities/2022-11-24-welcome-to-open-day-2022/01.webp"
   },
   {
     "id": "2022-11-spell-in-bouz-competition",
@@ -3320,7 +3324,7 @@ export const ACTIVITIES = [
       "fr": "Séminaire inaugural autour d’Ibn Badis et de l’astronome El-Mouloud El-Hafidhi El-Azhari, avec Cheikh Yahia Sari et le Dr Ahmed Grigue Ahcene (CRAAG).",
       "ar": "ندوة يوم العلم الافتتاحية حول الإمام ابن باديس والفلكي المولود الحافظي الأزهري، بمشاركة الشيخ يحيى صاري والدكتور أحمد قريق أحسن (CRAAG) والأستاذ العربي الحافظي."
     },
-    "image": ""
+    "image": "/activities/2022-04-14-youm-el-ilm-al-ulama-marifa/01.webp"
   },
   {
     "id": "2022-04-13-first-club-volunteer-cleaning-campaign",
@@ -3343,6 +3347,6 @@ export const ACTIVITIES = [
       "fr": "Toute première activité du club : initiative étudiante de volontariat et de nettoyage à la Faculté des Sciences.",
       "ar": "أولى مبادرات نادي كوانتا الميدانية: حملة تطوّعية لتهيئة وتنظيف فضاء كلية العلوم قبيل احتفالية يوم العلم."
     },
-    "image": ""
+    "image": "/activities/2022-04-13-first-club-volunteer-cleaning-campaign/01.webp"
   }
 ];

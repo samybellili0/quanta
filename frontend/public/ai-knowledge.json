@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07",
+  "generatedAt": "2026-12-14",
   "siteUrl": "https://www.quantaclubdz.com",
   "editions": {
     "en": "https://www.quantaclubdz.com/",
@@ -4369,9 +4369,9 @@
         "ar": "ورشة كتابة النصوص والأوراق العلمية بنظام LaTeX (إيمان بيكوش)"
       },
       "place": {
-        "en": "Faculty of Sciences",
-        "fr": "Faculté des Sciences",
-        "ar": "كلية العلوم"
+        "en": "Central Library · Algiers 1 · 11:00",
+        "fr": "Bibliothèque Centrale · Alger 1 · 11 h",
+        "ar": "المكتبة المركزية · جامعة الجزائر 1 · 11:00"
       },
       "url": "https://www.quantaclubdz.com/activities/2024-04-scientific-typesetting-with-latex-by-ime"
     },
@@ -4454,14 +4454,14 @@
       "type": "workshop",
       "series": null,
       "title": {
-        "en": "Scientific Storytelling & Voiceover Studio Workshop",
-        "fr": "Atelier Voix off & prise de parole scientifique",
-        "ar": "ورشة التعليق الصوتي وتقنيات الإلقاء العلمي والإعلامي"
+        "en": "Scientific Storytelling & Voiceover Studio Workshop (by Meriem Kelai)",
+        "fr": "Atelier Voix off & prise de parole scientifique (Meriem Kelai)",
+        "ar": "ورشة التعليق الصوتي وتقنيات الإلقاء العلمي (تقديم قلعي مريم)"
       },
       "place": {
-        "en": "Central Library 1st Floor",
-        "fr": "Bibliothèque Centrale",
-        "ar": "المكتبة المركزية (الطابق 1)"
+        "en": "Workshops Hall, Central Library 1st Floor · 12:00",
+        "fr": "Salle des ateliers, Bibliothèque Centrale 1er étage · 12 h",
+        "ar": "قاعة الورشات · المكتبة المركزية (الطابق الأول) · 12:00"
       },
       "url": "https://www.quantaclubdz.com/activities/2024-03-scientific-storytelling-voiceover-studio"
     },
@@ -4513,9 +4513,9 @@
         "ar": "ورشة تطوير الويب HTML/CSS/JS من تقديم نبيل لقريب"
       },
       "place": {
-        "en": "Central Library · Algiers 1",
-        "fr": "Bibliothèque Centrale · Alger 1",
-        "ar": "المكتبة المركزية"
+        "en": "Central Library · Algiers 1 · 11:00",
+        "fr": "Bibliothèque Centrale · Alger 1 · 11 h",
+        "ar": "المكتبة المركزية · جامعة الجزائر 1 · 11:00"
       },
       "url": "https://www.quantaclubdz.com/activities/2024-02-introduction-to-web-development-html-css"
     },
@@ -4580,14 +4580,14 @@
       "type": "talks",
       "series": null,
       "title": {
-        "en": "Space Cinema & Scientific Debate Movie Day",
-        "fr": "Ciné-débat Sciences & Espace",
-        "ar": "يوم الفيلم العلمي ومناقشة أفلام استكشاف الفضاء"
+        "en": "Space Cinema & Scientific Debate Movie Day (Interstellar)",
+        "fr": "Ciné-débat Sciences & Espace (Interstellar)",
+        "ar": "يوم الفيلم العلمي ومناقشة أفلام استكشاف الفضاء (Interstellar)"
       },
       "place": {
-        "en": "Dar El-Dhaka (DAI)",
-        "fr": "Maison de l’IA (DAI)",
-        "ar": "دار الذكاء الاصطناعي"
+        "en": "House of Artificial Intelligence (DAI) · 10:30",
+        "fr": "Maison de l’IA (DAI) · 10 h 30",
+        "ar": "دار الذكاء الاصطناعي · 10:30"
       },
       "url": "https://www.quantaclubdz.com/activities/2023-12-space-cinema-scientific-debate-movie-day"
     },
